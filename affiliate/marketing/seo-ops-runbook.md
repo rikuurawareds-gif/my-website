@@ -22,7 +22,7 @@
 ## 2. 朝の調査と分析
 1. **市場調査**（WebSearch。30分以内）: 消費者庁（ステマ規制・景品表示法）、主要 ASP のお知らせ、アフィリエイト業界のニュースの直近の動き。記事にすべき変化があれば、今日の候補の先頭に入れる
 2. **AI 回答の確認**: `marketing/aio-queries.md`（なければ作る。狙う質問を20〜30個）から毎日5問を順番に選び、WebSearch で検索結果の上位と AI による概要に出るサイトを観察する。アフィまかせが出るか、出るのはどんなサイトか、を記録する。ChatGPT・Perplexity の画面での確認は月1回 PM に頼む（`aio-monitor`）
-3. **数字の確認**: Search Console・GA4 が読めるようになっていれば、前日までの表示回数・クリック・順位・記事から工数診断への流れ。読めなければ「未接続」と書く（PM に接続を頼んである）
+3. **数字の確認**: Google Drive のシート「計測データ_アフィまかせ」（ID `1rwrEPs6HAc-i8PQngdHdWGNsbuUuLGBMEp_cG8t6Icg`）を Drive の読み取りで読む。タブ GSC_ページ・GSC_クエリ（Search Console、3日前の分）と GA4_ページ（前日分）が毎日7時台に自動で入る。直近28日の表示回数・クリック・平均順位、表示は多いのにクリックが少ない記事、順位5〜20位の記事、`/column/` から工数診断・相談への流れを見る。まだ行がなければ「未入荷」と書く
 4. **今日の作業リスト**: 新しい記事2〜3本（content-plan の一覧の上から、朝の調査で優先が変わったものは入れ替える）と、リライト1〜2本（理由つき: 古い情報、FAQ が弱い、AI に引用されにくい形、内部リンク不足、数字で順位が5〜20位など）
 5. 日報に書く: 調べたこと、気づき、今日の作業リスト、PM・オーナーへの依頼
 
@@ -75,6 +75,11 @@ PY -c "import re,pathlib as p;c=p.Path('affiliate/site/content');s={f.stem for f
 5. llms.txt・構造化データの追加は効果が確認されていない。優先度は低い（今あるものは残す）
 
 ## 7. 記録と報告
+- **経営ダッシュボードの「SEO・コラム」タブ**（1日の最後のタスクが1回だけ書く。URL はメモリ `exec-dashboard`）:
+  - 今の数字: collection `data/ops/channel_metrics`、doc_id `seo-<名前>`、`{channel:"seo", label, value(数値), unit, sort, note?, target?, targetBy?, lowerIsBetter?, updatedAt}`。既存の行は get して if_version で update
+  - 推移: collection `data/ops/channel_history`、doc_id `<metric>-<YYYY-MM-DD>`、`{channel:"seo", metric, date, value}`。1日1行（既にあれば get → if_version）
+  - 書く数字（値が取れたものだけ。推測の値は書かない）: `seo-columns` 公開コラム（目標86本・2026-12-31）、`seo-backlog` 記事の候補、`seo-impressions` 検索の表示回数（直近28日）、`seo-clicks` クリック（直近28日）、`seo-position` 平均順位（lowerIsBetter: true）、`seo-aio-mentions` AI の回答でアフィまかせが出た回数（その週に確認した質問のうち）、`seo-leads` コラム経由の相談数（GA4 から取れるようになったら）
+
 - 日報: `affiliate/marketing/seo-reports/daily/<YYYY-MM-DD>.md`（その日の全タスクが追記する）
 - 作業の区切りで、経営ダッシュボードの `data/ops/projects/aff-seo`（get → if_version で update: phase / next / progress / updatedAt）と `data/ops/events`（`e-<YYYYMMDDHHmm>-seo`）、公開したら `data/ops/kpis/columns` の value を更新する。ダッシュボードの URL はメモリ `exec-dashboard` にある（リポジトリには書かない）
 - 1日の最後のタスクは、`workstreams.md` の SEO・AIO 欄の「状態」を更新する
