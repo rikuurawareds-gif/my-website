@@ -21,6 +21,7 @@
 | シート | ID | 更新者 |
 |---|---|---|
 | [KPI_週次](https://docs.google.com/spreadsheets/d/1ElKlECNYHWdqrCTFxZe0xgoBzXEi6ZVf-ZfWvP903E8/edit) | `1ElKlECNYHWdqrCTFxZe0xgoBzXEi6ZVf-ZfWvP903E8` | Apps Script が GA4 から毎週自動取込（`affiliate/automation/ga4-to-sheet.gs`） |
+| [計測データ_アフィまかせ](https://docs.google.com/spreadsheets/d/1rwrEPs6HAc-i8PQngdHdWGNsbuUuLGBMEp_cG8t6Icg/edit) | `1rwrEPs6HAc-i8PQngdHdWGNsbuUuLGBMEp_cG8t6Icg` | 09_集客。Search Console（ページ・検索語）と GA4（ページ別）を毎日7時台に自動取込（`affiliate/automation/seo-data-to-sheet.gs`、Apps Script「計測データ取込（GSC・GA4）」）。SEO・AIO 担当が読む |
 | [ASP管理画面_日次取込](https://docs.google.com/spreadsheets/d/1-0RVdWvSOMapYX1GI95C4094d9gQdDU55nZs2gnFyxs/edit) | `1-0RVdWvSOMapYX1GI95C4094d9gQdDU55nZs2gnFyxs` | ASPのCSVを貼る（→ `asp.md`） |
 | [ASP案件管理（自社メディアを運営する場合用。今は使わない）](https://docs.google.com/spreadsheets/d/1gT57CpD6iyJ8RSFrVb4sZkXD9N_RvOWBax530lc_VfY/edit) | `1gT57CpD6iyJ8RSFrVb4sZkXD9N_RvOWBax530lc_VfY` | business-strategist / PM |
 | [意思決定ログ](https://docs.google.com/spreadsheets/d/1SRn6rCWL8J-nMbMl-Z4dotP4EhER40Opdnas1XxWMFA/edit) | `1SRn6rCWL8J-nMbMl-Z4dotP4EhER40Opdnas1XxWMFA` | PM |
