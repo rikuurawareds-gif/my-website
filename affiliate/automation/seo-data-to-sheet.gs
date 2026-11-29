@@ -14,7 +14,7 @@
  */
 const GSC_SITE = 'sc-domain:ixs-llc.com';
 const GSC_HOST = 'afimakase.ixs-llc.com';
-const GA4_PROPERTY_ID = '000000000';
+const GA4_PROPERTY_ID = '566163089';
 const GSC_LAG_DAYS = 3;
 
 const TABS = {
