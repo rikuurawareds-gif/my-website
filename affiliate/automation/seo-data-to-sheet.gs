@@ -35,12 +35,12 @@ function setup() {
 
 /** 過去 n 日分をまとめて入れる（初回用。入っている日は飛ばす） */
 function backfill(n) {
-  for (let i = n + GSC_LAG_DAYS; i >= GSC_LAG_DAYS; i--) importGsc_(daysAgo_(i));
+  try { for (let i = n + GSC_LAG_DAYS; i >= GSC_LAG_DAYS; i--) importGsc_(daysAgo_(i)); } catch (e) { console.error(e); }
   for (let i = n; i >= 1; i--) importGa4_(daysAgo_(i));
 }
 
 function daily() {
-  importGsc_(daysAgo_(GSC_LAG_DAYS));
+  try { importGsc_(daysAgo_(GSC_LAG_DAYS)); } catch (e) { console.error(e); }
   importGa4_(daysAgo_(1));
 }
 
