@@ -1,7 +1,7 @@
 /**
  * Search Console と GA4 の数字を、毎日シートに書き出す Apps Script（SEO・AIO 担当が読む用）。
  *
- * 置き場所: Drive のスプレッドシート「計測データ_アフィまかせ」に紐づける（拡張機能 → Apps Script）。
+ * 置き場所: 単独の Apps Script プロジェクト「計測データ取込（GSC・GA4）」。書き込み先はシート「計測データ_アフィまかせ」（SHEET_ID）。
  * 設定（1回だけ）:
  *  1. このファイルと appsscript.json（seo-data-to-sheet.appsscript.json の中身）を貼る
  *  2. GA4_PROPERTY_ID を GA4 の「プロパティID」（数字）にする
@@ -16,6 +16,7 @@ const GSC_SITE = 'sc-domain:ixs-llc.com';
 const GSC_HOST = 'afimakase.ixs-llc.com';
 const GA4_PROPERTY_ID = '566163089';
 const GSC_LAG_DAYS = 3;
+const SHEET_ID = '1rwrEPs6HAc-i8PQngdHdWGNsbuUuLGBMEp_cG8t6Icg'; // 計測データ_アフィまかせ
 
 const TABS = {
   gscPage: ['GSC_ページ', ['日付', 'ページ', 'クリック', '表示回数', 'CTR(%)', '平均順位']],
@@ -102,7 +103,7 @@ function importGa4_(date) {
 // ---- シートの小道具 ----
 function tab_(key) {
   const [name, header] = TABS[key];
-  const book = SpreadsheetApp.getActiveSpreadsheet();
+  const book = SpreadsheetApp.openById(SHEET_ID);
   let sh = book.getSheetByName(name);
   if (!sh) {
     sh = book.insertSheet(name);
