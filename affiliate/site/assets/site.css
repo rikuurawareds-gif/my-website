@@ -306,6 +306,12 @@ fieldset.plan-pick{border:0;padding:0;margin:0;flex:1 1 100%;min-width:0}
   body.has-sheet .sheet-hours{padding:8px 0 10px}
   body.has-sheet .sheet-foot{margin-top:14px}
   body.has-sheet .rv{opacity:1;transform:none}
+  body.has-sheet .sheet{font-size:10.5px;line-height:1.5}
+  body.has-sheet .sheet-net .year{font-size:40px}
+  body.has-sheet .sheet .bar{margin:2px 0}body.has-sheet .sheet .bar .track{height:7px}
+  body.has-sheet .sheet-note{margin:8px 0 0;padding:6px 10px;font-size:10.5px}
+  body.has-sheet .sheet .alerts li{padding:6px 10px;margin:4px 0;font-size:10.5px}
+  body.has-sheet .sheet dl{gap:3px 14px}
 }
 
 /* アフィまかせとは（AI と人が事実を読み取りやすい段落。飾りより読みやすさ） */
