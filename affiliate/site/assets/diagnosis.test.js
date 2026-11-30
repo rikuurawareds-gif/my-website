@@ -6,7 +6,7 @@ const D = require('./diagnosis.js');
 // media は 0:〜20 1:21〜50 2:51〜100 3:101〜300 4:301以上（2026-11-30 表記チェックの段階料金に合わせた）
 // industry は ec（通販など、注文データで判定できる）／ meet（人材・金融・不動産など、面談・審査の結果で判定する）
 const MID = { asp: 1, media: 2, cv: 1, approve: 'manual', check: 'regular', dev: 'regular', report: 'full', industry: 'ec', wage: 4000 };
-const pack = D.PLANS.find(p => p.id === 'pack'), contact = D.PLANS.find(p => p.id === 'contact');
+const pack = D.PLANS.find(p => p.id === 'pack'), contact = D.customPlan([]);
 
 test('calc: 通販の中くらいの運用', () => {
   const c = D.calc(MID);
@@ -61,11 +61,11 @@ test('roi: 工数が残る工数より小さいとき、差し引きはマイナ
   assert.strictEqual(r.netYear, -600000);
 });
 
-test('plan: まるごとパックは確認の月4時間＋料金表に含まれない請求・予算管理が残る', () => {
+test('plan: まるごとパックは確認の月4時間＋料金表に含まれない素材の差し替えと請求・予算管理が残る', () => {
   const r = D.plan(D.calc(MID), MID, pack);
-  assert.strictEqual(r.hoursAfter, 4 + 1.5);
+  assert.strictEqual(r.hoursAfter, 4 + 3 + 1.5);
   assert.strictEqual(r.fee, 115000);
-  assert.strictEqual(r.netMonth, (27 - 5.5) * 4000 - 115000);
+  assert.strictEqual(r.netMonth, (27 - 8.5) * 4000 - 115000);
   assert.strictEqual(r.quote, false);
 });
 
@@ -107,4 +107,67 @@ test('decode: 2026-11-28 の8文字のリンクも読める（メディア数は
 test('decode: 壊れた文字列は null', () => {
   for (const s of ['', 'zzz', '911mrrf4', '111mrrf9', '111mrrf4x', '151mrrfe4', '121mrrfx4', '121mrrfe9', '411mrrf4', null, undefined, '<script>'])
     assert.strictEqual(D.decode(s), null, String(s));
+});
+
+// ---- 窓口代行＋一部のオプション（ケース01の穴6。2026-11-30） ----
+// オプション: approval（成果承認）／check（表記チェック）／report（月次レポート）／dev（新規メディアの調査・開拓）
+test('customPlan: オプションなしは、これまでの「窓口代行だけ」と同じ', () => {
+  const p = D.customPlan([]), r = D.plan(D.calc(MID), MID, p);
+  assert.strictEqual(p.name, '窓口代行だけ');
+  assert.strictEqual(r.fee, 30000);
+  assert.strictEqual(r.hoursAfter, 27 - 4.5 - 2 + 2);
+});
+
+test('customPlan: 成果承認と表記チェックを足すと、その料金と作業が加わる', () => {
+  const p = D.customPlan(['approval', 'check']), r = D.plan(D.calc(MID), MID, p);
+  assert.strictEqual(p.name, '窓口代行＋成果承認・表記チェック');
+  assert.strictEqual(r.fee, 30000 + 3 * 3000 + 35000);              // ASP 3社・提携メディア51〜100
+  assert.strictEqual(r.hoursAfter, 27 - (4.5 + 2 + 2.5 + 2) + 2);
+  assert.strictEqual(r.quote, false);
+});
+
+test('customPlan: 成果承認は ASP 1社3,000円、5社目から2,000円', () => {
+  assert.strictEqual(D.fee(D.customPlan(['approval']), { asp: 2, media: 0 }), 30000 + 2 * 10000 + 4 * 3000 + 2000);
+});
+
+test('customPlan: 4つすべて足すと、個別の合計 99,000円（ASP 3社・20サイトまで）', () => {
+  assert.strictEqual(D.fee(D.customPlan(['approval', 'check', 'report', 'dev']), { asp: 1, media: 0 }), 99000);
+});
+
+test('customPlan: 表記チェックを足して100サイト超なら見積もりの印', () => {
+  const a = { ...MID, media: 4 };
+  assert.strictEqual(D.plan(D.calc(a), a, D.customPlan(['check'])).quote, true);
+  assert.strictEqual(D.plan(D.calc(a), a, D.customPlan(['report'])).quote, false);
+});
+
+test('customPlan: 知らないオプションは無視し、並びは決まった順にそろえる', () => {
+  assert.deepStrictEqual(D.customPlan(['dev', 'x', 'approval', 'dev']).options, ['approval', 'dev']);
+});
+
+test('planCode / planFromCode: 共有リンクのプランの部分', () => {
+  assert.strictEqual(D.planCode(D.PLANS[0]), '');
+  assert.strictEqual(D.planCode(D.customPlan([])), 'o-');
+  assert.strictEqual(D.planCode(D.customPlan(['check', 'approval'])), 'o-ak');
+  assert.strictEqual(D.planFromCode('').id, 'pack');
+  assert.deepStrictEqual(D.planFromCode('o-akrd').options, ['approval', 'check', 'report', 'dev']);
+  assert.deepStrictEqual(D.planFromCode('contact').options, []);   // 2026-11-28〜30 の p=contact
+  assert.strictEqual(D.planFromCode('o-zz'), null);
+  assert.strictEqual(D.planFromCode('<b>'), null);
+});
+
+// ---- 決裁シートの「表記のリスク」と「伸びしろ」（ケース01の穴5。2026-11-30） ----
+test('checkRisk: 表記チェックをしていない・たまにだけなら、確認できていない提携メディアの範囲を回答のまま返す', () => {
+  assert.deepStrictEqual(D.checkRisk({ ...MID, check: 'none', media: 1 }), { level: 'none', media: '21〜50' });
+  assert.deepStrictEqual(D.checkRisk({ ...MID, check: 'sometimes', media: 4 }), { level: 'sometimes', media: '301以上' });
+  assert.deepStrictEqual(D.checkRisk({ ...MID, check: 'regular' }), { level: 'regular', media: '51〜100' });
+});
+
+test('growth: 成果1件あたりの粗利から、月5・10・20件増えた場合の目安（月・年）', () => {
+  assert.deepStrictEqual(D.growth(8000), [
+    { add: 5, month: 40000, year: 480000 }, { add: 10, month: 80000, year: 960000 }, { add: 20, month: 160000, year: 1920000 }]);
+});
+
+test('growth: 粗利が空・0・負・数字でない・大きすぎるときは空', () => {
+  for (const v of [undefined, null, '', 0, -1, 'abc', NaN, 100000001]) assert.deepStrictEqual(D.growth(v), [], String(v));
+  assert.strictEqual(D.growth('12000')[0].month, 60000);
 });

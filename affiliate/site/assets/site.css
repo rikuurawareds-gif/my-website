@@ -330,3 +330,5 @@ fieldset.plan-pick{border:0;padding:0;margin:0;flex:1 1 100%;min-width:0}
   .sheet .bar{grid-template-columns:1fr auto;grid-template-areas:"n v" "t t";gap:4px 8px;margin:10px 0}
   .sheet .bar>span:first-child{grid-area:n}.sheet .bar .track{grid-area:t}.sheet .bar .v{grid-area:v}
 }
+.plan-pick .hint{margin:8px 0 0;font-size:13px;color:var(--cyan)}
+.plan-pick .hint[hidden],fieldset.plan-pick[hidden]{display:none}

@@ -19,23 +19,62 @@
   var DEFAULT_WAGE = 5000;
   var PLANS = [
     { id: 'pack', name: 'まるごとパック', base: 90000, perAsp: 10000, approval: true, check: true, remainHours: 4,
-      covers: ['ASP担当とのやり取り', 'メディア対応・掲載確認', '成果の承認', '表記チェック', '新規開拓・提携手続き', '素材・キャンペーン', 'レポート・社内報告'],
-      remainNote: '週1回のまとめ報告の確認と、任せた範囲を超える判断、請求・予算管理（料金表に含まれないため）' },
-    { id: 'contact', name: '窓口代行だけ', base: 30000, perAsp: 10000, approval: false, check: false, remainHours: 2,
-      covers: ['ASP担当とのやり取り', 'メディア対応・掲載確認'],
-      remainNote: '週1回のまとめ報告の確認と判断、窓口以外の作業（成果承認・表記チェック・レポートなど）' }
+      covers: ['ASP担当とのやり取り', 'メディア対応・掲載確認', '成果の承認', '表記チェック', '新規開拓・提携手続き', 'レポート・社内報告'],
+      remainNote: '週1回のまとめ報告の確認と、任せた範囲を超える判断、素材の差し替え作業（メディアへの周知は窓口代行に含みます）、請求・予算管理（料金表に含まれないため）' }
+    // 窓口代行だけは customPlan([]) で作る（下）
   ];
 
   // 表記チェックの段階料金（月・税別。2026-11-30 オーナー決定）。100サイト超は見積もりで、試算には100サイトまでの料金を入れる
   var CHECK_FEE = [10000, 20000, 35000, 35000, 35000];
   function checkFee(mediaIdx) { return { fee: CHECK_FEE[mediaIdx], quote: mediaIdx >= 3 }; }
 
+  // 窓口代行に足せるオプション（docs/pricing.md）。task は任せる作業（calc の作業名）
+  var OPTIONS = [
+    { id: 'approval', code: 'a', name: '成果承認', task: '成果の承認' },
+    { id: 'check', code: 'k', name: '表記チェック', task: '表記チェック' },
+    { id: 'report', code: 'r', name: '月次レポート', task: 'レポート・社内報告' },
+    { id: 'dev', code: 'd', name: '新規メディアの調査・開拓', task: '新規開拓・提携手続き' }
+  ];
+  PLANS.push(customPlan([])); // 窓口代行だけ（オプションなし）
+
+  // 窓口代行＋選んだオプション（ケース01の穴6）。options はオプションの id の配列（知らないものは無視）
+  function customPlan(options) {
+    var opts = OPTIONS.filter(function (o) { return options.indexOf(o.id) >= 0; });
+    var left = OPTIONS.filter(function (o) { return opts.indexOf(o) < 0; }).map(function (o) { return o.name; });
+    return { id: 'custom', name: opts.length ? '窓口代行＋' + opts.map(function (o) { return o.name; }).join('・') : '窓口代行だけ',
+      base: 30000, perAsp: 10000, remainHours: 2, options: opts.map(function (o) { return o.id; }),
+      check: opts.some(function (o) { return o.id === 'check'; }),
+      covers: ['ASP担当とのやり取り', 'メディア対応・掲載確認'].concat(opts.map(function (o) { return o.task; })),
+      remainNote: '週1回のまとめ報告の確認と判断' + (left.length ? '、任せていない作業（' + left.join('・') + 'など）' : '') + '、素材の差し替え作業（メディアへの周知は窓口代行に含みます）、請求・予算管理' };
+  }
+
+  // 共有リンクのプランの部分: まるごとパックは ''、窓口代行＋オプションは 'o-' ＋ オプションの記号（2026-11-28〜30 の 'contact' も読む）
+  function planCode(p) {
+    return p.id === 'pack' ? '' : 'o-' + OPTIONS.filter(function (o) { return p.options.indexOf(o.id) >= 0; }).map(function (o) { return o.code; }).join('');
+  }
+  function planFromCode(c) {
+    if (!c) return PLANS[0];
+    if (c === 'contact') return customPlan([]);
+    var m = /^o-([akrd]*)$/.exec(c);
+    if (!m) return null;
+    return customPlan(OPTIONS.filter(function (o) { return m[1].indexOf(o.code) >= 0; }).map(function (o) { return o.id; }));
+  }
+
   // 委託費（月・税別）。a = 回答（asp・media を使う）。ASP 3社までが基本料金。4社目から窓口 +1万円/社、
   // パックは成果承認も 4社目3,000円・5社目から2,000円/社。パックの表記チェックは20サイトまで込みで、超えたら段階料金との差額
   function fee(p, a) {
     var n = ASP_COUNT[a.asp], f = p.base;
     for (var i = 4; i <= n; i++) f += p.perAsp + (p.approval ? (i === 4 ? 3000 : 2000) : 0);
-    if (p.check) f += checkFee(a.media).fee - CHECK_FEE[0];
+    if (p.id === 'pack') {
+      if (p.check) f += checkFee(a.media).fee - CHECK_FEE[0];
+      return f;
+    }
+    (p.options || []).forEach(function (id) {
+      if (id === 'approval') for (var j = 1; j <= n; j++) f += j <= 4 ? 3000 : 2000;
+      if (id === 'check') f += checkFee(a.media).fee;
+      if (id === 'report') f += 10000;
+      if (id === 'dev') f += 40000;
+    });
     return f;
   }
 
@@ -82,6 +121,19 @@
     return r;
   }
 
+  // 表記のリスク（ケース01の穴5）: 回答のまま返す。新しい数字は作らない
+  var MEDIA_LABEL = ['〜20', '21〜50', '51〜100', '101〜300', '301以上'];
+  function checkRisk(a) { return { level: a.check, media: MEDIA_LABEL[a.media] }; }
+
+  // 伸びしろの目安（ケース01の穴5）: 成果1件あたりの粗利（お客さまが入れる仮定の数字）× 増えた件数。約束ではなく仮定の計算
+  var GROWTH_STEPS = [5, 10, 20];
+  function growth(profitPerCv) {
+    var v = Number(profitPerCv);
+    if (!isFinite(v) || v <= 0 || v > 100000000 || profitPerCv === '' || profitPerCv == null) return [];
+    v = Math.round(v);
+    return GROWTH_STEPS.map(function (n) { return { add: n, month: n * v, year: n * v * 12 }; });
+  }
+
   // 共有リンク用の短い文字列（9文字: ASP・メディア・件数・承認・表記・開拓・レポート・業種・時給）。回答の値だけを入れ、個人情報は入れない。
   // 2026-11-28 の8文字の形（メディア数4区分・業種なし）も読む。
   var CODES = { approve: ['auto', 'a', 'manual', 'm', 'none', 'n'], check: ['regular', 'r', 'sometimes', 's', 'none', 'n'],
@@ -105,5 +157,5 @@
     return a;
   }
 
-  return { calc: calc, roi: roi, plan: plan, fee: fee, checkFee: checkFee, encode: encode, decode: decode, PLANS: PLANS, DEFAULT_WAGE: DEFAULT_WAGE, ASP_COUNT: ASP_COUNT };
+  return { calc: calc, roi: roi, plan: plan, fee: fee, checkFee: checkFee, checkRisk: checkRisk, growth: growth, MEDIA_LABEL: MEDIA_LABEL, customPlan: customPlan, planCode: planCode, planFromCode: planFromCode, OPTIONS: OPTIONS, encode: encode, decode: decode, PLANS: PLANS, DEFAULT_WAGE: DEFAULT_WAGE, ASP_COUNT: ASP_COUNT };
 });
