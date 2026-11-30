@@ -19,8 +19,8 @@
   var DEFAULT_WAGE = 5000;
   var PLANS = [
     { id: 'pack', name: 'まるごとパック', base: 90000, perAsp: 10000, approval: true, check: true, remainHours: 4,
-      covers: ['ASP担当とのやり取り', 'メディア対応・掲載確認', '成果の承認', '表記チェック', '新規開拓・提携手続き', 'レポート・社内報告'],
-      remainNote: '週1回のまとめ報告の確認と、任せた範囲を超える判断、素材の差し替え作業（メディアへの周知は窓口代行に含みます）、請求・予算管理（料金表に含まれないため）' }
+      covers: ['ASP担当とのやり取り', 'メディア対応・掲載確認', '素材・キャンペーン', '成果の承認', '表記チェック', '新規開拓・提携手続き', 'レポート・社内報告'],
+      remainNote: '週1回のまとめ報告の確認と、任せた範囲を超える判断、素材を用意して渡すこと、請求・予算管理（料金表に含まれないため）' }
     // 窓口代行だけは customPlan([]) で作る（下）
   ];
 
@@ -28,6 +28,7 @@
   var CHECK_FEE = [10000, 20000, 35000, 35000, 35000];
   function checkFee(mediaIdx) { return { fee: CHECK_FEE[mediaIdx], quote: mediaIdx >= 3 }; }
 
+  // 素材の差し替え（受け取った素材の ASP への登録・差し替えとメディアへの周知）は窓口代行に含む（2026-11-30 PM。素材を作るのは範囲外）
   // 窓口代行に足せるオプション（docs/pricing.md）。task は任せる作業（calc の作業名）
   var OPTIONS = [
     { id: 'approval', code: 'a', name: '成果承認', task: '成果の承認' },
@@ -44,8 +45,8 @@
     return { id: 'custom', name: opts.length ? '窓口代行＋' + opts.map(function (o) { return o.name; }).join('・') : '窓口代行だけ',
       base: 30000, perAsp: 10000, remainHours: 2, options: opts.map(function (o) { return o.id; }),
       check: opts.some(function (o) { return o.id === 'check'; }),
-      covers: ['ASP担当とのやり取り', 'メディア対応・掲載確認'].concat(opts.map(function (o) { return o.task; })),
-      remainNote: '週1回のまとめ報告の確認と判断' + (left.length ? '、任せていない作業（' + left.join('・') + 'など）' : '') + '、素材の差し替え作業（メディアへの周知は窓口代行に含みます）、請求・予算管理' };
+      covers: ['ASP担当とのやり取り', 'メディア対応・掲載確認', '素材・キャンペーン'].concat(opts.map(function (o) { return o.task; })),
+      remainNote: '週1回のまとめ報告の確認と判断' + (left.length ? '、任せていない作業（' + left.join('・') + 'など）' : '') + '、素材を用意して渡すこと、請求・予算管理' };
   }
 
   // 共有リンクのプランの部分: まるごとパックは ''、窓口代行＋オプションは 'o-' ＋ オプションの記号（2026-11-28〜30 の 'contact' も読む）

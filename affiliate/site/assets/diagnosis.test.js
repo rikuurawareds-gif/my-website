@@ -61,11 +61,11 @@ test('roi: 工数が残る工数より小さいとき、差し引きはマイナ
   assert.strictEqual(r.netYear, -600000);
 });
 
-test('plan: まるごとパックは確認の月4時間＋料金表に含まれない素材の差し替えと請求・予算管理が残る', () => {
+test('plan: まるごとパックは確認の月4時間＋料金表に含まれない請求・予算管理が残る（素材の差し替えは窓口代行に含む。2026-11-30 PM）', () => {
   const r = D.plan(D.calc(MID), MID, pack);
-  assert.strictEqual(r.hoursAfter, 4 + 3 + 1.5);
+  assert.strictEqual(r.hoursAfter, 4 + 1.5);
   assert.strictEqual(r.fee, 115000);
-  assert.strictEqual(r.netMonth, (27 - 8.5) * 4000 - 115000);
+  assert.strictEqual(r.netMonth, (27 - 5.5) * 4000 - 115000);
   assert.strictEqual(r.quote, false);
 });
 
@@ -77,7 +77,7 @@ test('plan: 100サイト超は見積もり（quote）の印が付く。窓口代
 
 test('plan: 窓口代行だけは、窓口の作業以外の時間と確認の2時間が残る', () => {
   const c = D.calc(MID), r = D.plan(c, MID, contact);
-  assert.strictEqual(r.hoursAfter, 27 - 4.5 - 2 + 2);
+  assert.strictEqual(r.hoursAfter, 27 - 4.5 - 2 - 3 + 2);
   assert.strictEqual(r.netMonth, (27 - r.hoursAfter) * 4000 - 30000);
 });
 
@@ -115,14 +115,14 @@ test('customPlan: オプションなしは、これまでの「窓口代行だ�
   const p = D.customPlan([]), r = D.plan(D.calc(MID), MID, p);
   assert.strictEqual(p.name, '窓口代行だけ');
   assert.strictEqual(r.fee, 30000);
-  assert.strictEqual(r.hoursAfter, 27 - 4.5 - 2 + 2);
+  assert.strictEqual(r.hoursAfter, 27 - 4.5 - 2 - 3 + 2);
 });
 
 test('customPlan: 成果承認と表記チェックを足すと、その料金と作業が加わる', () => {
   const p = D.customPlan(['approval', 'check']), r = D.plan(D.calc(MID), MID, p);
   assert.strictEqual(p.name, '窓口代行＋成果承認・表記チェック');
   assert.strictEqual(r.fee, 30000 + 3 * 3000 + 35000);              // ASP 3社・提携メディア51〜100
-  assert.strictEqual(r.hoursAfter, 27 - (4.5 + 2 + 2.5 + 2) + 2);
+  assert.strictEqual(r.hoursAfter, 27 - (4.5 + 2 + 3 + 2.5 + 2) + 2);
   assert.strictEqual(r.quote, false);
 });
 
