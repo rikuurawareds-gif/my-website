@@ -223,6 +223,7 @@
             <div class="sheet-eq"><div><span>浮く時間の人件費換算（月）</span><b id="s-labor"></b></div><i aria-hidden="true">−</i><div><span>委託費（月・税別）</span><b id="s-fee"></b></div><i aria-hidden="true">＝</i><div class="res"><span>差し引き（月）</span><b id="s-month2"></b></div></div>
             <p class="sheet-hours"><span>いまの工数</span><b id="s-now"></b><span>委託後に残る工数</span><b id="s-after"></b><span>減らせる時間</span><b id="s-saved"></b></p>
             <p class="sheet-note" id="s-quote" hidden>提携メディアが100を超えるため、表記チェックは別途お見積もりです。試算の委託費には100サイトまでの料金（35,000円）を入れています。実際の委託費はこれより高くなります。</p>
+            <p class="sheet-note" id="s-volume" hidden>提携メディアが多いと、窓口代行の対応が月100件を超えることがあります。超えた場合は、101件目から1件500円（税別）が加算されます（この試算には含めていません）。</p>
             <p class="sheet-note" id="s-minus" hidden>いまの工数では、委託費のほうが大きくなります。表記チェックのみ（月2万円・税別）など、一部だけ任せる方法もあります。</p>
             <h4>作業ごとの内訳（いまの時間／月）</h4>
             <div class="bars" id="s-bars"></div>
@@ -398,6 +399,7 @@
     $('s-net').classList.toggle('minus', r.netMonth < 0);
     $('s-minus').hidden = r.netMonth >= 0;
     $('s-quote').hidden = !r.quote;
+    $('s-volume').hidden = !(a.media >= 3);   // 提携メディア 101〜300・301以上を選んだ人だけ（2026-12-01 PM）
     $('s-labor').textContent = yen(r.laborSaved);
     $('s-fee').textContent = yen(r.fee);
     $('s-month2').textContent = (r.netMonth < 0 ? '−' : '') + yen(Math.abs(r.netMonth));
