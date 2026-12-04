@@ -1,0 +1,57 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>アフィまかせ 媒体調査の報告書（見本）</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">
+<link rel="stylesheet" href="assets/portal.css">
+<style>
+  /* 報告書の配置: 1列の読み物。左端に順位の大きな数字、右端に推定の幅。印刷すると A4 縦 */
+  .doc { max-width: 920px; margin: 0 auto; padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 28px; }
+  .doc-head { border-bottom: 2px solid var(--ink); padding-bottom: 16px; display: grid; gap: 8px; }
+  .eyebrow { font-size: 12px; letter-spacing: .08em; color: var(--accent-ink); font-weight: 600; }
+  .doc-head h1 { font-size: 26px; }
+  .meta { font-size: 12px; color: var(--ink-2); }
+  .sec { display: grid; gap: 14px; }
+  .sec-h { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; border-bottom: 1px solid var(--rule); padding-bottom: 6px; }
+  .sec-h h2 { margin-right: auto; font-size: 19px; }
+  .facts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .facts-grid > div { background: var(--wash); border-radius: var(--r); padding: 14px 16px; display: grid; gap: 4px; }
+  .facts-grid .k, .u-est .k, .d-row .k { font-size: 12px; color: var(--ink-2); display: block; }
+  .facts-grid b { font-size: 28px; font-weight: 600; line-height: 1.2; }
+  .facts-grid b small, .u-est b small { font-size: 13px; color: var(--ink-2); font-weight: 500; margin-left: 2px; }
+  .facts-grid .s { font-size: 12px; color: var(--ink-2); }
+  .reco { border: 1px solid var(--rule); border-radius: var(--r); padding: 12px 16px; background: var(--sheet); }
+  .reco ol { margin: 6px 0 0; padding-left: 1.4em; display: grid; gap: 4px; }
+  .u-list, .d-list { display: grid; gap: 10px; }
+  .u-row { display: grid; grid-template-columns: 48px minmax(0, 1fr) 200px; gap: 16px; border: 1px solid var(--rule); border-radius: var(--r); padding: 14px 16px; background: var(--sheet); break-inside: avoid; }
+  .rank { font-size: 30px; font-weight: 600; color: var(--accent-ink); line-height: 1; }
+  .u-top { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+  .u-top h3 { margin-right: 4px; }
+  .tag { font-size: 11px; color: var(--ink-2); border: 1px solid var(--rule); border-radius: 4px; padding: 1px 6px; }
+  .u-dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 12px; margin: 8px 0 0; font-size: 13px; }
+  .u-dl dt { color: var(--ink-2); }
+  .u-dl dd { margin: 0; }
+  .u-est { display: grid; gap: 6px; align-content: start; }
+  .u-est b { font-size: 18px; font-weight: 600; }
+  .range { position: relative; height: 8px; background: var(--wash); border-radius: 99px; }
+  .range i { position: absolute; top: 0; bottom: 0; background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: 99px; min-width: 6px; }
+  .d-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px 18px; border-left: 3px solid var(--rule); padding: 8px 14px; break-inside: avoid; }
+  .d-row p { font-size: 13px; }
+  .pitch { margin: 0; padding-left: 1.4em; display: grid; gap: 8px; }
+  .pitch b { display: block; font-size: 13px; color: var(--accent-ink); }
+  .plan { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
+  .asks-box { background: var(--warn-bg); border-radius: var(--r); padding: 12px 16px; }
+  .asks-box ul { margin: 6px 0 0; padding-left: 1.2em; display: grid; gap: 4px; }
+  .doc-foot { border-top: 1px solid var(--rule); padding-top: 12px; font-size: 12px; color: var(--ink-2); display: grid; gap: 4px; }
+  @media (max-width: 640px) { .u-row { grid-template-columns: 36px minmax(0, 1fr); } .u-est { grid-column: 2; } .rank { font-size: 24px; } }
+  @media print { @page { size: A4 portrait; margin: 14mm; } .doc { padding: 0; max-width: none; } .sec { break-inside: auto; } }
+</style>
+
+<main class="doc" id="doc"></main>
+
+<script src="sample-data.js"></script>
+<script src="assets/ui.js"></script>
+<script src="assets/survey.js"></script>
+<script>document.getElementById('doc').innerHTML = Survey.render(SampleData.build('jinzai'));</script>

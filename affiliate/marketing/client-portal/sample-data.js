@@ -250,7 +250,7 @@
       ['記事', 2, 0, 'ASP-C', [2, 6], '低', '規模は小さいが競合がおらず、単価で負けない'],
       ['記事', 1, 1, 'ASP-F', [1, 4], '低', '個人運営で、返事がない可能性がある'],
     ].map(([type, top5, comp, asp, est, pri, why], i) => ({
-      rank: i + 1, name: (type === 'SNS 広告' ? 'SNS 広告面' : sTheme[(i + 3) % sTheme.length]) + '（未提携）' + 'PQRSTUVW'[i], type,
+      rank: i + 1, name: (type === 'SNS 広告' ? 'SNS 広告面' : sTheme[(i + 3) % sTheme.length]) + 'PQRSTUVW'[i], type,
       exposure: type === 'SNS 広告' ? '検索の対象外（SNS 広告の配信面）' : `主要12語のうち ${top5}語で5位以内`,
       competitors: `競合 ${comp}社が掲載`, asp, estimate: { min: est[0], max: est[1] }, priority: pri, reason: why,
       next: asp === '未利用の ASP' ? '新しい ASP との提携を御社に相談したうえで申し込み' : `${asp} の担当に、案件の強みと報酬の比較をそろえて掲載を依頼`,
