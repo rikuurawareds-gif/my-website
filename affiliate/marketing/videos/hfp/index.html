@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<!-- 社内メモ: アフィまかせ 紹介動画（35秒・キネティックタイポ型）。2026-12-04 PM。数値はすべて例。外に出す前に compliance-reviewer を通す。 -->
+<style>
+:root{
+  --bg:#0c1211; --glow:rgba(18,128,116,.42); --cream:#f2efe6; --dim:#2c3a38; --dim2:#71827f;
+  --accent:#2ec4b2; --accent-deep:#0d6e66; --warn:#f2b84b;
+  --jp:"Noto Sans JP",sans-serif; --en:"Montserrat","Noto Sans JP",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg)}
+#root{width:1920px;height:1080px;position:relative;overflow:hidden;background:var(--bg);font-family:var(--jp);color:var(--cream)}
+.bgfx{position:absolute;inset:0}
+#glow{position:absolute;width:1500px;height:1500px;left:900px;top:-300px;border-radius:50%;
+  background:radial-gradient(circle,var(--glow) 0%,rgba(18,128,116,.14) 38%,rgba(12,18,17,0) 68%)}
+.sc{position:absolute;inset:0}
+.in{position:absolute;inset:0}
+.lab{position:absolute;left:160px;top:150px;font-size:44px;font-weight:900;color:var(--accent);letter-spacing:.04em}
+.h{font-weight:900;line-height:1.2;letter-spacing:.01em}
+.num{font-family:var(--en);font-weight:900;line-height:.9;letter-spacing:-.02em}
+.foot{position:absolute;left:160px;bottom:70px;font-size:28px;font-weight:700;color:var(--dim2)}
+.acc{color:var(--accent)}
+
+/* S1 作業の山 */
+#s1 .h{position:absolute;left:160px;top:200px;font-size:96px}
+#s1 .h2{top:330px;font-size:96px}
+.chip{position:absolute;padding:14px 30px;border-radius:999px;border:3px solid var(--dim2);background:#121c1b;
+  font-size:38px;font-weight:700;color:var(--cream);white-space:nowrap}
+
+/* S2 28時間 */
+#s2 .row{position:absolute;left:160px;top:250px;display:flex;align-items:flex-end;gap:24px}
+#s2 .num{font-size:330px;color:var(--accent)}
+#s2 .u{font-size:84px;font-weight:900;padding-bottom:30px}
+#s2 .pre{font-size:84px;font-weight:900;padding-bottom:30px}
+#s2 .grid{position:absolute;left:160px;top:640px;display:grid;grid-template-columns:repeat(14,44px);gap:14px}
+.grid i{display:block;width:44px;height:44px;border-radius:8px;background:var(--dim)}
+#s2 .q{position:absolute;left:1120px;top:640px;font-size:76px;font-weight:900;line-height:1.35}
+
+/* S3 ブランド */
+#s3 .small{position:absolute;left:0;right:0;top:330px;text-align:center;font-size:52px;font-weight:900;color:var(--cream)}
+#s3 .logo{position:absolute;left:0;right:0;top:420px;text-align:center;font-size:210px;font-weight:900;letter-spacing:.02em}
+#s3 .ul{position:absolute;left:330px;width:1260px;top:700px;height:12px;border-radius:6px;background:var(--accent);transform-origin:left center}
+
+/* S4 窓口 */
+#s4 .row{position:absolute;left:160px;top:250px;display:flex;align-items:flex-end;gap:24px}
+#s4 .num{font-size:330px;color:var(--accent)}
+#s4 .u{font-size:84px;font-weight:900;padding-bottom:30px}
+#s4 .grid{position:absolute;left:160px;top:640px;display:grid;grid-template-columns:repeat(25,36px);gap:10px}
+#s4 .grid i{width:36px;height:36px;border-radius:7px}
+#s4 .side{position:absolute;left:1500px;top:250px;display:flex;flex-direction:column;gap:20px}
+.tag{padding:12px 28px;border-radius:12px;background:var(--cream);color:var(--bg);font-size:40px;font-weight:900;white-space:nowrap}
+#s4 .h{position:absolute;left:1420px;top:600px;font-size:84px}
+
+/* S5 成果承認 */
+#s5 .row{position:absolute;left:160px;top:240px;display:flex;align-items:flex-end;gap:20px}
+#s5 .num{font-size:260px;color:var(--cream)}
+#s5 .u{font-size:84px;font-weight:900;padding-bottom:24px}
+#s5 .bar{position:absolute;left:160px;top:560px;width:1600px;height:120px;display:flex;border-radius:14px;overflow:hidden}
+#s5 .seg{height:100%}
+#s5 .ok{background:var(--accent);width:90.05%}
+#s5 .ng{background:var(--dim2);width:8.01%}
+#s5 .ck{background:var(--warn);width:1.94%}
+#s5 .legend{position:absolute;left:160px;top:720px;display:flex;gap:70px;font-size:46px;font-weight:900}
+#s5 .legend b{font-family:var(--en);font-size:76px;margin-left:12px}
+#s5 .msg{position:absolute;left:160px;top:860px;font-size:64px;font-weight:900}
+
+/* S6 表記チェック */
+#s6 .h{position:absolute;left:160px;top:230px;font-size:110px}
+#s6 .list{position:absolute;left:160px;top:520px;display:flex;flex-direction:column;gap:28px}
+.ln{display:flex;align-items:center;gap:30px;font-size:52px;font-weight:900}
+.ln .t{padding:12px 30px;border-radius:12px;border:3px solid var(--dim2);background:#121c1b}
+.ln .st{width:240px;text-align:center;padding:10px 0;border-radius:999px;font-size:40px}
+.st.ng{background:#5a2626;color:#ffd9d4}
+.st.ok{background:var(--accent);color:var(--bg)}
+.st.rt{background:var(--warn);color:var(--bg)}
+#s6 .cal{position:absolute;left:1360px;top:520px;display:flex;gap:16px}
+.d{width:110px;height:130px;border-radius:14px;background:#121c1b;border:3px solid var(--dim2);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:30px;font-weight:700;color:var(--dim2)}
+.d b{font-family:var(--en);font-size:52px;color:var(--cream)}
+.d.on{border-color:var(--accent)}
+
+/* S7 Before/After */
+#s7 .col{position:absolute;left:160px}
+#s7 .tagx{display:inline-block;padding:6px 18px;border-radius:8px;background:var(--dim2);color:var(--bg);font-family:var(--en);font-weight:900;font-size:34px;letter-spacing:.08em}
+#s7 .b1{top:240px}
+#s7 .b1 .v{font-size:120px;color:var(--cream);margin-top:10px}
+#s7 .b2{top:480px}
+#s7 .b2 .tagx{background:var(--accent)}
+#s7 .b2 .v{font-size:230px;color:var(--accent);margin-top:10px}
+#s7 .bars{position:absolute;left:1300px;top:240px;width:420px;height:660px;border-bottom:4px solid var(--dim2);display:flex;align-items:flex-end;justify-content:space-around}
+#s7 .bars i{display:block;width:150px;border-radius:10px 10px 0 0;transform-origin:bottom center}
+#s7 .bb{height:640px;background:var(--dim2)}
+#s7 .ba{height:28px;background:var(--accent)}
+
+/* S8 エンド */
+#s8 .logo{position:absolute;left:0;right:0;top:360px;text-align:center;font-size:190px;font-weight:900}
+#s8 .sub{position:absolute;left:0;right:0;top:620px;text-align:center;font-size:56px;font-weight:900;color:var(--accent)}
+#s8 .cta{position:absolute;left:660px;width:600px;top:760px;text-align:center;font-size:44px;font-weight:900;padding:22px 0;border-radius:999px;border:4px solid var(--cream)}
+#note{position:absolute;right:60px;bottom:40px;font-size:28px;font-weight:700;color:var(--dim2)}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="35" data-width="1920" data-height="1080">
+  <div class="bgfx"><div id="glow"></div></div>
+
+  <section id="s1" class="clip sc" data-start="0" data-duration="4.2" data-track-index="0"><div class="in">
+    <div class="h" id="s1a">アフィリエイトの作業、</div>
+    <div class="h h2" id="s1b">ぜんぶ<span class="acc">ひとり</span>で？</div>
+    <div class="chip" style="left:1330px;top:150px">Chatwork の返信</div>
+    <div class="chip" style="left:1380px;top:290px">成果承認</div>
+    <div class="chip" style="left:1060px;top:420px">表記チェック</div>
+    <div class="chip" style="left:1430px;top:520px">請求の照合</div>
+    <div class="chip" style="left:980px;top:620px">素材の差し替え</div>
+    <div class="chip" style="left:1360px;top:730px">単価の相談</div>
+    <div class="chip" style="left:1040px;top:830px">月次レポート</div>
+    <div class="chip" style="left:180px;top:640px">新しいメディア探し</div>
+    <div class="chip" style="left:300px;top:780px">ASP の管理画面</div>
+    <div class="chip" style="left:620px;top:900px">予算の管理</div>
+  </div></section>
+
+  <section id="s2" class="clip sc" data-start="4.2" data-duration="4.3" data-track-index="0"><div class="in">
+    <div class="lab">あなたの作業時間（例）</div>
+    <div class="row"><span class="pre">月</span><span class="num" id="c2">0</span><span class="u">時間</span></div>
+    <div class="grid" id="g2"></div>
+    <div class="q">本業の<br>合間に。</div>
+  </div></section>
+
+  <section id="s3" class="clip sc" data-start="8.5" data-duration="3.3" data-track-index="0"><div class="in">
+    <div class="small" id="s3s">アフィリエイトの運用を、まるごと外へ</div>
+    <div class="logo" id="s3l">アフィ<span class="acc">まかせ</span></div>
+    <div class="ul" id="s3u"></div>
+  </div></section>
+
+  <section id="s4" class="clip sc" data-start="11.8" data-duration="5" data-track-index="0"><div class="in">
+    <div class="lab">ASP・メディアとのやり取り</div>
+    <div class="row"><span class="num" id="c4">0</span><span class="u">件／月</span></div>
+    <div class="grid" id="g4"></div>
+    <div class="h" id="s4h">窓口ごと、<br><span class="acc">おまかせ</span>。</div>
+  </div></section>
+
+  <section id="s5" class="clip sc" data-start="16.8" data-duration="5.6" data-track-index="0"><div class="in">
+    <div class="lab">成果承認</div>
+    <div class="row"><span class="num" id="c5">0</span><span class="u">件</span></div>
+    <div class="bar"><div class="seg ok"></div><div class="seg ng"></div><div class="seg ck"></div></div>
+    <div class="legend">
+      <div class="lg" style="color:var(--accent)">承認<b>371</b></div>
+      <div class="lg" style="color:var(--dim2)">否認<b>33</b></div>
+      <div class="lg" style="color:var(--warn)">要確認<b>8</b></div>
+    </div>
+    <div class="msg">判断が要る <span style="color:var(--warn)">8件</span> だけ、あなたに。</div>
+  </div></section>
+
+  <section id="s6" class="clip sc" data-start="22.4" data-duration="5" data-track-index="0"><div class="in">
+    <div class="lab">表記チェック</div>
+    <div class="h" id="s6h">直るまで、<span class="acc">追いかける</span>。</div>
+    <div class="list">
+      <div class="ln" id="l1"><span class="t">「業界No.1」根拠なし</span><span class="st ng" id="l1a">要修正</span></div>
+      <div class="ln" id="l2"><span class="t">給与の記載が古い</span><span class="st ng" id="l2a">要修正</span></div>
+    </div>
+    <div class="cal">
+      <div class="d" id="d1">依頼<b>1</b></div>
+      <div class="d" id="d2">期限<b>8</b></div>
+      <div class="d" id="d3">再確認<b>9</b></div>
+    </div>
+    <div class="foot">※一次チェックです。法的な判断ではありません</div>
+  </div></section>
+
+  <section id="s7" class="clip sc" data-start="27.4" data-duration="4" data-track-index="0"><div class="in">
+    <div class="col b1"><span class="tagx">BEFORE</span><div class="h v">月28時間</div></div>
+    <div class="col b2"><span class="tagx">AFTER</span><div class="h v">週に数分</div></div>
+    <div class="bars"><i class="bb"></i><i class="ba"></i></div>
+  </div></section>
+
+  <section id="s8" class="clip sc" data-start="31.4" data-duration="3.6" data-track-index="0"><div class="in">
+    <div class="logo">アフィ<span class="acc">まかせ</span></div>
+    <div class="sub">完全手離れプラン</div>
+    <div class="cta">まずは1分の工数診断から</div>
+  </div></section>
+
+  <div id="note" class="clip" data-start="0" data-duration="35" data-track-index="1">※数値はすべて例です</div>
+</div>
+<script>
+(function(){
+  // 静的なドット（時間で動かすのは中身だけ）
+  var g2=document.getElementById('g2'); for(var i=0;i<28;i++){g2.appendChild(document.createElement('i'));}
+  var g4=document.getElementById('g4'); for(var j=0;j<150;j++){g4.appendChild(document.createElement('i'));}
+  for(var k=0;k<150;k++){g4.children[k].style.background='var(--dim)';}
+
+  var tl=gsap.timeline({paused:true});
+  var E='power3.out';
+  function counter(id,to,at,dur){
+    var o={v:0}, el=document.getElementById(id);
+    tl.to(o,{v:to,duration:dur,ease:'power2.out',onUpdate:function(){el.textContent=Math.round(o.v).toLocaleString('ja-JP');}},at);
+  }
+  function sceneIn(sel,st,du){
+    tl.fromTo(sel+' .in',{scale:1.0},{scale:1.04,duration:du,ease:'none'},st);
+    tl.to(sel+' .in',{opacity:0,duration:0.28,ease:'power1.in'},st+du-0.3);
+  }
+  // 背景の光をゆっくり動かす
+  tl.fromTo('#glow',{x:0,y:0},{x:-700,y:180,duration:35,ease:'sine.inOut'},0);
+
+  // S1
+  sceneIn('#s1',0,4.2);
+  tl.from('#s1a',{y:24,duration:.8,ease:E},0);
+  tl.from('#s1 .chip',{scale:0,opacity:0,duration:.35,ease:'back.out(2.2)',stagger:.16},.5);
+  tl.from('#s1b',{y:60,opacity:0,duration:.6,ease:E},2.3);
+  tl.to('#s1 .chip',{x:function(i){return (i%2?1:-1)*(6+i%3*3);},duration:.07,repeat:9,yoyo:true,ease:'none'},2.6);
+  tl.to('#s1 .chip',{borderColor:'#c9584b',duration:.3},2.6);
+
+  // S2
+  sceneIn('#s2',4.2,4.3);
+  tl.from('#s2 .lab',{y:30,opacity:0,duration:.4,ease:E},4.3);
+  tl.from('#s2 .row',{y:80,opacity:0,duration:.6,ease:E},4.4);
+  counter('c2',28,4.5,1.6);
+  tl.to('#g2 i',{backgroundColor:'#2ec4b2',duration:.05,stagger:1.6/28},4.5);
+  tl.from('#s2 .q',{x:60,opacity:0,duration:.6,ease:E},6.0);
+
+  // S3
+  sceneIn('#s3',8.5,3.3);
+  tl.from('#s3s',{y:30,opacity:0,duration:.45,ease:E},8.6);
+  tl.from('#s3l',{y:120,opacity:0,duration:.7,ease:'expo.out'},8.9);
+  tl.from('#s3u',{scaleX:0,duration:.6,ease:'power2.inOut'},9.5);
+
+  // S4
+  sceneIn('#s4',11.8,5);
+  tl.from('#s4 .lab',{y:30,opacity:0,duration:.4,ease:E},11.9);
+  tl.from('#s4 .row',{y:80,opacity:0,duration:.6,ease:E},12.0);
+  counter('c4',150,12.1,2.0);
+  tl.to('#g4 i',{backgroundColor:'#2ec4b2',duration:.04,stagger:2.0/150},12.1);
+  tl.from('#s4h',{x:80,opacity:0,duration:.7,ease:E},13.9);
+
+  // S5
+  sceneIn('#s5',16.8,5.6);
+  tl.from('#s5 .lab',{y:30,opacity:0,duration:.4,ease:E},16.9);
+  tl.from('#s5 .row',{y:80,opacity:0,duration:.6,ease:E},17.0);
+  counter('c5',412,17.0,1.3);
+  tl.from('#s5 .bar',{scaleX:0,transformOrigin:'left center',duration:.9,ease:'power2.inOut'},17.6);
+  tl.from('#s5 .seg.ng, #s5 .seg.ck',{opacity:0,duration:.3,stagger:.25},18.5);
+  tl.from('#s5 .lg',{y:40,opacity:0,duration:.45,ease:E,stagger:.22},18.6);
+  tl.from('#s5 .msg',{y:40,opacity:0,duration:.6,ease:E},19.8);
+
+  // S6
+  sceneIn('#s6',22.4,5);
+  tl.from('#s6 .lab',{y:30,opacity:0,duration:.4,ease:E},22.5);
+  tl.from('#s6h',{y:80,opacity:0,duration:.6,ease:E},22.6);
+  tl.from('#s6 .ln',{x:-60,opacity:0,duration:.5,ease:E,stagger:.2},23.1);
+  tl.from('#s6 .d',{y:40,opacity:0,duration:.4,ease:E,stagger:.15},23.4);
+  tl.to('#d1',{borderColor:'#2ec4b2',duration:.2},23.9);
+  tl.to('#d2',{borderColor:'#2ec4b2',duration:.2},24.5);
+  tl.to('#d3',{borderColor:'#2ec4b2',duration:.2},25.1);
+  tl.to('#l1a',{backgroundColor:'#2ec4b2',color:'#0c1211',duration:.01},25.2);
+  tl.set('#l1a',{textContent:'修正済み'},25.2);
+  tl.to('#l2a',{backgroundColor:'#f2b84b',color:'#0c1211',duration:.01},25.6);
+  tl.set('#l2a',{textContent:'再依頼'},25.6);
+  tl.from('#s6 .foot',{opacity:0,duration:.4},23.6);
+
+  // S7
+  sceneIn('#s7',27.4,4);
+  tl.from('#s7 .b1',{y:40,opacity:0,duration:.5,ease:E},27.5);
+  tl.from('#s7 .bb',{scaleY:0,duration:.7,ease:'power2.out'},27.6);
+  tl.from('#s7 .b2',{y:60,opacity:0,duration:.6,ease:'expo.out'},28.6);
+  tl.from('#s7 .ba',{scaleY:0,duration:.4,ease:'power2.out'},28.8);
+  tl.to('#s7 .bb',{opacity:.35,duration:.5},29.0);
+
+  // S8
+  tl.from('#s8 .logo',{y:100,opacity:0,duration:.7,ease:'expo.out'},31.5);
+  tl.from('#s8 .sub',{y:30,opacity:0,duration:.5,ease:E},32.0);
+  tl.from('#s8 .cta',{scale:.8,opacity:0,duration:.5,ease:'back.out(2)'},32.4);
+  tl.fromTo('#s8 .in',{scale:1},{scale:1.03,duration:3.6,ease:'none'},31.4);
+
+  
+  window.__timelines=window.__timelines||{};
+  window.__timelines["main"]=tl;
+})();
+</script>
+</body>
+</html>
