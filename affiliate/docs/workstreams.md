@@ -66,7 +66,7 @@
 
 ### SEO・AIO
 - いまの目標: 「工数削減」の記事群（まとめ記事1本＋作業ごとの記事5本）を週2本で公開し、検索と AI の回答から工数診断への流れを作る。設計は `marketing/specs/2026-11-28-kosu-cluster-design.md`
-- 状態: 2026-11-28 工数削減の記事群6本をすべて公開（kosu-sakugen、asp-media-renraku、tokutan、shinki-media、seikyu-yosan、report）。既存の4本からまとめ記事へリンク。コラムは計13本。2026-11-28 コラム一覧（/column/）を作り直し（「まずはここから」・テーマ別の絞り込み・2列カード。原稿に category / featured を追加）。事例001 の内訳はオーナーが公開可と確認済み。次はコラム計画の14番以降（ASP の選び方、No.1表示、薬機法など）
+- 状態: 2026-12-04 コラム17本。検索に表示され始めた（11/28〜12/01 で86回・クリック0・平均約26位）。AI 対策の方針 v2（`marketing/aio-research/2026-12-04-aio-policy-v2.md`）に沿って、順位5〜20位の記事を直している。12/04 は新しい記事2本（sochi-meirei、jinkenhi）、タイトル改善5本、午後に pr-hyoki・kosu-sakugen の FAQ を言い切りの形に直した。次は affiliate-unyo-daiko・report・seika-shonin の FAQ と、毎朝の GSC_クエリから答える記事がない言葉の記事化
 - ほかの担当に頼みたいこと: 下の「受け渡し」を参照
 
 ### 有料note（Note memo）
