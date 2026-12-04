@@ -76,7 +76,8 @@
       `<text class="lbl" x="${(L + W - R) / 2}" y="${H - 10}" text-anchor="middle">${esc(o.xLabel)} →</text>` +
       `<text class="lbl" x="14" y="${(T + H - B) / 2}" transform="rotate(-90 14 ${(T + H - B) / 2})" text-anchor="middle">${esc(o.yLabel)} →</text>`;
     const dots = points.map(p => `<circle class="dot ${GROUP_CLASS[p.group] || ''}" cx="${sx(p.x).toFixed(1)}" cy="${sy(p.y).toFixed(1)}" r="6"><title>${esc(p.label)}（${esc(p.group)}）</title></circle>`).join('');
-    const labels = points.filter(p => p.show).map(p => `<text class="dlbl" x="${(sx(p.x) + 9).toFixed(1)}" y="${(sy(p.y) + 4).toFixed(1)}">${esc(p.label)}</text>`).join('');
+    const labels = points.filter(p => p.show).map(p => { const right = sx(p.x) > W * 0.6;
+      return `<text class="dlbl" x="${(sx(p.x) + (right ? -9 : 9)).toFixed(1)}" y="${(sy(p.y) + 4).toFixed(1)}"${right ? ' text-anchor="end"' : ''}>${esc(p.label)}</text>`; }).join('');
     return `<svg class="chart scatter" viewBox="0 0 ${W} ${H}" role="img" aria-label="量と質の散布図">${quad}${axes}${dots}${labels}</svg>`;
   }
 
