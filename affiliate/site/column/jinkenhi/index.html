@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>アフィリエイト運用の人件費の計算方法：担当者の時間をお金に直す｜アフィまかせ</title><meta name="description" content="アフィリエイト運用の人件費は「運用にかかる月の時間 × 会社負担の時給」で出せます。時給の求め方（給与に会社負担の社会保険料などを足す）、作業ごとの時間の書き出し方、架空の数字での計算例、媒体費に対する比率、外注費と比べるときの注意をまとめました。"><link rel="canonical" href="https://afimakase.ixs-llc.com/column/jinkenhi/">
+<meta property="og:type" content="article"><meta property="og:title" content="アフィリエイト運用の人件費の計算方法：担当者の時間をお金に直す｜アフィまかせ"><meta property="og:description" content="アフィリエイト運用の人件費は「運用にかかる月の時間 × 会社負担の時給」で出せます。時給の求め方（給与に会社負担の社会保険料などを足す）、作業ごとの時間の書き出し方、架空の数字での計算例、媒体費に対する比率、外注費と比べるときの注意をまとめました。"><meta property="og:url" content="https://afimakase.ixs-llc.com/column/jinkenhi/"><meta property="og:site_name" content="アフィまかせ"><meta property="og:image" content="https://afimakase.ixs-llc.com/assets/img/og-column.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070b18">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=20261130c">
+<style>
+.col-hero{background:var(--navy);color:var(--text-inv);padding:40px 0 44px;position:relative;overflow:hidden}
+.col-hero:before{content:"";position:absolute;inset:0;background:radial-gradient(50% 80% at 90% 0%,rgba(51,102,255,.35),transparent 70%)}
+.col-hero .w{position:relative;display:grid;grid-template-columns:1fr 150px;gap:24px;align-items:end}
+.col-hero .w>div{min-width:0}.col-hero .art{width:150px;background:#fff;border-radius:14px;padding:6px;margin-bottom:4px}
+@media (max-width:640px){.col-hero .w{grid-template-columns:1fr}.col-hero .art{display:none}}
+.w{max-width:800px;margin:0 auto;padding:0 20px}
+.crumb{font-size:13px;color:var(--text-inv-sub);margin:0 0 14px}.crumb a{color:var(--text-inv-sub);text-decoration:none}.crumb a:hover{color:#fff}
+.col-hero h1{font-weight:900;font-size:clamp(26px,4.4vw,38px);line-height:1.45;margin:6px 0 14px;color:#fff;text-wrap:balance}
+.meta{font-size:13px;color:var(--text-inv-sub);margin:0}
+article.w{padding-top:36px;padding-bottom:24px;font-size:17px;line-height:1.9}
+article.w>p,article.w>ul,article.w>ol{max-width:42em}
+article h2{font-size:clamp(22px,3vw,26px);line-height:1.5;margin:56px 0 14px;padding-left:16px;border-left:5px solid;border-image:var(--grad) 1}
+article h3{font-size:19px;margin:30px 0 8px}
+.lead{background:var(--bg-sub);border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:0 0 8px}
+.lead strong:first-child{display:inline-block;font-size:12px;letter-spacing:.14em;color:#fff;background:var(--grad);border-radius:999px;padding:2px 12px;margin-bottom:8px}
+.toc{border:1px solid var(--line);border-radius:16px;padding:16px 24px;margin:24px 0;font-size:15px;background:#fff}.toc ol{margin:6px 0;padding-left:20px}.toc a{color:var(--text);text-decoration:none}.toc a:hover{color:var(--blue)}
+.tbl{overflow-x:auto;margin:18px 0}table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}th{background:var(--bg-sub)}
+figure.dia{margin:28px 0;padding:clamp(14px,3vw,24px);background:#fff;border:1px solid var(--line);border-radius:16px}
+figure.dia img{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
+figure.dia figcaption{margin-top:12px;font-size:13px;line-height:1.7;color:var(--text-sub);text-align:center}
+blockquote{margin:18px 0;padding:14px 18px;background:#f7f9ff;border-left:4px solid var(--blue);border-radius:0 12px 12px 0;font-size:15px}
+.cta-box{margin:48px 0;padding:32px 24px;border-radius:20px;background:var(--navy);color:var(--text-inv);text-align:center;position:relative;overflow:hidden}
+.cta-box:before{content:"";position:absolute;inset:0;background:radial-gradient(60% 90% at 100% 0%,rgba(51,102,255,.35),transparent 70%)}
+.cta-box>*{position:relative}.cta-box p{margin:0 0 16px}.cta-box strong{color:#fff;font-size:18px}
+.cta-box .btn{margin:6px}
+.list{display:grid;gap:14px;padding:32px 0}
+.list a{display:block;padding:22px 24px;border:1px solid var(--line);border-radius:16px;color:var(--text);text-decoration:none;background:#fff;transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.list a:hover{transform:translateY(-2px);box-shadow:0 18px 36px -24px rgba(15,20,36,.3)}
+.list a strong{display:block;font-size:18px;line-height:1.5;margin-bottom:6px}.list a span{font-size:14px;color:var(--text-sub)}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "アフィリエイト運用の人件費の計算方法：担当者の時間をお金に直す", "description": "アフィリエイト運用の人件費は「運用にかかる月の時間 × 会社負担の時給」で出せます。時給の求め方（給与に会社負担の社会保険料などを足す）、作業ごとの時間の書き出し方、架空の数字での計算例、媒体費に対する比率、外注費と比べるときの注意をまとめました。", "datePublished": "2026-12-04", "dateModified": "2026-12-04", "inLanguage": "ja", "author": {"@type": "Organization", "name": "合同会社IXS", "alternateName": "IXS LLC", "url": "https://ixs-llc.com/", "description": "Webマーケティングのコンサルティング、アフィリエイト・広告の運用支援"}, "publisher": {"@type": "Organization", "name": "合同会社IXS", "alternateName": "IXS LLC", "url": "https://ixs-llc.com/", "description": "Webマーケティングのコンサルティング、アフィリエイト・広告の運用支援"}, "mainEntityOfPage": "https://afimakase.ixs-llc.com/column/jinkenhi/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://afimakase.ixs-llc.com/"}, {"@type": "ListItem", "position": 2, "name": "コラム", "item": "https://afimakase.ixs-llc.com/column/"}, {"@type": "ListItem", "position": 3, "name": "アフィリエイト運用の人件費の計算方法：担当者の時間をお金に直す", "item": "https://afimakase.ixs-llc.com/column/jinkenhi/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "アフィリエイト運用の人件費はどう計算しますか", "acceptedAnswer": {"@type": "Answer", "text": "「運用にかかる月の時間 × 会社負担の時給」で計算します。時間は作業ごとに書き出して合計し、時給は給与・賞与に会社負担の社会保険料などを足して、年間の労働時間で割って出します。例えば、月20時間・時給3,600円なら、人件費は月7万2,000円です。"}}, {"@type": "Question", "name": "人件費の計算に使う時給は、給与を労働時間で割るだけでよいですか", "acceptedAnswer": {"@type": "Answer", "text": "給与だけで割ると、会社の実際の負担より低く出ます。会社は厚生年金や健康保険などの保険料の会社負担分も払っているため、その分を足して計算します。割合は加入している保険や業種で変わるので、自社の数字は給与計算の担当者に確かめましょう。"}}, {"@type": "Question", "name": "アフィリエイト運用の人件費は、媒体費の何%くらいですか", "acceptedAnswer": {"@type": "Answer", "text": "決まった相場はなく、媒体費が小さいほど比率は高くなります。月20時間・時給5,000円（人件費10万円）で計算すると、媒体費が月30万円なら約33%、月100万円なら10%です。運用の時間は媒体費に比例して増えるわけではないためです。"}}, {"@type": "Question", "name": "広告運用の人件費と外注費は、どう比べればよいですか", "acceptedAnswer": {"@type": "Answer", "text": "「外注前の人件費」と「外注費 ＋ 外注後も社内に残る時間 × 時給」を比べます。外注しても判断や社内報告などの作業は残ることが多く、運用が重めの一例では月80時間のうち約10時間が残る見込みでした。あわせて、空いた時間の使い道や、後回しになっている施策が進むかどうかも比べる材料にします。"}}]}</script>
+<script src="/assets/config.js"></script>
+</head><body data-page-id="col-jinkenhi">
+<header class="site-header"><div class="wrap"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>アフィまかせ</span><small>by IXS</small></a><nav class="nav" aria-label="メイン"><a class="hide-sm" href="/#service">サービス</a><a class="hide-sm" href="/#price">料金</a><a href="/column/">コラム</a><a class="btn sm" href="/#diagnosis">無料で診断</a></nav></div></header>
+<div class="col-hero"><div class="w"><div><div class="crumb"><a href="/">ホーム</a> › <a href="/column/">コラム</a></div>
+<h1>アフィリエイト運用の人件費の計算方法：担当者の時間をお金に直す</h1>
+<p class="meta">公開: 2026-12-04　更新: 2026-12-04　運営: アフィまかせ（合同会社IXS）</p></div><img class="art" src="/assets/img/cat-kosu.svg" alt="" width="150" height="60"></div></div>
+<main><article class="w"><div class="lead"><strong>結論</strong>アフィリエイト運用の人件費は、<strong>「運用にかかる月の時間 × 会社負担の時給」</strong> で計算します。会社負担の時給は、担当者の給与・賞与に、会社が負担する社会保険料などを足し、年間の労働時間で割って出します。例えば、会社負担の時給が3,600円で運用に月20時間かかっていれば、人件費は月7万2,000円です。この金額を媒体費（ASP・メディアへの支払い）と並べて見ると、運用にかかる本当の費用と、外注と比べるときの基準が分かります。</div>
+<nav class="toc"><strong>目次</strong><ol><li><a href="#s1">人件費の計算式</a></li><li><a href="#s2">会社負担の時給の求め方</a></li><li><a href="#s3">作業ごとの時間の書き出し方</a></li><li><a href="#s4">計算例：月20時間と月80時間の場合</a></li><li><a href="#s5">媒体費に対する比率で見る</a></li><li><a href="#s6">外注費と比べるときの注意</a></li><li><a href="#s7">よくある質問</a></li><li><a href="#s8">まとめ</a></li></ol></nav>
+<h2 id="s1">人件費の計算式</h2>
+<div class="tbl"><table><thead><tr><th>求めるもの</th><th>計算式</th></tr></thead><tbody><tr><td>月の人件費</td><td>運用にかかる月の時間 × 会社負担の時給</td></tr><tr><td>会社負担の時給</td><td>（年間の給与・賞与 ＋ 会社負担の社会保険料など）÷ 年間の労働時間</td></tr><tr><td>媒体費に対する人件費の比率</td><td>月の人件費 ÷ 月の媒体費</td></tr><tr><td>人件費を含めた1件あたりの費用</td><td>（月の媒体費 ＋ 月の人件費）÷ 月の成果件数</td></tr></tbody></table></div>
+<p>時間は作業ごとに書き出して合計し、時給は会社の負担で考えるのがポイントです。それぞれの出し方を順に説明します。</p>
+<h2 id="s2">会社負担の時給の求め方</h2>
+<p>担当者の時給を、給与の額面だけで計算すると、会社の実際の負担より低く出ます。会社は給与のほかに、社会保険料の会社負担分を支払っているためです。</p>
+<h3>会社が負担する社会保険料</h3>
+<p>会社は給与のほかに、厚生年金保険や健康保険などの保険料の会社負担分（多くは従業員と半分ずつ）と、雇用保険・労災保険の会社負担分を支払っています。たとえば厚生年金保険の保険料率は18.3%で、これを会社と従業員で半分ずつ負担します（<a href="https://www.nenkin.go.jp/service/kounen/hokenryo/ryogaku/ryogakuhyo/index.html" rel="noopener" target="_blank">日本年金機構</a>、2026年12月時点）。</p>
+<p>健康保険の料率は加入している保険（協会けんぽの都道府県、健康保険組合）によって違い、介護保険は年齢で、雇用保険・労災保険は業種で変わります。料率は年度ごとに改定されることもあるため、<strong>正確な会社負担の割合は、給与計算の担当者に実績を確かめるのが確実です。</strong> この記事の計算例では、目安として給与の <strong>約15%</strong> を会社負担として足しています。</p>
+<h3>社会保険料以外に含めるもの</h3>
+<p>会社によっては、通勤手当、福利厚生、パソコンや席の費用、管理する人の時間なども含めて「1時間あたりの費用」とすることがあります。どこまで含めるかに決まりはありませんが、<strong>社内で比べる数字は、同じ考え方でそろえる</strong> ことが大切です。なお、私たちの他のコラムでは、換算の目安として時給5,000円を使っています。自社の数字で計算すると、これより高くも低くもなりえます。</p>
+<div class="cta-box"><p><strong>任せた場合の費用対効果を、上長に見せられる1枚に</strong><br>9問・1分の無料の工数診断で、いまの工数と、委託費を差し引いた効果の目安（決裁用の試算）が出ます。</p>
+<a class="btn" href="/#diagnosis">工数を診断して試算を作る</a><a class="btn ghost" href="/#contact">無料の伸びしろ診断・表記チェック</a></div><h2 id="s3">作業ごとの時間の書き出し方</h2>
+<p>「運用に月何時間かけているか」をすぐに正確に答えるのは、意外と難しいものです。感覚で答えると、細かい作業が抜けて少なく見積もりやすくなります。次の手順で書き出します。</p>
+<div class="tbl"><table><thead><tr><th>手順</th><th>やること</th></tr></thead><tbody><tr><td>1. 作業を並べる</td><td>ASP担当者とのやり取り、成果の承認、表記の確認、集計と社内報告など、運用の作業を一覧にする（作業の一覧は<a href="/column/kosu-sakugen/">工数を減らす方法</a>を参照）</td></tr><tr><td>2. 頻度と1回の時間を書く</td><td>「毎週・1回1時間」「毎月・1回5時間」のように書き、月の時間に直す</td></tr><tr><td>3. 2週間ほど記録して確かめる</td><td>カレンダーや作業メモで実際の時間を記録し、2の見積もりとのずれを直す</td></tr><tr><td>4. 突発の作業を足す</td><td>問い合わせ、キャンペーンの周知、法改正への対応など、毎月はないが発生する作業を月平均で足す</td></tr><tr><td>5. 関わる人を全員入れる</td><td>担当者だけでなく、承認を判定する営業担当、表記を確認する法務、報告を受ける上長の時間も入れる</td></tr></tbody></table></div>
+<p>5の「担当者以外の時間」は見落とされやすい点です。例えば成果の承認では、営業担当が成約したかどうかを確かめる時間がかかっていることがあります。人によって時給が違う場合は、人ごとに「時間 × 時給」を出して合計します。</p>
+<h2 id="s4">計算例：月20時間と月80時間の場合</h2>
+<p>以下は <strong>架空の数字</strong> による計算例です。</p>
+<p><strong>1. 会社負担の時給を出す</strong></p>
+<div class="tbl"><table><thead><tr><th>項目</th><th>金額・時間</th></tr></thead><tbody><tr><td>担当者の年間の給与・賞与</td><td>600万円</td></tr><tr><td>会社負担の社会保険料など（約15%として）</td><td>90万円</td></tr><tr><td>合計</td><td>690万円</td></tr><tr><td>年間の労働時間（月160時間 × 12か月）</td><td>1,920時間</td></tr><tr><td>会社負担の時給</td><td>690万円 ÷ 1,920時間 ≒ <strong>約3,600円</strong></td></tr></tbody></table></div>
+<p><strong>2. 月の人件費を出す</strong></p>
+<div class="tbl"><table><thead><tr><th>運用にかかる月の時間</th><th>時給3,600円の場合</th><th>時給5,000円の場合</th></tr></thead><tbody><tr><td>月20時間</td><td>7万2,000円</td><td>10万円</td></tr><tr><td>月80時間</td><td>28万8,000円</td><td>40万円</td></tr></tbody></table></div>
+<p>月20時間は、私たちの見立てで多くの広告主に近い時間です。月80時間は、ASP・メディアあわせて約20社と取引する、運用が重めの広告主の一例です（アフィまかせの支援実績ではありません）。同じ運用でも、時給の考え方で金額が4割ほど変わるので、<strong>どの時給で計算したかを数字と一緒に書いておく</strong> と、社内で話がずれません。</p>
+<h2 id="s5">媒体費に対する比率で見る</h2>
+<p>人件費は、媒体費と並べて比率で見ると、運用の費用がどれくらい膨らんでいるかが分かります。月20時間・時給5,000円（人件費10万円）の場合で比べると、次のようになります。</p>
+<div class="tbl"><table><thead><tr><th>月の媒体費</th><th>人件費の比率</th><th>媒体費と人件費の合計</th></tr></thead><tbody><tr><td>30万円</td><td>約33%</td><td>40万円</td></tr><tr><td>50万円</td><td>20%</td><td>60万円</td></tr><tr><td>100万円</td><td>10%</td><td>110万円</td></tr><tr><td>200万円</td><td>5%</td><td>210万円</td></tr></tbody></table></div>
+<p>運用の時間は媒体費に比例して増えるわけではないため、<strong>媒体費が小さいほど、人件費の比率は高くなります。</strong> 媒体費が月30万円の広告主では、媒体費の3分の1ほどの人件費がかかっている計算です。</p>
+<p>成果1件あたりの費用（CPA）も、人件費を含めて見ておくと判断を誤りにくくなります。例えば、媒体費50万円で成果が100件なら、媒体費だけのCPAは5,000円です。人件費10万円を含めると、（50万円 ＋ 10万円）÷ 100件 ＝ <strong>6,000円</strong> になります。他の広告手法とCPAを比べるときは、両方の手法で人件費を含めた数字をそろえて比べます。</p>
+<h2 id="s6">外注費と比べるときの注意</h2>
+<p>人件費を出すと、外注の費用と比べたくなります。内製と外注の判断の基準そのものは<a href="/column/inhouse-gaichu/">内製と外注どちらがよい？</a>で解説しているので、ここでは計算で間違えやすい点だけを挙げます。</p>
+<div class="tbl"><table><thead><tr><th>注意する点</th><th>理由と考え方</th></tr></thead><tbody><tr><td>社内に残る時間を足す</td><td>外注しても、判断や社内データの提供、定例、社内報告などは残ることが多い。比べる式は「外注費 ＋ 社内に残る時間 × 時給」</td></tr><tr><td>切り替えの時間を見込む</td><td>外注先への引き継ぎ、ASP・メディアへの連絡先の変更の案内など、最初の数か月は一時的に時間が増えることがある</td></tr><tr><td>人件費は自動では減らない</td><td>担当者の給与は外注しても変わらない。減るのは運用の時間で、空いた時間を何に使うかで効果が決まる</td></tr><tr><td>止まっている施策も比べる</td><td>時間が足りずに後回しになっている新規メディアの開拓や単価の交渉は、時間の計算に出てこない。外注で進むなら、その分の成果の伸びも比べる材料になる</td></tr></tbody></table></div>
+<p>先ほどの月80時間の一例では、運用代行会社に任せても、月10時間ほどの作業が広告主に残る見込みでした（他の運用代行会社に任せる場合の見込みで、アフィまかせの実績ではありません）。時給3,600円で計算すると、次のようになります。</p>
+<blockquote>外注前の人件費: 80時間 × 3,600円 ＝ 28万8,000円<br>外注後に残る人件費: 10時間 × 3,600円 ＝ 3万6,000円<br>→ 時間だけで見ると、外注費が <strong>月25万2,000円</strong> を下回れば、外注前より費用は下がる計算</blockquote>
+<p>ただし、上の表のとおり、浮いた時間の使い道と止まっている施策の価値で、実際の判断は変わります。外注の費用の相場や中身は<a href="/column/affiliate-unyo-daiko/">アフィリエイトの運用代行とは</a>を参照してください。</p>
+<h2 id="s7">よくある質問</h2>
+<h3>アフィリエイト運用の人件費はどう計算しますか</h3>
+<p>「運用にかかる月の時間 × 会社負担の時給」で計算します。時間は作業ごとに書き出して合計し、時給は給与・賞与に会社負担の社会保険料などを足して、年間の労働時間で割って出します。例えば、月20時間・時給3,600円なら、人件費は月7万2,000円です。</p>
+<h3>人件費の計算に使う時給は、給与を労働時間で割るだけでよいですか</h3>
+<p>給与だけで割ると、会社の実際の負担より低く出ます。会社は厚生年金や健康保険などの保険料の会社負担分も払っているため、その分を足して計算します。割合は加入している保険や業種で変わるので、自社の数字は給与計算の担当者に確かめましょう。</p>
+<h3>アフィリエイト運用の人件費は、媒体費の何%くらいですか</h3>
+<p>決まった相場はなく、媒体費が小さいほど比率は高くなります。月20時間・時給5,000円（人件費10万円）で計算すると、媒体費が月30万円なら約33%、月100万円なら10%です。運用の時間は媒体費に比例して増えるわけではないためです。</p>
+<h3>広告運用の人件費と外注費は、どう比べればよいですか</h3>
+<p>「外注前の人件費」と「外注費 ＋ 外注後も社内に残る時間 × 時給」を比べます。外注しても判断や社内報告などの作業は残ることが多く、運用が重めの一例では月80時間のうち約10時間が残る見込みでした。あわせて、空いた時間の使い道や、後回しになっている施策が進むかどうかも比べる材料にします。</p>
+<h2 id="s8">まとめ</h2>
+<p>アフィリエイト運用の人件費は、作業ごとに書き出した月の時間に、会社負担の時給を掛けて出します。時給は給与だけでなく社会保険料などの会社負担を含めて考え、どの時給で計算したかを数字と一緒に残します。出した人件費は媒体費と並べて比率やCPAで見ると、運用の本当の費用が分かり、外注と比べるときの基準にもなります。時間の減らし方は<a href="/column/kosu-sakugen/">アフィリエイト運用の工数を減らす方法</a>、承認作業の時間については<a href="/column/seika-shonin/">成果承認のやり方</a>も参考にしてください。</p>
+<p>※社会保険料についての記述は2026年12月時点の一般的な説明で、個別の給与計算や労務・税務の判断ではありません。自社の金額は、給与計算の担当者や社会保険労務士などの専門家に確認してください。</p>
+<p>&lt;!-- 出典（確認日 2026-12-04）: 厚生年金保険料率18.3% 日本年金機構 https://www.nenkin.go.jp/service/kounen/hokenryo/ryogaku/ryogakuhyo/index.html --&gt;</p><div class="cta-box"><p><strong>任せた場合の費用対効果を、上長に見せられる1枚に</strong><br>9問・1分の無料の工数診断で、いまの工数と、委託費を差し引いた効果の目安（決裁用の試算）が出ます。</p>
+<a class="btn" href="/#diagnosis">工数を診断して試算を作る</a><a class="btn ghost" href="/#contact">無料の伸びしろ診断・表記チェック</a></div></article></main><footer class="site-footer"><div class="wrap">
+<div class="top"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>アフィまかせ</span></a><nav aria-label="フッター"><a href="/#service">サービス</a><a href="/#price">料金</a><a href="/column/">コラム</a><a href="/#contact">お問い合わせ</a><a href="/privacy.html">プライバシーポリシー</a></nav></div>
+<p class="op">アフィまかせは、合同会社IXS（イクス）が運営するアフィリエイト運用支援サービスです。運営会社: <a href="https://ixs-llc.com/" rel="noopener">合同会社IXS</a><br>本サイトの記事は一般的な情報の提供を目的としたもので、個別の事案についての法的な助言ではありません。<br>アフィまかせは、連絡の下書きやデータの判定に AI を使っています。はじめはすべて担当者が確認してから送り、自動にするのは御社と合意した定型の連絡だけです。金額や契約に関わる連絡は、必ず人が確認します。</p>
+<p class="copy">© IXS LLC.</p>
+</div></footer>
+<script src="/assets/track.js"></script>
+</body></html>

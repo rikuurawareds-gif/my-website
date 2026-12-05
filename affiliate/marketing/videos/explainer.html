@@ -1,0 +1,174 @@
+<title>アフィまかせ 動く説明</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: 上にトラック選択、中央に16:9の「画面」、下に字幕と操作。画面の中身は業務ツール風のモック */
+:root{
+  --bg:#eef1f0; --surface:#ffffff; --ink:#18222b; --muted:#5b6872; --line:#d5dcdb;
+  --accent:#0d6e66; --accent-soft:#d8ece9; --ok:#1f7a3a; --ok-soft:#dcefe1; --warn:#a86300; --warn-soft:#fbecd2;
+  --ng:#6b7178; --ng-soft:#e6e8ea; --bad:#b4232a; --bad-soft:#f8dcdc; --stage:#f7f9f8; --cap:#18222b; --capfg:#ffffff;
+  --sans:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12181c; --surface:#1b2328; --ink:#e6ecef; --muted:#9aa8b1; --line:#2d383f;
+  --accent:#4cbfb3; --accent-soft:#173a37; --ok:#6fcf8a; --ok-soft:#18331f; --warn:#f0b45a; --warn-soft:#3a2c14;
+  --ng:#a7adb3; --ng-soft:#2a3136; --bad:#ff8a8f; --bad-soft:#3d1b1d; --stage:#161d21; --cap:#e6ecef; --capfg:#12181c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12181c; --surface:#1b2328; --ink:#e6ecef; --muted:#9aa8b1; --line:#2d383f;
+  --accent:#4cbfb3; --accent-soft:#173a37; --ok:#6fcf8a; --ok-soft:#18331f; --warn:#f0b45a; --warn-soft:#3a2c14;
+  --ng:#a7adb3; --ng-soft:#2a3136; --bad:#ff8a8f; --bad-soft:#3d1b1d; --stage:#161d21; --cap:#e6ecef; --capfg:#12181c; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6}
+.wrap{max-width:1040px;margin:0 auto;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:14px}
+h1{font-size:22px;margin:0;text-wrap:balance}
+.sub{color:var(--muted);margin:0;font-size:13px}
+.tracks{display:flex;flex-wrap:wrap;gap:8px}
+.tracks button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:6px 12px;border-radius:999px;cursor:pointer}
+.tracks button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--capfg)}
+.tracks button:focus-visible,.ctl button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.player{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.screen{position:relative;aspect-ratio:16/9;max-width:100%;background:var(--stage);overflow:hidden}
+.scene{position:absolute;inset:0;padding:4% 5%;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.note{position:absolute;right:10px;bottom:8px;font-size:10px;color:var(--muted)}
+.caption{background:var(--cap);color:var(--capfg);padding:12px 16px;font-size:17px;font-weight:700;min-height:3.2em;display:flex;align-items:center;text-wrap:balance}
+.ctl{display:flex;align-items:center;gap:10px;padding:10px 14px;border-top:1px solid var(--line);flex-wrap:wrap}
+.ctl button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:5px 12px;border-radius:6px;cursor:pointer}
+.bar{flex:1;min-width:120px;display:flex;gap:3px}
+.bar i{flex:1;height:5px;border-radius:3px;background:var(--line);overflow:hidden;position:relative}
+.bar i b{position:absolute;inset:0;width:0;background:var(--accent)}
+.bar i.done b{width:100%}
+.time{font-family:var(--mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+/* 出てくる順 */
+.a{opacity:0;transform:translateY(8px);animation:in .45s ease forwards}
+@keyframes in{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.a{animation:none;opacity:1;transform:none}}
+/* 部品 */
+.title{font-size:clamp(20px,4vw,40px);font-weight:700;text-align:center;text-wrap:balance}
+.title small{display:block;font-size:.45em;color:var(--muted);font-weight:500;margin-top:6px}
+.row{display:flex;gap:12px;align-items:stretch;min-width:0}
+.col{display:flex;flex-direction:column;gap:8px;min-width:0;flex:1}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:clamp(10px,1.45vw,14px);min-width:0}
+.box h4{margin:0 0 6px;font-size:1em;display:flex;justify-content:space-between;gap:8px}
+.tag{font-size:.78em;padding:1px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap;font-weight:700}
+.tag.ok{background:var(--ok-soft);color:var(--ok)}.tag.warn{background:var(--warn-soft);color:var(--warn)}.tag.ng{background:var(--ng-soft);color:var(--ng)}.tag.bad{background:var(--bad-soft);color:var(--bad)}
+.msg{display:flex;gap:8px;align-items:flex-start}
+.av{flex:none;width:2.2em;height:2.2em;border-radius:50%;display:grid;place-items:center;font-size:.8em;font-weight:700;background:var(--ng-soft);color:var(--ink)}
+.av.me{background:var(--accent);color:var(--capfg)}
+.bub{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 10px;min-width:0}
+.bub .who{font-size:.8em;color:var(--muted)}
+.room{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:clamp(10px,1.45vw,14px)}
+.room .hd{padding:6px 12px;border-bottom:1px solid var(--line);font-weight:700;display:flex;justify-content:space-between}
+.room .bd{padding:10px 12px;display:flex;flex-direction:column;gap:8px;background:var(--stage)}
+.req{border:2px solid var(--warn);background:var(--surface);border-radius:8px;padding:10px 12px;font-size:clamp(10px,1.4vw,14px)}
+.req ul{margin:4px 0;padding-left:1.2em}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.btns span{border:1px solid var(--accent);color:var(--accent);border-radius:6px;padding:2px 10px;font-weight:700}
+.btns span.on{background:var(--accent);color:var(--capfg)}
+table.t{border-collapse:collapse;width:100%;font-family:var(--mono);font-size:clamp(9px,1.25vw,13px)}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:3px 6px;text-align:left;white-space:nowrap}
+table.t th{color:var(--muted);font-weight:600;font-family:var(--sans)}
+tr.ok td{background:var(--ok-soft)}tr.ng td{background:var(--ng-soft)}tr.warn td{background:var(--warn-soft)}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.big{font-size:clamp(18px,3.2vw,34px);font-weight:700;font-family:var(--mono)}
+.steps{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.steps .box{text-align:center;flex:1;min-width:0}
+.arrow{align-self:center;color:var(--muted);font-weight:700}
+.article{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:clamp(10px,1.45vw,14px);line-height:1.8}
+.article .h{font-weight:700;font-size:1.15em;margin-bottom:4px}
+.mk{text-decoration:underline wavy var(--bad);text-underline-offset:3px;background:var(--bad-soft)}
+.check{display:flex;gap:8px;align-items:center}
+.check .c{width:1.3em;height:1.3em;border-radius:4px;background:var(--ok);color:var(--capfg);display:grid;place-items:center;font-size:.8em;font-weight:700;flex:none}
+.check .c.x{background:var(--bad)}
+.meter{height:10px;background:var(--ng-soft);border-radius:5px;overflow:hidden}
+.meter b{display:block;height:100%;background:var(--accent);width:0;animation:grow 1.2s ease forwards}
+@keyframes grow{to{width:var(--w)}}
+@media (prefers-reduced-motion: reduce){.meter b{animation:none;width:var(--w)}}
+.foot{color:var(--muted);font-size:12px}
+@media (max-width:640px){.caption{font-size:14px}.row{gap:6px}.box,.room,.req,.article{padding:6px 8px}}
+</style>
+
+<div class="wrap">
+  <div>
+    <h1>アフィまかせ 動く説明</h1>
+    <p class="sub">契約後に、お客さまの手元で何が起きるかを、場面ごとに見せる説明です。社内確認用の試作で、動画にする前の版です。</p>
+  </div>
+  <div class="tracks" id="tracks" role="group" aria-label="説明の選択"></div>
+  <div class="player">
+    <div class="screen" id="screen" aria-live="polite"></div>
+    <div class="caption" id="caption"></div>
+    <div class="ctl">
+      <button id="prev" type="button">前へ</button>
+      <button id="play" type="button">一時停止</button>
+      <button id="next" type="button">次へ</button>
+      <div class="bar" id="bar"></div>
+      <span class="time" id="time"></span>
+    </div>
+  </div>
+  <p class="foot">※画面はイメージです。会社名・メディア名・数値はすべて架空で、実在の ASP やツールの画面ではありません。表記チェックは一次チェックで、法的な判断ではありません。</p>
+</div>
+
+<script>
+var A=function(d,html,cls){return '<div class="a '+(cls||'')+'" style="animation-delay:'+d+'ms">'+html+'</div>'};
+var S=function(d,html){return '<span class="a" style="display:inline-block;animation-delay:'+d+'ms">'+html+'</span>'};
+var TR=[
+{name:'① 全体の流れ',scenes:[
+ {t:6,c:'アフィまかせ ご利用の流れ',h:A(0,'<div class="title">ご利用の流れ<small>問い合わせから、毎日の運用まで</small></div>')},
+ {t:7,c:'まずは1分の工数診断で、いまの作業時間をつかみます',h:A(0,'<div class="row"><div class="box col"><h4>工数診断 <span class="tag">9問・1分</span></h4>ASP の数：4〜6社<br>提携メディア：21〜100<br>月の成果：201〜500件</div>')+A(700,'<div class="box col" style="text-align:center"><h4>結果</h4><div class="big">月 28 時間</div>金額にすると 約 112,000円</div></div>')},
+ {t:8,c:'30分のお打ち合わせで、任せる範囲とお見積もりを決めます。「ここまでは任せる」は書面で決めます',h:'<div class="steps">'+A(0,'<div class="box"><h4>お打ち合わせ</h4>いまの作業と困りごと</div>')+A(500,'<div class="arrow">→</div>')+A(700,'<div class="box"><h4>お見積もり</h4>上長への説明用の試算つき</div>')+A(1200,'<div class="arrow">→</div>')+A(1400,'<div class="box"><h4>申込書・委任範囲の合意書</h4>例：単価の変更は ±10% まで</div>')+'</div>'},
+ {t:8,c:'導入は1週間。1週目の終わりに「現状レポート」をお渡しします',h:'<div class="row"><div class="box col"><h4>1週目にお願いすること</h4>'+A(200,'<div class="check"><span class="c">✓</span>ヒアリングシートの記入</div>')+A(700,'<div class="check"><span class="c">✓</span>Chatwork のルームへの招待</div>')+A(1200,'<div class="check"><span class="c">✓</span>ASP 管理画面のログインのお預け（または担当者の追加）</div>')+'</div>'+A(1900,'<div class="box col"><h4>現状レポート <span class="tag">1週目</span></h4>主な提携メディア 20サイトの表記の一次チェック<br>止まっているメディア：7社<br>伸びしろの見立て</div>')+'</div>'},
+ {t:7,c:'あとは、届いた「確認のお願い」に返すだけです',h:'<div class="steps">'+A(0,'<div class="box"><h4>毎日</h4>確認のお願い<br>（判断が要るものだけ）</div>')+A(600,'<div class="box"><h4>毎週</h4>まとめ報告</div>')+A(1200,'<div class="box"><h4>毎月</h4>成果承認・レポート</div>')+'</div>'}
+]},
+{name:'② Chatwork の窓口',scenes:[
+ {t:6,c:'ASP・メディアとのやり取りは、アフィまかせが窓口になります',h:A(0,'<div class="title">Chatwork の窓口代行<small>お客さまもルームに残るので、やり取りはいつでも見られます</small></div>')},
+ {t:9,c:'任された範囲は、その場で返します',h:'<div class="room"><div class="hd"><span>ASP-A × サンプル人材</span><span class="tag">参加：ASP担当・アフィまかせ・お客さま</span></div><div class="bd">'+A(0,'<div class="msg"><span class="av">A</span><div class="bub"><div class="who">ASP-A 担当</div>来月の特集用に、バナーの差し替えをお願いできますか？</div></div>')+A(1600,'<div class="msg"><span class="av me">ま</span><div class="bub"><div class="who">アフィまかせ 担当</div>承知しました。本日中に差し替えて、提携メディアにも周知します。</div></div>')+'</div></div>'+A(3000,'<div style="text-align:right"><span class="tag">今月の対応 37件</span></div>')},
+ {t:8,c:'単価や条件など、判断が要るものが来たら…',h:'<div class="room"><div class="hd"><span>転職ブログA（メール）</span></div><div class="bd">'+A(0,'<div class="msg"><span class="av">B</span><div class="bub"><div class="who">転職ブログA</div>来月の特集で上位に載せる条件として、成果単価を 3,000円 → 3,600円 にしていただけませんか？</div></div>')+A(1800,'<div class="msg"><span class="av me">ま</span><div class="bub"><div class="who">アフィまかせ 担当</div>ありがとうございます。社内で確認して、本日中にお返事します。</div></div>')+'</div></div>'},
+ {t:11,c:'お客さまに「確認のお願い」が届きます。理由と、こちらの案つきです',h:A(0,'<div class="req"><b>【確認のお願い】</b>転職ブログA から、特集の掲載条件として単価の引き上げの相談です。<ul><li>3,000円 → 3,600円（合意書の範囲 ±10% を超えるため確認）</li><li>直近3か月の成果：月12件、承認率 85%</li><li>こちらの案：特集の1か月だけ 3,400円 で返答</li></ul><div class="btns"><span>OK（3,400円・1か月）</span><span>3,600円でOK</span><span>見送り</span></div></div>')},
+ {t:8,c:'一言返せば、あとはこちらで進めます',h:A(0,'<div class="req"><b>【確認のお願い】</b>転職ブログA の単価の相談<div class="btns"><span class="on">OK（3,400円・1か月）</span><span>3,600円でOK</span><span>見送り</span></div></div>')+A(1500,'<div class="msg"><span class="av me">ま</span><div class="bub"><div class="who">アフィまかせ → 転職ブログA</div>特集の1か月間、3,400円でお受けします。素材は本日お送りします。</div></div>')},
+ {t:6,c:'判断はお客さま。やり取りはアフィまかせ',h:A(0,'<div class="title">判断はお客さま。<br>やり取りはアフィまかせ。</div>')}
+]},
+{name:'③ 成果承認',scenes:[
+ {t:6,c:'成果承認を、判定から管理画面への反映まで',h:A(0,'<div class="title">成果承認<small>判定・反映・金額の整理まで</small></div>')},
+ {t:8,c:'締め日のあと、各 ASP の管理画面から成果を集めます',h:'<div class="row">'+['ASP-A','ASP-B','ASP-C','ASP-D','ASP-E','ASP-F'].map(function(n,i){return A(i*300,'<div class="box" style="text-align:center"><h4 style="justify-content:center">'+n+'</h4>管理画面（イメージ）<br><span class="tag ok">成果 取得済み</span></div>','col')}).join('')+'</div>'+A(2200,'<div style="text-align:center" class="big">合計 412件</div>')},
+ {t:7,c:'お客さまは、応募データをフォルダに置くだけです',h:A(0,'<div class="box"><h4>応募データ.csv <span class="tag">お客さまがフォルダに置く</span></h4><table class="t"><tr><th>応募番号</th><th>応募日</th><th>選考状況</th></tr><tr><td>R-10231</td><td>11/02</td><td>面接済み</td></tr><tr><td>R-10232</td><td>11/02</td><td>重複応募</td></tr><tr><td>R-10240</td><td>11/05</td><td>（記録なし）</td></tr></table><div class="foot">氏名・電話番号・メールアドレスはいただきません</div></div>')},
+ {t:10,c:'決めていただいた承認基準で、1件ずつ判定します',h:A(0,'<div class="box"><table class="t"><tr><th>ASP</th><th>成果ID</th><th>応募番号</th><th>判定</th><th>理由</th></tr><tr class="ok"><td>ASP-A</td><td>A-55801</td><td>R-10231</td><td>承認</td><td>応募を確認</td></tr><tr class="ng"><td>ASP-B</td><td>B-20944</td><td>R-10232</td><td>否認</td><td>重複</td></tr><tr class="warn"><td>ASP-C</td><td>C-77310</td><td>R-10240</td><td>要確認</td><td>選考の記録なし</td></tr></table></div>')+A(1800,'<div class="row"><div class="box col"><span class="tag ok">承認 371</span></div><div class="box col"><span class="tag ng">否認 33（重複21・テスト4・キャンセル8）</span></div><div class="box col"><span class="tag warn">要確認 8</span></div></div>')},
+ {t:9,c:'データで決められないものだけ、確認をお願いします。反映の前には、お客さまが一覧を確認します（最初の3か月）',h:A(0,'<div class="req"><b>【確認のお願い】11月分の成果</b><ul><li>承認 371件・否認 33件（理由つきの一覧はフォルダに置きました）</li><li><b>判断が要るもの 8件</b>：面接の結果がデータにないもの</li></ul><div class="btns"><span>一覧を開く</span><span class="on">反映OK</span></div></div>')+A(2200,'<div style="text-align:right"><span class="tag ok">6社の管理画面に、理由つきで反映済み</span></div>')},
+ {t:11,c:'結果は、ASP ごとの金額と当月の予算の消化まで。請求書との照合も行います',h:'<div class="row"><div class="box col">'+A(0,'<h4>11月 ASP ごとの承認額</h4><table class="t"><tr><th>ASP</th><th>承認</th><th>承認額</th></tr><tr><td>ASP-A</td><td class="num">142</td><td class="num">426,000円</td></tr><tr><td>ASP-B</td><td class="num">88</td><td class="num">264,000円</td></tr><tr><td>ASP-C ほか</td><td class="num">141</td><td class="num">290,000円</td></tr></table>')+'</div><div class="box col">'+A(800,'<h4>当月の予算</h4>予算 1,200,000円／見込み 980,000円<div class="meter"><b style="--w:82%"></b></div>消化 82%')+A(2000,'<h4 style="margin-top:8px">請求書との照合</h4><span class="tag warn">ASP-C：差額 6,600円（要確認）</span>')+'</div></div>'},
+ {t:6,c:'ログインを共有できない場合は、成果のデータをいただく形（CSV 方式）でも対応します',h:A(0,'<div class="title">判定・反映・数字の整理まで<small>ログインを共有できない場合は CSV 方式も選べます（反映はお客さま）</small></div>')}
+]},
+{name:'④ 表記チェック',scenes:[
+ {t:6,c:'表記チェックは、直るまで追いかけます',h:A(0,'<div class="title">表記チェック<small>チェック → 修正のお願い → 再確認</small></div>')},
+ {t:9,c:'御社のルールに沿って、提携メディアの記事を一次チェックします',h:A(0,'<div class="article"><div class="h">【2026年版】登録販売者の求人サイトおすすめ5選</div>サンプル人材の求人サイトは、'+S(600,'<span class="mk">業界No.1の求人数</span>')+'。未経験からでも始めやすく、'+S(1200,'<span class="mk">月給35万円以上が当たり前</span>')+'です。</div>')+A(2000,'<div class="row"><div class="box col"><span class="tag bad">根拠の記載なし</span> 「業界No.1」</div><div class="box col"><span class="tag bad">条件が古い・言い切り</span> 「月給35万円以上が当たり前」</div></div>')},
+ {t:8,c:'ASP が決めた形式で、修正をお願いします',h:A(0,'<div class="box"><h4>ASP-B 修正依頼フォーム（イメージ）<span class="tag">ASP 指定の形式</span></h4>対象メディア：転職ブログA<br>対象の記事：登録販売者の求人サイトおすすめ5選<br>修正内容：「業界No.1」を削除、給与の記載を最新の求人票に合わせる<br>期限：12/18</div>')+A(1800,'<div style="text-align:right"><span class="tag ok">送信済み</span></div>')},
+ {t:9,c:'期限が来たら確認します。直っていなければ、もう一度お願いします',h:'<div class="box"><h4>12/18 再確認</h4>'+A(0,'<div class="check"><span class="c">✓</span>「業界No.1」を削除</div>')+A(900,'<div class="check"><span class="c x">✕</span>給与の記載がそのまま</div>')+'</div>'+A(1900,'<div style="text-align:right"><span class="tag warn">再依頼 送信済み（期限 12/25）</span></div>')},
+ {t:8,c:'それでも直らない場合、強い対応は必ずお客さまの判断で行います',h:A(0,'<div class="req"><b>【確認のお願い】</b>転職ブログA の給与の記載が、2回お願いしても直っていません。<div class="btns"><span>もう一度依頼</span><span>提携の停止を検討</span><span>様子を見る</span></div></div>')},
+ {t:7,c:'どの記事を、いつ、何の項目で確認したかを記録に残します',h:A(0,'<div class="box"><table class="t"><tr><th>記事</th><th>確認日</th><th>項目</th><th>結果</th></tr><tr><td>おすすめ5選</td><td>12/11</td><td>No.1表記</td><td>修正済み</td></tr><tr><td>おすすめ5選</td><td>12/18</td><td>給与</td><td>再依頼</td></tr><tr><td>未経験の始め方</td><td>12/11</td><td>必須表記</td><td>問題なし</td></tr></table><div class="foot">※表記チェックは一次チェックで、法的な判断ではありません</div></div>')}
+]},
+{name:'⑤ 週報・月次',scenes:[
+ {t:6,c:'毎週・毎月、お客さまに何が届くか',h:A(0,'<div class="title">まとめ報告と月次レポート</div>')},
+ {t:11,c:'毎週、やったことと確認待ちが1枚で届きます',h:A(0,'<div class="box"><h4>今週のまとめ（12/8〜12/14）<span class="tag">毎週</span></h4>対応した件数：<span class="num">64件</span>（今月の累計 <span class="num">118件</span>）　やり取りしたメディア：<span class="num">14社</span></div>')+A(900,'<div class="box"><h4>片づいたこと</h4>素材の差し替えの周知（一斉送信1回）／提携申請の審査 9件（承認7・否認2）／掲載確認への返答 11件</div>')+A(1800,'<div class="row"><div class="box col"><h4>お客さまの確認待ち</h4>1件（転職ブログA の単価）</div><div class="box col"><h4>来週の予定</h4>年末キャンペーンの周知（12/16）</div></div>')},
+ {t:11,c:'月次レポートは、そのまま社内報告に使える形でお渡しします',h:'<div class="row"><div class="box col">'+A(0,'<h4>11月 成果のまとめ <span class="tag">毎月</span></h4><div class="big">承認 371件</div>前月比 +12%／承認率 90%')+'</div><div class="box col">'+A(800,'<h4>メディア別の動き</h4><table class="t"><tr><th>メディア</th><th>成果</th><th>前月比</th></tr><tr><td>転職ブログA</td><td class="num">96</td><td class="num">+18</td></tr><tr><td>求人まとめB</td><td class="num">64</td><td class="num">−5</td></tr><tr><td>資格ナビC</td><td class="num">41</td><td class="num">+9</td></tr></table>')+'</div></div>'+A(1800,'<div class="box"><h4>来月の打ち手（案）</h4>止まっている提携メディア7社に、年末の素材を再送する／求人まとめB に掲載位置の相談をする</div>')},
+ {t:6,c:'週に1回、数分の確認で、アフィリエイトが回ります',h:A(0,'<div class="title">週に1回、数分の確認で。</div>')}
+]}
+];
+var cur=0,sc=0,playing=true,t0=0,elapsed=0,raf=0;
+var $=function(id){return document.getElementById(id)};
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function buildTracks(){$('tracks').innerHTML=TR.map(function(t,i){return '<button type="button" id="tr'+i+'" aria-pressed="'+(i===cur)+'">'+t.name+'</button>'}).join('');
+  TR.forEach(function(t,i){$('tr'+i).onclick=function(){cur=i;sc=0;buildTracks();show(true)}});}
+function buildBar(){$('bar').innerHTML=TR[cur].scenes.map(function(s,i){return '<i class="'+(i<sc?'done':'')+'"><b id="pb'+i+'"></b></i>'}).join('')}
+function total(){return TR[cur].scenes.reduce(function(a,s){return a+s.t},0)}
+function show(reset){var s=TR[cur].scenes[sc];$('screen').innerHTML='<div class="scene">'+s.h+'</div><div class="note">※画面はイメージです（架空の会社・数値）</div>';$('caption').textContent=s.c;elapsed=0;t0=performance.now();buildBar();tick()}
+function tick(){cancelAnimationFrame(raf);var s=TR[cur].scenes[sc];
+  var now=performance.now(); if(playing){elapsed+= (now-t0)/1000;} t0=now;
+  var p=Math.min(1,elapsed/s.t); var b=$('pb'+sc); if(b) b.style.width=(p*100)+'%';
+  var before=TR[cur].scenes.slice(0,sc).reduce(function(a,x){return a+x.t},0);
+  $('time').textContent=fmt(before+Math.min(elapsed,s.t))+' / '+fmt(total());
+  if(p>=1&&playing){ if(sc<TR[cur].scenes.length-1){sc++;show();return} else {playing=false;$('play').textContent='もう一度';} }
+  raf=requestAnimationFrame(tick)}
+function fmt(x){x=Math.floor(x);return Math.floor(x/60)+':'+('0'+x%60).slice(-2)}
+$('play').onclick=function(){ if(!playing&&$('play').textContent==='もう一度'){sc=0;playing=true;$('play').textContent='一時停止';show();return}
+  playing=!playing;$('play').textContent=playing?'一時停止':'再生';t0=performance.now()};
+$('next').onclick=function(){if(sc<TR[cur].scenes.length-1){sc++;show()}};
+$('prev').onclick=function(){if(sc>0){sc--;show()}else show()};
+if(reduce){playing=false;$('play').textContent='再生'}
+cur=1;buildTracks();show();
+</script>
