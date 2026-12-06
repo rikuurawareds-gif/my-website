@@ -59,7 +59,7 @@ ASP（アフィリエイト・サービス・プロバイダ）は、広告主�
 
 2023年10月から、景品表示法でいわゆるステマ規制が始まりました。広告主が内容に関わったアフィリエイト記事は、広告主の広告とみなされる場合があり、その責任は広告主に向きます。規約には、PR表記を分かりやすい位置に入れてもらうことと、効果の言い過ぎを禁止することを、最初から入れておきましょう。
 
-根拠になる告示と運用基準は、消費者庁の[ステルスマーケティングに関する景品表示法違反要件の告示・運用基準](https://www.caa.go.jp/policies/policy/representation/fair_labeling/stealth_marketing/)のページで確認できます（2026年12月6日に確認）。
+根拠になる告示（[一般消費者が事業者の表示であることを判別することが困難である表示](https://www.caa.go.jp/policies/policy/representation/fair_labeling/public_notice/assets/representation_cms216_230328_07.pdf)）と[運用基準](https://www.caa.go.jp/policies/policy/representation/fair_labeling/guideline/assets/representation_cms216_230328_03.pdf)は、消費者庁の「[令和5年10月1日からステルスマーケティングは景品表示法違反となります。](https://www.caa.go.jp/policies/policy/representation/fair_labeling/stealth_marketing/)」のページで確認できます（2026年12月6日に確認）。
 
 ## ⑥ メディアを集める
 
