@@ -21,14 +21,18 @@
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
     document.head.appendChild(s);
     gtag('js', new Date());
+    // config に入れた独自の値は page_view に付かない（2026-12-18 確認）。
+    // そのため自動の page_view を止め、page_id と traffic_type を付けて自分で送る。
+    gtag('config', id, { send_page_view: false });
     var params = { page_id: pageId };
     if (internal) params.traffic_type = 'internal';
-    gtag('config', id, params);
+    gtag('event', 'page_view', params);
   }
 
   function send(name, params) {
     params = params || {};
     params.page_id = pageId;
+    if (internal) params.traffic_type = 'internal';
     if (enabled) gtag('event', name, params);
     else console.log('[track]', name, params);
   }
