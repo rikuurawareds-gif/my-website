@@ -8,6 +8,8 @@
 2. `git pull --rebase origin claude/friendly-hawking-5k5ymh`（他のセッションの変更を取り込む。未記録の変更があって失敗したら `git stash` → pull → `git stash pop`）
 3. 読む: `affiliate/CLAUDE.md`、`affiliate/docs/workstreams.md`（自分は「SEO・AIO 担当」）、`affiliate/docs/decisions.md` の最新の行、`affiliate/marketing/content-plan.md`、このファイル、最新の `affiliate/marketing/seo-reports/daily/*.md`、`affiliate/marketing/aio-research/*.md`
 4. Python は `"$LOCALAPPDATA/Programs/Python/Python312/python.exe"`（以下 PY）
+5. **止まっていなかったかを確かめる**（2026-12-18 追加。12/07〜12/17 の11日間、日報・記事・計測シートの自動の書き出しがすべて止まっていたのに、誰も気づかなかったため）: `git log -1 --format=%ad`、最新の日報の日付、計測シートの GSC_ページ の最新の日付を見る。**2日以上あいていたら、日報の先頭と `workstreams.md` の受け渡し（→ PM）に「いつからいつまで止まっていたか、何が止まっていたか」を書く**（計測シートの自動の書き出しは PM の持ち物）
+6. **ほかの SEO のタスクが同時に動いていることがある。** `git status` で自分が作っていない未記録のファイル（例: 執筆中の記事）を見つけたら、触らない・build しない・記録しない。週次の見直しは記事を公開しないので build は不要
 
 ## 1. 1日の流れ
 
@@ -51,10 +53,13 @@ PY -c "import re,pathlib as p;c=p.Path('affiliate/site/content');s={f.stem for f
 - LP（`site/index.html`）の FAQ やサービス説明の改善案は、PM の持ち物なので `workstreams.md` の受け渡しに案として書く
 
 ## 5. 週次の見直し（毎週月曜）
-- AI 回答の確認を全質問で行い、先週との変化を書く
+- 先週の日報をすべて読み、うまくいったこと・止まったことをまとめる（日報がない日は「止まっていた日」として数える）
+- AI 回答の確認を全質問で行い、先週との変化を書く。**質問ごとに上位8件のうち「広告主・代理店向けのページ」の数を数え、`seo-data/<日付>_aio-serp-30q.md` に同じ形で残す**（2026-12-18 の形。毎週の推移が独自データになる）。2件以下の質問は「空き」とし、記事の候補とリライトの優先に使う
+- 検索の道具（Firecrawl の検索）は Google の結果そのものではない。**自社の順位は Search Console、空き具合と競合の形は検索の道具**、と分けて判断する。道具で自社が出ないことだけで「インデックスから外れた」と判断しない
 - 競合（運用代行・代理店・比較サイト）の新しいページ、AI に引用されているページの共通点を調べ、`aio-research/` に追記する
 - `seo-data-researcher` の考え方で、独自データを1つ増やす（`marketing/seo-data/`）
-- content-plan の記事候補を **30本以上先まで** 補充し、優先順を付け直す
+- 上位の競合のページを1本は全文で読み、長さ・見出しの数・FAQ の数・出典の書き方を自社の同じテーマの記事と比べる（2026-12-18 時点、上位の企業コラムは約3万字・FAQ 8問。自社は4千〜1.7万字）。自社の記事が大きく短いときは、新しい記事より先にリライトで網羅する
+- content-plan の記事候補を **30本以上先まで** 補充し、冒頭の「次に書く順番」の表を付け直す（公開済みに ✅、重なる候補は「書かない」と理由を書く）
 - この手順書の改善点を反映する
 
 ## 6. 質を守るための決まり（スピードより優先）
