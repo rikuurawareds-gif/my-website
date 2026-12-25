@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ASPは何社使うべき？広告主がASPを併用するときの重複成果の扱いと、1社増やすと増える作業の時間｜アフィまかせ</title><meta name="description" content="広告主がASPを複数使うときの考え方を解説します。最初は1〜2社から始め、取りたいメディアが別のASPにいるときに足すのが一つの進め方です。併用で起きる重複成果の仕組みと振り分けのルール、ASPを1社増やすと社内で増える作業の時間の目安、併用を始める前に決めておくことをまとめました。"><link rel="canonical" href="https://afimakase.ixs-llc.com/column/asp-heiyo/">
+<meta property="og:type" content="article"><meta property="og:title" content="ASPは何社使うべき？広告主がASPを併用するときの重複成果の扱いと、1社増やすと増える作業の時間｜アフィまかせ"><meta property="og:description" content="広告主がASPを複数使うときの考え方を解説します。最初は1〜2社から始め、取りたいメディアが別のASPにいるときに足すのが一つの進め方です。併用で起きる重複成果の仕組みと振り分けのルール、ASPを1社増やすと社内で増える作業の時間の目安、併用を始める前に決めておくことをまとめました。"><meta property="og:url" content="https://afimakase.ixs-llc.com/column/asp-heiyo/"><meta property="og:site_name" content="アフィまかせ"><meta property="og:image" content="https://afimakase.ixs-llc.com/assets/img/og-column.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070b18">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=20261130c">
+<style>
+.col-hero{background:var(--navy);color:var(--text-inv);padding:40px 0 44px;position:relative;overflow:hidden}
+.col-hero:before{content:"";position:absolute;inset:0;background:radial-gradient(50% 80% at 90% 0%,rgba(51,102,255,.35),transparent 70%)}
+.col-hero .w{position:relative;display:grid;grid-template-columns:1fr 150px;gap:24px;align-items:end}
+.col-hero .w>div{min-width:0}.col-hero .art{width:150px;background:#fff;border-radius:14px;padding:6px;margin-bottom:4px}
+@media (max-width:640px){.col-hero .w{grid-template-columns:1fr}.col-hero .art{display:none}}
+.w{max-width:800px;margin:0 auto;padding:0 20px}
+.crumb{font-size:13px;color:var(--text-inv-sub);margin:0 0 14px}.crumb a{color:var(--text-inv-sub);text-decoration:none}.crumb a:hover{color:#fff}
+.col-hero h1{font-weight:900;font-size:clamp(26px,4.4vw,38px);line-height:1.45;margin:6px 0 14px;color:#fff;text-wrap:balance}
+.meta{font-size:13px;color:var(--text-inv-sub);margin:0}
+article.w{padding-top:36px;padding-bottom:24px;font-size:17px;line-height:1.9}
+article.w>p,article.w>ul,article.w>ol{max-width:42em}
+article h2{font-size:clamp(22px,3vw,26px);line-height:1.5;margin:56px 0 14px;padding-left:16px;border-left:5px solid;border-image:var(--grad) 1}
+article h3{font-size:19px;margin:30px 0 8px}
+.lead{background:var(--bg-sub);border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:0 0 8px}
+.lead strong:first-child{display:inline-block;font-size:12px;letter-spacing:.14em;color:#fff;background:var(--grad);border-radius:999px;padding:2px 12px;margin-bottom:8px}
+.toc{border:1px solid var(--line);border-radius:16px;padding:16px 24px;margin:24px 0;font-size:15px;background:#fff}.toc ol{margin:6px 0;padding-left:20px}.toc a{color:var(--text);text-decoration:none}.toc a:hover{color:var(--blue)}
+.tbl{overflow-x:auto;margin:18px 0}table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}th{background:var(--bg-sub)}
+figure.dia{margin:28px 0;padding:clamp(14px,3vw,24px);background:#fff;border:1px solid var(--line);border-radius:16px}
+figure.dia img{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
+figure.dia figcaption{margin-top:12px;font-size:13px;line-height:1.7;color:var(--text-sub);text-align:center}
+blockquote{margin:18px 0;padding:14px 18px;background:#f7f9ff;border-left:4px solid var(--blue);border-radius:0 12px 12px 0;font-size:15px}
+.cta-box{margin:48px 0;padding:32px 24px;border-radius:20px;background:var(--navy);color:var(--text-inv);text-align:center;position:relative;overflow:hidden}
+.cta-box:before{content:"";position:absolute;inset:0;background:radial-gradient(60% 90% at 100% 0%,rgba(51,102,255,.35),transparent 70%)}
+.cta-box>*{position:relative}.cta-box p{margin:0 0 16px}.cta-box strong{color:#fff;font-size:18px}
+.cta-box .btn{margin:6px}
+.list{display:grid;gap:14px;padding:32px 0}
+.list a{display:block;padding:22px 24px;border:1px solid var(--line);border-radius:16px;color:var(--text);text-decoration:none;background:#fff;transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.list a:hover{transform:translateY(-2px);box-shadow:0 18px 36px -24px rgba(15,20,36,.3)}
+.list a strong{display:block;font-size:18px;line-height:1.5;margin-bottom:6px}.list a span{font-size:14px;color:var(--text-sub)}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ASPは何社使うべき？広告主がASPを併用するときの重複成果の扱いと、1社増やすと増える作業の時間", "description": "広告主がASPを複数使うときの考え方を解説します。最初は1〜2社から始め、取りたいメディアが別のASPにいるときに足すのが一つの進め方です。併用で起きる重複成果の仕組みと振り分けのルール、ASPを1社増やすと社内で増える作業の時間の目安、併用を始める前に決めておくことをまとめました。", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "inLanguage": "ja", "author": {"@type": "Organization", "name": "合同会社IXS", "alternateName": "IXS LLC", "url": "https://ixs-llc.com/", "description": "Webマーケティングのコンサルティング、アフィリエイト・広告の運用支援"}, "publisher": {"@type": "Organization", "name": "合同会社IXS", "alternateName": "IXS LLC", "url": "https://ixs-llc.com/", "description": "Webマーケティングのコンサルティング、アフィリエイト・広告の運用支援"}, "mainEntityOfPage": "https://afimakase.ixs-llc.com/column/asp-heiyo/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://afimakase.ixs-llc.com/"}, {"@type": "ListItem", "position": 2, "name": "コラム", "item": "https://afimakase.ixs-llc.com/column/"}, {"@type": "ListItem", "position": 3, "name": "ASPは何社使うべき？広告主がASPを併用するときの重複成果の扱いと、1社増やすと増える作業の時間", "item": "https://afimakase.ixs-llc.com/column/asp-heiyo/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "広告主はASPを何社使えばよいですか", "acceptedAnswer": {"@type": "Answer", "text": "決まった正解はなく、最初は自社のジャンルに強いASPを1〜2社に絞り、取りたいメディアが別のASPにいるときに足していく方法があります。アフィまかせの仮の見積もりでは、ASPを1社増やすと成果承認・集計・請求の確認・担当者とのやり取りで月3〜6.5時間ほど社内の作業が増えるため、増えた作業を受け止められるかも合わせて判断します。"}}, {"@type": "Question", "name": "同じ成果が2つのASPで発生したら、どちらに報酬を払いますか", "acceptedAnswer": {"@type": "Answer", "text": "事前に決めたルールに沿って、どちらか一方のASPの成果にするのが一般的です。よく使われるのは、申込の直前にクリックされたASPの成果にする「ラストクリック」です。どのルールにするかはプログラム規約や承認基準に書き、メディアに事前に伝えておくと、否認の理由を説明しやすくなります。"}}, {"@type": "Question", "name": "重複成果を理由に否認してもよいですか", "acceptedAnswer": {"@type": "Answer", "text": "ASPの規約で認められた範囲で、事前にプログラム規約や承認基準に「他の経路と重複した成果は否認する」と定めていれば、その基準に沿って否認する形が考えられます。否認の扱いはASPごとに決まりがあるため、併用を始める前にASPの担当者にも確かめておきます。基準を決めないまま否認すると、メディアやASPから理由を問われたときに説明できません。否認するときは、個人情報を伝えずに「重複（他経路の成果）」のような分類で理由を伝えます。"}}, {"@type": "Question", "name": "ASPを併用するなら、ワンタグなどの計測ツールは必要ですか", "acceptedAnswer": {"@type": "Answer", "text": "必須ではありません。ASPが2〜3社で、注文番号での突き合わせが月末に間に合っているなら、ツールを使わずに回す方法もあります。ASPが増えて突き合わせが間に合わなくなったり、重複の件数が多かったりする場合は、最後にクリックされたASPにだけ成果を知らせる計測ツールを使うと、重複そのものを減らせます。ツールの費用と導入の手間とを比べて判断します。"}}, {"@type": "Question", "name": "使っていないASPは、やめたほうがよいですか", "acceptedAnswer": {"@type": "Answer", "text": "成果がほとんどなく、月額費用や管理の手間だけがかかっているASPは、見直しの対象になります。やめる前に、そのASP経由でしか成果を出していないメディアがいないか、残っている成果の承認や請求がないかを確かめ、メディアへの周知の時期を決めてから進めます。"}}]}</script>
+<script src="/assets/config.js"></script>
+</head><body data-page-id="col-asp-heiyo">
+<header class="site-header"><div class="wrap"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>アフィまかせ</span><small>by IXS</small></a><nav class="nav" aria-label="メイン"><a class="hide-sm" href="/#service">サービス</a><a class="hide-sm" href="/#price">料金</a><a href="/column/">コラム</a><a class="btn sm" href="/#diagnosis">無料で診断</a></nav></div></header>
+<div class="col-hero"><div class="w"><div><div class="crumb"><a href="/">ホーム</a> › <a href="/column/">コラム</a></div>
+<h1>ASPは何社使うべき？広告主がASPを併用するときの重複成果の扱いと、1社増やすと増える作業の時間</h1>
+<p class="meta">公開: 2026-12-25　更新: 2026-12-25　運営: アフィまかせ（合同会社IXS）</p></div><img class="art" src="/assets/img/cat-jitsumu.svg" alt="" width="150" height="60"></div></div>
+<main><article class="w"><div class="lead"><strong>結論</strong>広告主が使うASPの数に正解はありませんが、<strong>最初は自社のジャンルに強いASPを1〜2社に絞り、成果を出しているメディアが別のASPにしかいないときに足す</strong> のが一つの進め方です。ASPを併用すると、同じ1件の申込が2つのASPで成果として数えられる <strong>重複成果</strong> が起きることがあるため、併用を始める前に「どのASPの成果として報酬を払うか（多くは最後にクリックされたASP）」を決めて、プログラム規約に書いておきます。また、ASPを1社増やすと、成果承認・集計・請求の確認・担当者とのやり取りがASPごとに増えます。アフィまかせが作業ごとに仮に見積もると、<strong>ASP 1社あたり月3〜6.5時間ほど</strong> が増える計算になります（仮の数字で、調査にもとづく数字ではありません）。</div>
+<nav class="toc"><strong>目次</strong><ol><li><a href="#s1">ASPを複数使う広告主は多い</a></li><li><a href="#s2">ASPを増やすかどうかの判断の基準</a></li><li><a href="#s3">併用で起きる「重複成果」とは</a></li><li><a href="#s4">ASPを1社増やすと、社内で増える作業</a></li><li><a href="#s5">併用を始める前に決めておくこと</a></li><li><a href="#s6">よくある質問</a></li><li><a href="#s7">まとめ</a></li></ol></nav>
+<h2 id="s1">ASPを複数使う広告主は多い</h2>
+<p>アフィリエイト広告を行っている企業のマーケティング担当者188人へのインターネット調査では、<strong>77.7%が2社以上のASPを利用している</strong> と答えています（計測ツールを提供するWebマーケティング会社の調査、2024年7月実施。<a href="https://prtimes.jp/main/html/rd/p/000000385.000018628.html" rel="noopener" target="_blank">PR TIMES の発表</a>、2026年12月確認）。同じ調査では、運用の悩みとして「成果承認作業（重複した成果がないかの確認）が大変」を44.1%が挙げています。</p>
+<p>つまり、併用そのものは珍しくありませんが、<strong>併用すると重複の確認と管理の作業が増える</strong> ことを、4割を超える担当者が負担に感じているということです。なお、この調査はワンタグ（複数のASPのタグをまとめる計測ツール）を提供する会社によるもので、その点を踏まえて読む必要があります。</p>
+<h2 id="s2">ASPを増やすかどうかの判断の基準</h2>
+<p>ASPの数は「多いほどよい」「少ないほどよい」ではなく、<strong>取りたいメディアと、増える作業を受け止められるか</strong> で決めます。</p>
+<div class="tbl"><table><thead><tr><th>状況</th><th>判断</th></tr></thead><tbody><tr><td>成果を出している（出してほしい）メディアが、いまのASPに登録していない</td><td>足す理由がある。そのメディアがどのASPを使っているかを確かめてから選ぶ</td></tr><tr><td>いまのASPの提携メディアが増えなくなった</td><td>足す前に、いまのASPの担当者に紹介や特集を相談する。それでも増えないなら検討する</td></tr><tr><td>「ASPを増やせば成果が増える」と勧められただけ</td><td>足す理由としては弱い。取りたいメディアが具体的にいるかを先に確かめる</td></tr><tr><td>成果承認や集計が、いまのASPの数でも月末に間に合っていない</td><td>足す前に、作業の受け皿（突き合わせの自動化、外部への委託など）を作る</td></tr><tr><td>重複成果の扱いが、プログラム規約にまだ書かれていない</td><td>足す前に決めて書く（下の「振り分けのルール」）</td></tr></tbody></table></div>
+<p>ASPごとの比べ方は<a href="/column/asp-erabikata/">広告主向けASPの選び方</a>にまとめています。</p>
+<div class="cta-box"><p><strong>任せた場合の費用対効果を、上長に見せられる1枚に</strong><br>9問・1分の無料の工数診断で、いまの工数と、委託費を差し引いた効果の目安（決裁用の試算）が出ます。</p>
+<a class="btn" href="/#diagnosis">工数を診断して試算を作る</a><a class="btn ghost" href="/#contact">無料の伸びしろ診断・表記チェック</a></div><h2 id="s3">併用で起きる「重複成果」とは</h2>
+<p>重複成果とは、<strong>1件の申込・購入が、2つ以上のASPでそれぞれ成果として数えられること</strong> です。次のような流れで起きます。</p>
+<ol><li>ある人が、メディアAの記事にあるASP-1のリンクをクリックする（ASP-1の計測が残る）</li><li>数日後、別のメディアBの記事にあるASP-2のリンクをクリックする（ASP-2の計測も残る）</li><li>その人が申込を完了すると、申込完了のページで両方のASPのタグが動き、<strong>両方のASPで1件ずつ成果が発生する</strong></li></ol>
+<p>そのままどちらも承認すると、1件の申込に2件分の報酬と手数料を払うことになります。反対に、ルールを決めずに片方を否認すると、メディアから理由を問われたときに説明できません。</p>
+<h3>振り分けのルールを先に決める</h3>
+<p>重複したときにどのASPの成果にするかは、併用を始める前に決めます。</p>
+<div class="tbl"><table><thead><tr><th>ルール</th><th>内容</th><th>向いている場面</th></tr></thead><tbody><tr><td>最後にクリックされたASP（ラストクリック）</td><td>申込の直前にクリックされたASPの成果にし、ほかは否認する</td><td>よく使われる考え方。申込を後押ししたメディアに報酬を払う</td></tr><tr><td>最初にクリックされたASP（ファーストクリック）</td><td>最初に商品を知るきっかけになったASPの成果にする</td><td>新しい顧客との最初の接点を重く見る場合。ただし判定の手間は増えやすい</td></tr><tr><td>両方を承認する</td><td>重複を気にせず、それぞれに払う</td><td>重複がまれで、確認の手間のほうが大きい場合。支払いの総額で判断する</td></tr></tbody></table></div>
+<p>どのルールにしても、<strong>プログラム規約や承認基準に書き、メディアに事前に伝えておく</strong> ことが大切です。重複を理由に否認するときは、「重複（他経路の成果）」のように理由の分類で説明できるようにしておきます。否認の基準の決め方は<a href="/column/seika-shonin/">成果承認のやり方</a>で説明しています。</p>
+<h3>重複の見つけ方</h3>
+<div class="tbl"><table><thead><tr><th>方法</th><th>内容</th><th>手間</th></tr></thead><tbody><tr><td>注文番号での突き合わせ</td><td>各ASPの成果のCSVに注文番号（申込ID）を載せてもらい、ASPをまたいで同じ番号を探す</td><td>ASPの数が増えるほど手間が増える。番号が渡っていないと突き合わせられない</td></tr><tr><td>計測ツールでまとめる</td><td>ワンタグなどの計測ツールで、最後にクリックされたASPにだけ成果を知らせる</td><td>重複そのものが起きにくい。ツールの費用と、導入時の設定が要る</td></tr><tr><td>ASP側の機能</td><td>ASPによっては、重複の扱いを設定できる場合がある</td><td>ASPごとに対応が違うため、契約前に確かめる</td></tr></tbody></table></div>
+<p>どの方法でも、<strong>申込完了のページで、成果のデータに注文番号を渡しているか</strong> が出発点です。番号がないと、重複かどうかを後から確かめられません。計測の確認の進め方は<a href="/column/affiliate-hajimekata/">広告主のアフィリエイトの始め方</a>の「計測を確認する」も参考にしてください。</p>
+<h2 id="s4">ASPを1社増やすと、社内で増える作業</h2>
+<p>ASPを足すときに見落としやすいのが、<strong>ASPの数に比例して増える作業</strong> です。アフィまかせが広告主側の作業を書き出し、ASP 1社あたりで仮に見積もると、次のようになります（提携メディアが数十〜百程度のASPを想定した仮の数字で、調査にもとづく数字ではありません）。</p>
+<div class="tbl"><table><thead><tr><th>作業</th><th>ASPごとに増える理由</th><th>1社あたりの時間（月、仮）</th></tr></thead><tbody><tr><td>成果承認</td><td>ASPごとに成果のCSVを取り出し、社内データと突き合わせ、管理画面に反映する。承認の期限もASPごとに違う</td><td>1〜3時間</td></tr><tr><td>担当者とのやり取り</td><td>定例、施策の相談、特集やメルマガ枠の調整がASPごとにある</td><td>1〜2時間</td></tr><tr><td>数字の集計</td><td>ASPごとに出力の形式が違い、そろえてから合算する</td><td>0.5〜1時間</td></tr><tr><td>請求の確認</td><td>ASPごとに請求書と承認額を照らし合わせる</td><td>0.5時間</td></tr><tr><td>合計</td><td></td><td><strong>月3〜6.5時間ほど</strong></td></tr></tbody></table></div>
+<p>これとは別に、ASPを足すときには1回だけ、契約・審査の書類、計測のタグの設置とテスト、広告素材の登録、プログラム規約の設定が要ります。同じ見積もりでは、<strong>1社の立ち上げに10〜20時間ほど</strong> かかる計算です（仮の数字）。</p>
+<p>反対に、<strong>ASPの数にあまり比例しない作業</strong> もあります。表記チェック（記事の数で決まる）、新規メディアの開拓（取りたいメディアの数で決まる）、社内報告（報告の回数で決まる）は、ASPを足しても大きくは増えません。どの作業が増えるかを分けておくと、足したときの負担を見積もりやすくなります。担当者の業務の全体は<a href="/column/tantosha-gyomu/">アフィリエイト担当者の仕事内容</a>、時間をお金に直す方法は<a href="/column/jinkenhi/">人件費の計算方法</a>にまとめています。</p>
+<h2 id="s5">併用を始める前に決めておくこと</h2>
+<div class="tbl"><table><thead><tr><th>決めること</th><th>内容</th></tr></thead><tbody><tr><td>重複の振り分けのルール</td><td>ラストクリックなど、どのASPの成果にするか。プログラム規約・承認基準に書く</td></tr><tr><td>注文番号の受け渡し</td><td>すべてのASPの成果データに、同じ注文番号（申込ID）が載るようにする</td></tr><tr><td>報酬の条件をそろえるか</td><td>ASPごとに単価や成果の条件が違うと、メディアがASPを選び直したり、問い合わせが増えたりする。違える場合は理由を決めておく</td></tr><tr><td>特単の管理</td><td>特単（特別単価）はASPとメディアの組み合わせごとに設定するため、台帳で一覧にする（<a href="/column/tokutan/">特単とは</a>）</td></tr><tr><td>集計と請求の形</td><td>ASPごとの数字を同じ形にそろえる方法と、月末の着地見込みの出し方（<a href="/column/seikyu-yosan/">請求・予算・着地見込みの管理</a>）</td></tr><tr><td>社内の担当</td><td>ASPごとの承認の期限を誰が守るか。担当が1人なら、期限が重なる月の段取りも決める</td></tr></tbody></table></div>
+<h2 id="s6">よくある質問</h2>
+<h3>広告主はASPを何社使えばよいですか</h3>
+<p>決まった正解はなく、最初は自社のジャンルに強いASPを1〜2社に絞り、取りたいメディアが別のASPにいるときに足していく方法があります。アフィまかせの仮の見積もりでは、ASPを1社増やすと成果承認・集計・請求の確認・担当者とのやり取りで月3〜6.5時間ほど社内の作業が増えるため、増えた作業を受け止められるかも合わせて判断します。</p>
+<h3>同じ成果が2つのASPで発生したら、どちらに報酬を払いますか</h3>
+<p>事前に決めたルールに沿って、どちらか一方のASPの成果にするのが一般的です。よく使われるのは、申込の直前にクリックされたASPの成果にする「ラストクリック」です。どのルールにするかはプログラム規約や承認基準に書き、メディアに事前に伝えておくと、否認の理由を説明しやすくなります。</p>
+<h3>重複成果を理由に否認してもよいですか</h3>
+<p>ASPの規約で認められた範囲で、事前にプログラム規約や承認基準に「他の経路と重複した成果は否認する」と定めていれば、その基準に沿って否認する形が考えられます。否認の扱いはASPごとに決まりがあるため、併用を始める前にASPの担当者にも確かめておきます。基準を決めないまま否認すると、メディアやASPから理由を問われたときに説明できません。否認するときは、個人情報を伝えずに「重複（他経路の成果）」のような分類で理由を伝えます。</p>
+<h3>ASPを併用するなら、ワンタグなどの計測ツールは必要ですか</h3>
+<p>必須ではありません。ASPが2〜3社で、注文番号での突き合わせが月末に間に合っているなら、ツールを使わずに回す方法もあります。ASPが増えて突き合わせが間に合わなくなったり、重複の件数が多かったりする場合は、最後にクリックされたASPにだけ成果を知らせる計測ツールを使うと、重複そのものを減らせます。ツールの費用と導入の手間とを比べて判断します。</p>
+<h3>使っていないASPは、やめたほうがよいですか</h3>
+<p>成果がほとんどなく、月額費用や管理の手間だけがかかっているASPは、見直しの対象になります。やめる前に、そのASP経由でしか成果を出していないメディアがいないか、残っている成果の承認や請求がないかを確かめ、メディアへの周知の時期を決めてから進めます。</p>
+<h2 id="s7">まとめ</h2>
+<p>ASPの数は、取りたいメディアがどこにいるかと、増える作業を受け止められるかで決めます。併用すると重複成果が起きることがあるため、振り分けのルール（多くはラストクリック）と注文番号の受け渡しを、始める前に決めて規約に書いておきます。ASPを1社足すと、成果承認・やり取り・集計・請求の確認で月3〜6.5時間ほど（仮の数字）、立ち上げで10〜20時間ほど（仮の数字）の作業が増える見込みで、足す前にその受け皿を用意しておくと、承認の期限や月末の集計に追われにくくなります。</p>
+<p>アフィまかせは、合同会社IXS が運営する、広告主・代理店向けのアフィリエイト運用代行です（ASP・メディアとの窓口代行が基本で、成果承認・表記チェック・月次レポートはオプション）。複数のASPとのやり取りや、ASPごとの成果承認・集計に時間を取られている広告主の方に向いています。<a href="/#diagnosis">工数診断</a>では、いまの作業の時間と、任せた場合に社内に残る時間を試算できます。反対に、ASPが1社で取引するメディアも少なく、社内の時間が月に数時間で済んでいる場合は、社内で続けるほうが合っています。</p>
+<p>&lt;!-- 出典メモ（2026-12-25）: 77.7%・44.1% は PR TIMES の調査の発表（2024-08-05 発表、調査日 2024-07-18、アフィリエイト広告を行っている企業のマーケティング担当者188名、インターネット調査）。発表元はワンタグツールを提供する会社（社名は本文に書かない方針）。ASP 1社あたりの月の時間（3〜6.5時間）と立ち上げ（10〜20時間）は、docs/workload-inventory.md の作業（C1 成果承認・C2 統合レポート・C5 請求・B4 ASP担当とのやり取り、A3・A5・A6・A7）から、ASP 1社分としてアフィまかせが仮に割り振った見積もり。調査ではない。 --&gt;</p><div class="cta-box"><p><strong>任せた場合の費用対効果を、上長に見せられる1枚に</strong><br>9問・1分の無料の工数診断で、いまの工数と、委託費を差し引いた効果の目安（決裁用の試算）が出ます。</p>
+<a class="btn" href="/#diagnosis">工数を診断して試算を作る</a><a class="btn ghost" href="/#contact">無料の伸びしろ診断・表記チェック</a></div></article></main><footer class="site-footer"><div class="wrap">
+<div class="top"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>アフィまかせ</span></a><nav aria-label="フッター"><a href="/#service">サービス</a><a href="/#price">料金</a><a href="/column/">コラム</a><a href="/#contact">お問い合わせ</a><a href="/privacy.html">プライバシーポリシー</a></nav></div>
+<p class="op">アフィまかせは、合同会社IXS（イクス）が運営するアフィリエイト運用支援サービスです。運営会社: <a href="https://ixs-llc.com/" rel="noopener">合同会社IXS</a><br>本サイトの記事は一般的な情報の提供を目的としたもので、個別の事案についての法的な助言ではありません。<br>アフィまかせは、連絡の下書きやデータの判定に AI を使っています。はじめはすべて担当者が確認してから送り、自動にするのは御社と合意した定型の連絡だけです。金額や契約に関わる連絡は、必ず人が確認します。</p>
+<p class="copy">© IXS LLC.</p>
+</div></footer>
+<script src="/assets/track.js"></script>
+</body></html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>成果報酬型広告とは？広告主のメリット・デメリットと、成果に比例しない3つの費用、成果地点の決め方｜アフィまかせ</title><meta name="description" content="成果報酬型広告（アフィリエイト広告など）の仕組みを広告主向けに解説します。ほかの広告との違い、メリット・デメリットに加えて、成果が出なくてもかかる3つの費用（ASPの固定費・社内の運用時間・承認の作業）と、成果地点をどこに置くかで払う単価と質がどう変わるかを、計算例つきでまとめました。"><link rel="canonical" href="https://afimakase.ixs-llc.com/column/seika-hoshu-kokoku/">
+<meta property="og:type" content="article"><meta property="og:title" content="成果報酬型広告とは？広告主のメリット・デメリットと、成果に比例しない3つの費用、成果地点の決め方｜アフィまかせ"><meta property="og:description" content="成果報酬型広告（アフィリエイト広告など）の仕組みを広告主向けに解説します。ほかの広告との違い、メリット・デメリットに加えて、成果が出なくてもかかる3つの費用（ASPの固定費・社内の運用時間・承認の作業）と、成果地点をどこに置くかで払う単価と質がどう変わるかを、計算例つきでまとめました。"><meta property="og:url" content="https://afimakase.ixs-llc.com/column/seika-hoshu-kokoku/"><meta property="og:site_name" content="アフィまかせ"><meta property="og:image" content="https://afimakase.ixs-llc.com/assets/img/og-column.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070b18">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=20261130c">
+<style>
+.col-hero{background:var(--navy);color:var(--text-inv);padding:40px 0 44px;position:relative;overflow:hidden}
+.col-hero:before{content:"";position:absolute;inset:0;background:radial-gradient(50% 80% at 90% 0%,rgba(51,102,255,.35),transparent 70%)}
+.col-hero .w{position:relative;display:grid;grid-template-columns:1fr 150px;gap:24px;align-items:end}
+.col-hero .w>div{min-width:0}.col-hero .art{width:150px;background:#fff;border-radius:14px;padding:6px;margin-bottom:4px}
+@media (max-width:640px){.col-hero .w{grid-template-columns:1fr}.col-hero .art{display:none}}
+.w{max-width:800px;margin:0 auto;padding:0 20px}
+.crumb{font-size:13px;color:var(--text-inv-sub);margin:0 0 14px}.crumb a{color:var(--text-inv-sub);text-decoration:none}.crumb a:hover{color:#fff}
+.col-hero h1{font-weight:900;font-size:clamp(26px,4.4vw,38px);line-height:1.45;margin:6px 0 14px;color:#fff;text-wrap:balance}
+.meta{font-size:13px;color:var(--text-inv-sub);margin:0}
+article.w{padding-top:36px;padding-bottom:24px;font-size:17px;line-height:1.9}
+article.w>p,article.w>ul,article.w>ol{max-width:42em}
+article h2{font-size:clamp(22px,3vw,26px);line-height:1.5;margin:56px 0 14px;padding-left:16px;border-left:5px solid;border-image:var(--grad) 1}
+article h3{font-size:19px;margin:30px 0 8px}
+.lead{background:var(--bg-sub);border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:0 0 8px}
+.lead strong:first-child{display:inline-block;font-size:12px;letter-spacing:.14em;color:#fff;background:var(--grad);border-radius:999px;padding:2px 12px;margin-bottom:8px}
+.toc{border:1px solid var(--line);border-radius:16px;padding:16px 24px;margin:24px 0;font-size:15px;background:#fff}.toc ol{margin:6px 0;padding-left:20px}.toc a{color:var(--text);text-decoration:none}.toc a:hover{color:var(--blue)}
+.tbl{overflow-x:auto;margin:18px 0}table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}th{background:var(--bg-sub)}
+figure.dia{margin:28px 0;padding:clamp(14px,3vw,24px);background:#fff;border:1px solid var(--line);border-radius:16px}
+figure.dia img{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
+figure.dia figcaption{margin-top:12px;font-size:13px;line-height:1.7;color:var(--text-sub);text-align:center}
+blockquote{margin:18px 0;padding:14px 18px;background:#f7f9ff;border-left:4px solid var(--blue);border-radius:0 12px 12px 0;font-size:15px}
+.cta-box{margin:48px 0;padding:32px 24px;border-radius:20px;background:var(--navy);color:var(--text-inv);text-align:center;position:relative;overflow:hidden}
+.cta-box:before{content:"";position:absolute;inset:0;background:radial-gradient(60% 90% at 100% 0%,rgba(51,102,255,.35),transparent 70%)}
+.cta-box>*{position:relative}.cta-box p{margin:0 0 16px}.cta-box strong{color:#fff;font-size:18px}
+.cta-box .btn{margin:6px}
+.list{display:grid;gap:14px;padding:32px 0}
+.list a{display:block;padding:22px 24px;border:1px solid var(--line);border-radius:16px;color:var(--text);text-decoration:none;background:#fff;transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.list a:hover{transform:translateY(-2px);box-shadow:0 18px 36px -24px rgba(15,20,36,.3)}
+.list a strong{display:block;font-size:18px;line-height:1.5;margin-bottom:6px}.list a span{font-size:14px;color:var(--text-sub)}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "成果報酬型広告とは？広告主のメリット・デメリットと、成果に比例しない3つの費用、成果地点の決め方", "description": "成果報酬型広告（アフィリエイト広告など）の仕組みを広告主向けに解説します。ほかの広告との違い、メリット・デメリットに加えて、成果が出なくてもかかる3つの費用（ASPの固定費・社内の運用時間・承認の作業）と、成果地点をどこに置くかで払う単価と質がどう変わるかを、計算例つきでまとめました。", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "inLanguage": "ja", "author": {"@type": "Organization", "name": "合同会社IXS", "alternateName": "IXS LLC", "url": "https://ixs-llc.com/", "description": "Webマーケティングのコンサルティング、アフィリエイト・広告の運用支援"}, "publisher": {"@type": "Organization", "name": "合同会社IXS", "alternateName": "IXS LLC", "url": "https://ixs-llc.com/", "description": "Webマーケティングのコンサルティング、アフィリエイト・広告の運用支援"}, "mainEntityOfPage": "https://afimakase.ixs-llc.com/column/seika-hoshu-kokoku/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://afimakase.ixs-llc.com/"}, {"@type": "ListItem", "position": 2, "name": "コラム", "item": "https://afimakase.ixs-llc.com/column/"}, {"@type": "ListItem", "position": 3, "name": "成果報酬型広告とは？広告主のメリット・デメリットと、成果に比例しない3つの費用、成果地点の決め方", "item": "https://afimakase.ixs-llc.com/column/seika-hoshu-kokoku/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "成果報酬型広告とアフィリエイト広告は同じですか", "acceptedAnswer": {"@type": "Answer", "text": "ほぼ同じ意味で使われることが多いですが、厳密には成果報酬型広告のほうが広い言葉です。アフィリエイト広告は、ASPを通じてメディアに成果報酬を払う成果報酬型広告の代表的な形で、ほかに成果に応じて費用を払う広告運用の代行や集客サービスなども成果報酬型と呼ばれます。"}}, {"@type": "Question", "name": "成果報酬型広告は、成果が出なければ費用はかかりませんか", "acceptedAnswer": {"@type": "Answer", "text": "メディアへの報酬はかかりませんが、費用がゼロになるとは限りません。固定費がかかるASPでは初期費用と月額費用がかかり、社内で運用する時間も成果の数に関係なく発生します。成果に比例する報酬と、比例しない固定費・社内の時間を分けて見積もると、実際の費用をつかみやすくなります。"}}, {"@type": "Question", "name": "成果地点はどこに置けばよいですか", "acceptedAnswer": {"@type": "Answer", "text": "社内で成約まで追えるか、メディアが載せやすい単価と確定までの期間か、の2つで決めます。成約まで追えるなら成約から逆算して申込1件に払える報酬を出し、申込を成果地点にして承認基準で質を管理する方法があります。成約に置くと質は確かですが、確定まで時間がかかるため、メディアが掲載をためらうことがあります。"}}, {"@type": "Question", "name": "成果報酬型広告で、成果の質が低いときはどうすればよいですか", "acceptedAnswer": {"@type": "Answer", "text": "まず、質が低い成果がどの掲載面から出ているかを、メディアごとの承認率や成約率で確かめます。そのうえで、承認基準の見直し、成果地点を一段売上に近い段階へ移す、質の高い成果を出すメディアにだけ特単を出す、といった方法があります。否認は事前に決めた基準に当てはまる場合だけにして、理由を説明できるようにしておきます。"}}]}</script>
+<script src="/assets/config.js"></script>
+</head><body data-page-id="col-seika-hoshu-kokoku">
+<header class="site-header"><div class="wrap"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>アフィまかせ</span><small>by IXS</small></a><nav class="nav" aria-label="メイン"><a class="hide-sm" href="/#service">サービス</a><a class="hide-sm" href="/#price">料金</a><a href="/column/">コラム</a><a class="btn sm" href="/#diagnosis">無料で診断</a></nav></div></header>
+<div class="col-hero"><div class="w"><div><div class="crumb"><a href="/">ホーム</a> › <a href="/column/">コラム</a></div>
+<h1>成果報酬型広告とは？広告主のメリット・デメリットと、成果に比例しない3つの費用、成果地点の決め方</h1>
+<p class="meta">公開: 2026-12-25　更新: 2026-12-25　運営: アフィまかせ（合同会社IXS）</p></div><img class="art" src="/assets/img/cat-hajime.svg" alt="" width="150" height="60"></div></div>
+<main><article class="w"><div class="lead"><strong>結論</strong>成果報酬型広告とは、<strong>商品の購入や申込など、事前に決めた成果が発生したときだけ、広告主が報酬を支払う広告</strong> のことです。代表的なものがアフィリエイト広告で、広告主はASP（アフィリエイト・サービス・プロバイダ）を通じて、記事やサイトで商品を紹介したメディアに、成果1件ごとの報酬を払います。広告主にとっての利点は、成果が出る前の広告費のむだが少なく、1件あたりに払う金額を決めて始められることです。一方で、<strong>ASPの固定費、社内の運用の時間、成果の承認の作業</strong> は成果の数に比例せずにかかります。また、<strong>成果地点（どの時点を成果とするか）</strong> を申込に置くか、購入や成約に置くかで、払う単価と成果の質が大きく変わるため、始める前に決めておくことが大切です。</div>
+<nav class="toc"><strong>目次</strong><ol><li><a href="#s1">成果報酬型広告の仕組み</a></li><li><a href="#s2">ほかの広告との違い</a></li><li><a href="#s3">広告主のメリット</a></li><li><a href="#s4">デメリットと注意点</a></li><li><a href="#s5">成果が出なくてもかかる3つの費用</a></li><li><a href="#s6">成果地点の置き方で、払う単価と質が変わる</a></li><li><a href="#s7">成果報酬型広告が向いている商材・向きにくい商材</a></li><li><a href="#s8">よくある質問</a></li><li><a href="#s9">まとめ</a></li></ol></nav>
+<h2 id="s1">成果報酬型広告の仕組み</h2>
+<p>アフィリエイト広告の場合、関わるのは次の4者です。</p>
+<div class="tbl"><table><thead><tr><th>立場</th><th>役割</th></tr></thead><tbody><tr><td>広告主</td><td>商品・サービスを売りたい会社。成果の条件と報酬を決め、成果に応じて報酬を払う</td></tr><tr><td>ASP</td><td>広告主とメディアを仲介する。成果の計測、報酬の支払いの取りまとめ、メディアの紹介を行う</td></tr><tr><td>メディア</td><td>ブログ・比較サイトなど。記事で商品を紹介し、成果が出たら報酬を受け取る</td></tr><tr><td>消費者</td><td>記事を読み、リンクから商品を購入・申込する</td></tr></tbody></table></div>
+<p>流れは次のとおりです。</p>
+<ol><li>広告主がASPに広告（成果の条件・報酬・素材）を登録する</li><li>メディアがASPを通じて提携し、記事に広告のリンクを載せる</li><li>消費者がリンクから購入・申込をすると、ASPが成果として計測する</li><li>広告主が成果を確かめて承認し、ASPを通じてメディアに報酬が支払われる</li></ol>
+<p>成果報酬型の広告には、ほかにも成果に応じて費用を払う広告運用の代行や集客サービスなどがありますが、この記事ではアフィリエイト広告を中心に説明します。</p>
+<h2 id="s2">ほかの広告との違い</h2>
+<div class="tbl"><table><thead><tr><th>広告の種類</th><th>費用が発生するタイミング</th><th>広告主が先に負うリスク</th></tr></thead><tbody><tr><td>成果報酬型（アフィリエイトなど）</td><td>購入・申込など、決めた成果が発生したとき</td><td>小さい（ただし固定費がかかるASPもある）</td></tr><tr><td>クリック課金型（検索連動型広告など）</td><td>広告がクリックされたとき</td><td>クリックが成果につながらなくても費用がかかる</td></tr><tr><td>表示課金型（ディスプレイ広告など）</td><td>広告が表示されたとき</td><td>表示が成果につながらなくても費用がかかる</td></tr><tr><td>掲載料金型（純広告など）</td><td>掲載の期間や枠に対して</td><td>成果に関係なく掲載料がかかる</td></tr></tbody></table></div>
+<p>成果報酬型は「成果1件あたりの費用（CPA）」を先に決められる点が、ほかの広告との大きな違いです。</p>
+<div class="cta-box"><p><strong>任せた場合の費用対効果を、上長に見せられる1枚に</strong><br>9問・1分の無料の工数診断で、いまの工数と、委託費を差し引いた効果の目安（決裁用の試算）が出ます。</p>
+<a class="btn" href="/#diagnosis">工数を診断して試算を作る</a><a class="btn ghost" href="/#contact">無料の伸びしろ診断・表記チェック</a></div><h2 id="s3">広告主のメリット</h2>
+<ul><li><strong>成果が出る前の広告費のむだが少ない</strong>: クリックや表示だけでは報酬が発生しないため、成果につながらない費用を抑えやすくなります</li><li><strong>1件あたりに払う金額を決めて始められる</strong>: 報酬単価を自社の利益から逆算して決めておけば、成果が増えても1件あたりの費用は大きく崩れません</li><li><strong>メディアの記事が資産として残る</strong>: 比較・解説の記事は検索で読まれ続けることがあり、掲載が続くあいだ成果につながる可能性があります</li><li><strong>自社では書けない比較・体験の記事で紹介される</strong>: 第三者のメディアの視点で、検討中の消費者に商品を知ってもらえます</li></ul>
+<h2 id="s4">デメリットと注意点</h2>
+<ul><li><strong>掲載が増えるまで時間がかかる</strong>: メディアは報酬と成果の出やすさ（EPC）を見て、載せる案件を選びます。報酬や条件がほかの案件より見劣りすると、提携しても記事に載りにくくなります（<a href="/column/epc/">EPCとは</a>）</li><li><strong>成果の質がばらつく</strong>: 成果の件数を増やそうとする掲載面から、購入や成約につながりにくい申込が増えることがあります</li><li><strong>記事の表現を広告主が管理する必要がある</strong>: メディアが書いた記事でも、広告主の広告として扱われる場合があります。表示の管理の考え方は<a href="/column/stema-affiliate/">ステマ規制とアフィリエイト</a>、記事の確認の進め方は<a href="/column/hyoki-check/">表記チェックのやり方</a>にまとめています</li><li><strong>成果に比例しない費用がある</strong>: 次の節で説明します</li></ul>
+<h2 id="s5">成果が出なくてもかかる3つの費用</h2>
+<p>「成果が出た分だけ払う」といっても、成果の数に関係なくかかる費用があります。予算を立てるときに見落とされやすいのは次の3つです。</p>
+<div class="tbl"><table><thead><tr><th>費用</th><th>中身</th><th>目安（いずれも仮の数字や一例）</th></tr></thead><tbody><tr><td>ASPの固定費</td><td>初期費用と月額費用。ASPやプランによっては無料のところもある</td><td>固定費がかかるASPの例は、<a href="/column/hiyo-ikura/">アフィリエイト広告はいくらから始められる？</a>にまとめています</td></tr><tr><td>社内の運用の時間</td><td>ASP・メディアとのやり取り、提携の審査、記事の確認、レポートなど</td><td>提携メディアが100〜300、月の成果が数百件の中規模の運用を想定してアフィまかせが仮に見積もると、月40〜100時間ほど。取引先が少なければ月20時間ほどのこともある</td></tr><tr><td>成果の承認の作業</td><td>社内の注文・申込データと突き合わせ、キャンセル・重複・テストなどを否認して、ASPの管理画面に反映する</td><td>同じ想定で、月3〜12時間ほど（仮の数字）</td></tr></tbody></table></div>
+<p>社内の運用の時間は、担当者の時給をかけるとお金に直せます。例えば月20時間を時給3,000円で数えると月6万円で、成果がまだ少ない時期には、報酬よりも社内の時間の費用のほうが大きくなることもあります（<a href="/column/jinkenhi/">人件費の計算方法</a>）。成果報酬型だから費用がかからない、ではなく、<strong>成果に比例する費用と、比例しない費用を分けて見積もる</strong> と、始めた後に「思ったより高い」となりにくくなります。業務ごとの時間は<a href="/column/tantosha-gyomu/">アフィリエイト担当者の仕事内容</a>にまとめています。</p>
+<h2 id="s6">成果地点の置き方で、払う単価と質が変わる</h2>
+<p>成果報酬型広告でいちばん大きな判断は、<strong>どの時点を「成果」とするか（成果地点）</strong> です。成果地点を売上に近い段階に置くほど、成果の質は上がりますが、件数は減り、確定までの時間も長くなります。</p>
+<div class="tbl"><table><thead><tr><th>成果地点の段階</th><th>例</th><th>件数</th><th>質</th><th>成果が確定するまで</th></tr></thead><tbody><tr><td>申込・登録</td><td>会員登録、資料請求、無料の申込</td><td>多い</td><td>ばらつきやすい</td><td>短い</td></tr><tr><td>有効な申込</td><td>重複・虚偽・条件外を除いた申込</td><td>やや減る</td><td>上がる</td><td>確認の時間が要る</td></tr><tr><td>購入・面談</td><td>初回購入、初回面談、来店</td><td>減る</td><td>高い</td><td>数日〜数週間</td></tr><tr><td>成約・継続</td><td>契約、入社、継続購入</td><td>少ない</td><td>もっとも高い</td><td>数か月かかることもある</td></tr></tbody></table></div>
+<p>段階ごとの数字は、次の式でつながります。</p>
+<blockquote>承認率 ＝ 承認した成果 ÷ 発生した成果<br>成約率 ＝ 成約 ÷ 発生した成果（または有効な申込）<br>段階ごとのCPA ＝ 費用 ÷ その段階の件数</blockquote>
+<h3>計算例：成約から逆算して、申込1件に払える報酬を出す（架空の数字）</h3>
+<ul><li>成約1件あたりの粗利が10万円で、そのうち40%（4万円）までなら広告費に回せる → 成約1件の上限CPAは4万円</li><li>申込のうち成約するのが20% → 申込1件に払える上限は <strong>8,000円</strong>（40,000 × 0.2）</li><li>ASPの手数料が報酬の30%なら、メディアに出せる報酬の上限は <strong>約6,150円</strong>（8,000 ÷ 1.3）</li></ul>
+<p>同じ商品でも、成果地点を「成約」に置けば1件4万円（手数料込み）、「申込」に置けば1件8,000円（手数料込み）まで払える計算になります。申込に置くと単価は低くなりますが、件数が多く確定も早いため、メディアは載せやすくなります。成約に置くと質は確かですが、メディアは報酬の確定まで待つ期間が長くなるため、掲載をためらうことがあります。</p>
+<p>どちらにするかは、<strong>社内で成約までを追えるか（申込と成約を同じ番号でつなげられるか）</strong> と、<strong>メディアに載せてもらえる単価と確定までの期間か</strong> の2つで考えると比べやすくなります。申込を成果地点にする場合は、成約につながりにくい申込をどう扱うかを、承認基準として事前に決めておきます（<a href="/column/seika-shonin/">成果承認のやり方</a>）。報酬の上限の決め方は<a href="/column/hiyo-ikura/">アフィリエイト広告はいくらから始められる？</a>、メディアごとに単価を上げる方法は<a href="/column/tokutan/">特単とは</a>で説明しています。</p>
+<h2 id="s7">成果報酬型広告が向いている商材・向きにくい商材</h2>
+<div class="tbl"><table><thead><tr><th>向いている</th><th>向きにくい</th></tr></thead><tbody><tr><td>オンラインで購入・申込が完結し、成果を計測できる</td><td>店頭や電話だけで成約し、成果をネットで計測できない</td></tr><tr><td>1件あたりの利益が明確で、報酬を出す余裕がある</td><td>1件の利益が小さく、メディアが載せたくなる報酬を出せない</td></tr><tr><td>比較・検討されることが多く、記事で選ばれやすい</td><td>検索されることが少なく、紹介する記事が書かれにくい</td></tr><tr><td>表現のルールを決めて、メディアに伝えられる</td><td>表現の規制が厳しく、記事の確認に大きな手間がかかる（確認の体制を先に作る必要がある）</td></tr></tbody></table></div>
+<p>向きにくい条件に当てはまっても、成果地点を変える（例: 来店予約を成果にする）、計測の方法を工夫するなどで始められる場合もあります。始めるまでの手順は<a href="/column/affiliate-hajimekata/">広告主のアフィリエイトの始め方</a>にまとめています。</p>
+<h2 id="s8">よくある質問</h2>
+<h3>成果報酬型広告とアフィリエイト広告は同じですか</h3>
+<p>ほぼ同じ意味で使われることが多いですが、厳密には成果報酬型広告のほうが広い言葉です。アフィリエイト広告は、ASPを通じてメディアに成果報酬を払う成果報酬型広告の代表的な形で、ほかに成果に応じて費用を払う広告運用の代行や集客サービスなども成果報酬型と呼ばれます。</p>
+<h3>成果報酬型広告は、成果が出なければ費用はかかりませんか</h3>
+<p>メディアへの報酬はかかりませんが、費用がゼロになるとは限りません。固定費がかかるASPでは初期費用と月額費用がかかり、社内で運用する時間も成果の数に関係なく発生します。成果に比例する報酬と、比例しない固定費・社内の時間を分けて見積もると、実際の費用をつかみやすくなります。</p>
+<h3>成果地点はどこに置けばよいですか</h3>
+<p>社内で成約まで追えるか、メディアが載せやすい単価と確定までの期間か、の2つで決めます。成約まで追えるなら成約から逆算して申込1件に払える報酬を出し、申込を成果地点にして承認基準で質を管理する方法があります。成約に置くと質は確かですが、確定まで時間がかかるため、メディアが掲載をためらうことがあります。</p>
+<h3>成果報酬型広告で、成果の質が低いときはどうすればよいですか</h3>
+<p>まず、質が低い成果がどの掲載面から出ているかを、メディアごとの承認率や成約率で確かめます。そのうえで、承認基準の見直し、成果地点を一段売上に近い段階へ移す、質の高い成果を出すメディアにだけ特単を出す、といった方法があります。否認は事前に決めた基準に当てはまる場合だけにして、理由を説明できるようにしておきます。</p>
+<h2 id="s9">まとめ</h2>
+<p>成果報酬型広告は、事前に決めた成果が出たときだけ報酬を払う広告で、成果が出る前の広告費のむだが少なく、1件あたりの費用を決めて始められるのが利点です。ただし、ASPの固定費、社内の運用の時間、承認の作業は成果に比例せずにかかります。また、成果地点を申込に置くか成約に置くかで、払える単価・件数・質・確定までの時間が変わります。成約から逆算して申込1件の上限を出し、メディアが載せやすい条件と社内で追える範囲の両方から成果地点を決めておくと、始めた後の手戻りを減らせます。</p>
+<p>アフィまかせは、合同会社IXS が運営する、広告主・代理店向けのアフィリエイト運用代行です（ASP・メディアとの窓口代行が基本で、成果承認・表記チェック・月次レポートはオプション）。成果報酬型広告を始めたものの、ASP・メディアとのやり取りや承認の作業に社内の時間を取られている広告主の方に向いています。<a href="/#diagnosis">工数診断</a>では、いまの作業の時間と、任せた場合に社内に残る時間を試算できます。反対に、これから始める段階で取引先が少なく、社内の時間が月に数時間で済む場合は、まずは社内で始めるほうが合っています。</p>
+<blockquote>本記事は一般的な情報の提供を目的としたもので、個別の事案についての法的な判断ではありません。表示の責任などで判断に迷う場合は、弁護士などの専門家にご相談ください。</blockquote>
+<p>&lt;!-- 出典メモ（2026-12-25）: 社内の運用時間（中規模の想定で月40〜100時間、取引先が少なければ月20時間ほど）と承認の作業（月3〜12時間）は docs/workload-inventory.md と tantosha-gyomu と同じ、アフィまかせが作業を書き出して仮に見積もった数字（調査ではない）。成果地点の段階と率の式は knowledge/metrics-dictionary.md の一般形。計算例はすべて架空の数字。月20時間×時給3,000円の換算は jinkenhi の考え方。 --&gt;</p><div class="cta-box"><p><strong>任せた場合の費用対効果を、上長に見せられる1枚に</strong><br>9問・1分の無料の工数診断で、いまの工数と、委託費を差し引いた効果の目安（決裁用の試算）が出ます。</p>
+<a class="btn" href="/#diagnosis">工数を診断して試算を作る</a><a class="btn ghost" href="/#contact">無料の伸びしろ診断・表記チェック</a></div></article></main><footer class="site-footer"><div class="wrap">
+<div class="top"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>アフィまかせ</span></a><nav aria-label="フッター"><a href="/#service">サービス</a><a href="/#price">料金</a><a href="/column/">コラム</a><a href="/#contact">お問い合わせ</a><a href="/privacy.html">プライバシーポリシー</a></nav></div>
+<p class="op">アフィまかせは、合同会社IXS（イクス）が運営するアフィリエイト運用支援サービスです。運営会社: <a href="https://ixs-llc.com/" rel="noopener">合同会社IXS</a><br>本サイトの記事は一般的な情報の提供を目的としたもので、個別の事案についての法的な助言ではありません。<br>アフィまかせは、連絡の下書きやデータの判定に AI を使っています。はじめはすべて担当者が確認してから送り、自動にするのは御社と合意した定型の連絡だけです。金額や契約に関わる連絡は、必ず人が確認します。</p>
+<p class="copy">© IXS LLC.</p>
+</div></footer>
+<script src="/assets/track.js"></script>
+</body></html>
