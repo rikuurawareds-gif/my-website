@@ -221,7 +221,7 @@
       <div class="result" id="diag-result">
         <div class="sheet-desk">
           <div class="sheet-tools">
-            <fieldset class="plan-pick"><legend>試算するプラン</legend><div class="opts" id="plan-opts"></div></fieldset>
+            <fieldset class="plan-pick"><legend>試算するプラン</legend><div class="opts" id="plan-opts"></div><p class="hint" id="best-hint" hidden></p></fieldset>
             <fieldset class="plan-pick" id="plan-extra" hidden><legend>窓口代行に足すオプション（いくつでも）</legend><div class="opts" id="opt-opts"></div><p class="hint" id="pack-hint" hidden></p></fieldset>
             <label>成果1件あたりの粗利（任意。伸びしろの目安に使います。送信はしませんが、共有リンクには含まれます）<input id="s-profit-in" inputmode="numeric" autocomplete="off" placeholder="例: 8000（円）"></label>
             <label>宛名（任意。画面と印刷にだけ使い、送信しません）<input id="s-to-in" autocomplete="off" placeholder="例: 株式会社〇〇 御中"></label>
@@ -229,12 +229,12 @@
           </div>
           <article class="sheet" aria-labelledby="s-title" aria-live="polite">
             <header class="sheet-head"><div><p class="sheet-to" id="s-to"></p><h3 id="s-title">アフィリエイト運用 委託の試算</h3></div><p class="sheet-date">作成日 <span id="s-date"></span></p></header>
-            <div class="sheet-net" id="s-net"><p class="k">委託費を差し引いた効果の試算（<span id="s-plan"></span>）</p><p class="year"><span id="s-year"></span><small>万円／年</small></p><p class="month">月 <span id="s-month"></span> 万円</p><p class="caveat">回答をもとにした試算です。実際の効果は運用の状況で変わります（前提は下に記載）。</p></div>
+            <div class="sheet-net" id="s-net"><p class="k">委託費を差し引いた効果の試算（<span id="s-plan"></span>）</p><p class="year"><span id="s-year"></span><small>万円／年</small></p><p class="month">月 <span id="s-month"></span> 万円</p><p class="caveat">回答をもとにした試算です。実際の効果は運用の状況で変わります（前提は下に記載）。<span id="s-best" hidden>差し引きがいちばん大きい組み合わせでの試算です。</span></p></div>
             <div class="sheet-eq"><div><span>浮く時間の人件費換算（月）</span><b id="s-labor"></b></div><i aria-hidden="true">−</i><div><span>委託費（月・税別）</span><b id="s-fee"></b></div><i aria-hidden="true">＝</i><div class="res"><span>差し引き（月）</span><b id="s-month2"></b></div></div>
             <p class="sheet-hours"><span>いまの工数</span><b id="s-now"></b><span>委託後に残る工数</span><b id="s-after"></b><span>減らせる時間</span><b id="s-saved"></b></p>
             <p class="sheet-note" id="s-quote" hidden>提携メディアが100を超えるため、表記チェックは別途お見積もりです。試算の委託費には100サイトまでの料金（35,000円）を入れています。実際の委託費はこれより高くなります。</p>
             <p class="sheet-note" id="s-volume" hidden>提携メディアが多いと、窓口代行の対応が月100件を超えることがあります。超えた場合は、101件目から1件500円（税別）が加算されます（この試算には含めていません）。</p>
-            <p class="sheet-note" id="s-minus" hidden>いまの工数では、委託費のほうが大きくなります。表記チェックのみ（月2万円・税別）など、一部だけ任せる方法もあります。</p>
+            <p class="sheet-note" id="s-minus" hidden></p>
             <h4>作業ごとの内訳（いまの時間／月）</h4>
             <div class="bars" id="s-bars"></div>
             <h4>委託後に御社に残る作業</h4>
@@ -352,7 +352,7 @@
 </div></footer>
 
 <script src="/assets/track.js"></script>
-<script src="/assets/diagnosis.js?v=20261130c"></script>
+<script src="/assets/diagnosis.js?v=20261229b"></script>
 <script>
 (function(){var els=document.querySelectorAll('.rv');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(e){io.observe(e)})})();
 </script>
@@ -368,7 +368,8 @@
   // ---- 工数診断 → 決裁シート ----
   var NAMES = ['asp', 'media', 'cv', 'industry', 'approve', 'check', 'dev', 'report', 'wage'];
   var diag = $('diag'), box = $('diag-result'), last = null, answers = null;
-  var planKind = 'pack', opts = [], profit = '';   // planKind: 'pack'（まるごとパック）／ 'custom'（窓口代行＋選んだオプション）
+  var planKind = 'pack', opts = [], profit = '', auto = false;   // auto: 見せているプランが、差し引き最大の組み合わせ（bestPlan）と同じ。共有リンクで開いたときも判定する
+    // planKind: 'pack'（まるごとパック）／ 'custom'（窓口代行＋選んだオプション）
   function man(yen) { var v = Math.round(yen / 1000) / 10; return (v > 0 ? '' : v < 0 ? '−' : '') + Math.abs(v).toLocaleString('ja-JP', { maximumFractionDigits: 1 }); }
   function yen(v) { return v.toLocaleString('ja-JP') + '円'; }
   function h(v) { return '月' + v + '時間'; }
@@ -402,12 +403,17 @@
     answers = a;
     var p = curPlan();
     var c = D.calc(a), r = D.plan(c, a, p);
+    auto = D.planCode(p) === D.planCode(D.bestPlan(c, a));
+    var out = p.id === 'pack' ? [] : D.OPTIONS.filter(function (o) { return p.options.indexOf(o.id) < 0; }).map(function (o) { return o.name; });
+    var noQuote = D.checkFee(a.media).quote;   // 表記チェックが見積もりの規模（比較に入れていない）
     $('s-date').textContent = new Date().toLocaleDateString('ja-JP');
     $('s-plan').textContent = p.name;
     $('s-year').textContent = man(r.netYear);
     $('s-month').textContent = man(r.netMonth);
     $('s-net').classList.toggle('minus', r.netMonth < 0);
     $('s-minus').hidden = r.netMonth >= 0;
+    $('s-minus').textContent = auto ? 'この試算では、どの組み合わせでも委託費のほうが大きくなります。表示しているのは、マイナスがいちばん小さい組み合わせです。' : 'このプランでは、委託費のほうが大きくなります。';
+    $('s-best').hidden = !auto;
     $('s-quote').hidden = !r.quote;
     $('s-volume').hidden = !(a.media >= 3);   // 提携メディア 101〜300・301以上を選んだ人だけ（2026-12-01 PM）
     $('s-labor').textContent = yen(r.laborSaved);
@@ -435,7 +441,7 @@
       { none: 'いまは確認できていません。PR表記の欠けや誤解を招く表現が残っていても、気づけない状態です。ステマ規制の責任は広告主にあります。',
         sometimes: 'たまにだけ確認しています。確認の間に変わった記事や、まだ見ていない記事が残っている可能性があります。',
         regular: '定期的に確認しています。' }[rk.level] +
-      (covered ? '委託後は、アフィまかせが一次チェック（法的な最終判断ではありません）と修正の依頼を引き受けます。' : 'このプランには表記チェックは入っていません。');
+      (covered ? '委託後は、アフィまかせが一次チェック（法的な最終判断ではありません）と修正の依頼を引き受けます。' : 'このプランには表記チェックは入っていません。掲載記事の表記の確認は、委託後も御社で行っていただく必要があります。');
     // 伸びしろ: お客さまが入れた粗利 × 増えた件数の仮定の計算
     var gr = D.growth(profit), gb = $('s-growth'); gb.innerHTML = '';
     gr.forEach(function (g) {
@@ -448,14 +454,22 @@
     var al = $('s-alerts'); al.innerHTML = '';
     c.alerts.filter(function (x) { return x.indexOf('表記チェックをしていない') !== 0; }).forEach(function (s) { var li = document.createElement('li'); li.textContent = s; al.appendChild(li); });
     $('s-alerts-wrap').hidden = !al.children.length;
-    $('s-basis').textContent = '前提: 担当者の人件費 時給' + yen(a.wage) + '（回答）／ASP ' + ['1社', '2〜3社（3社で計算）', '4〜6社（5社で計算）', '7社以上（8社で計算）'][a.asp] +
-      '／' + p.name + 'の委託費 月' + yen(r.fee) + '（税別。ASP 4社目からの加算と、表記チェックの段階料金（提携メディア ' + ['〜20', '21〜50', '51〜100', '101〜300', '301以上'][a.media] + '）を含む）／委託後に残る工数 ' + h(r.hoursAfter) + '／窓口代行の料金は月の対応100件までの場合で、101件目からは1件500円（税別）が加算されます（この試算には含めていません）。やり取りのあるメディアが30社を超える月が2か月続く場合と、媒体費が月100万円を超える場合は、別途お見積もり。作業ごとの時間は、回答をもとにした当社の想定による目安で、実績の値ではありません' + (a.industry === 'meet' ? '（面談・審査がある業種は、手作業の承認を1件あたり約5分として計算した当社の想定です）' : '') + '。素材の登録・差し替えは、ASP の権限をいただける前提で任せる作業に入れています。成果承認は、判定に使えるデータ（注文・申込、面談・来店・審査の結果の CSV など）をいただける前提です。いただけない場合、成果承認は任せる範囲に入らず、効果はこの試算より小さくなります。';
+    $('s-basis').textContent = (auto ? 'このプランは、窓口代行・オプション・まるごとパックの組み合わせのうち、この試算で差し引き（浮く時間の人件費 − 委託費）がいちばん大きいものです。' +
+      (out.length ? '入れていないオプション: ' + out.join('・') + '（これらの作業は、引き続き御社で行う前提です。いま行っていない作業は0時間で計算しています）。' : '') +
+      (noQuote ? '表記チェックは別途お見積もりのため、比較に入れていません。' : '') + '表記のリスクや掲載の増加は、差し引きの金額に入れていません。' : '') + '前提: 担当者の人件費 時給' + yen(a.wage) + '（回答）／ASP ' + ['1社', '2〜3社（3社で計算）', '4〜6社（5社で計算）', '7社以上（8社で計算）'][a.asp] +
+      '／' + p.name + 'の委託費 月' + yen(r.fee) + '（税別。ASP 4社目からの加算' + (p.check ? 'と、表記チェックの段階料金（提携メディア ' + ['〜20', '21〜50', '51〜100', '101〜300', '301以上'][a.media] + '）' : '') + 'を含む）／委託後に残る工数 ' + h(r.hoursAfter) + '／窓口代行の料金は月の対応100件までの場合で、101件目からは1件500円（税別）が加算されます（この試算には含めていません）。やり取りのあるメディアが30社を超える月が2か月続く場合と、媒体費が月100万円を超える場合は、別途お見積もり。作業ごとの時間は、回答をもとにした当社の想定による目安で、実績の値ではありません' + (a.industry === 'meet' ? '（面談・審査がある業種は、手作業の承認を1件あたり約5分として計算した当社の想定です）' : '') + '。素材の登録・差し替えは、ASP の権限をいただける前提で任せる作業に入れています。成果承認は、判定に使えるデータ（注文・申込、面談・来店・審査の結果の CSV など）をいただける前提です。いただけない場合、成果承認は任せる範囲に入らず、効果はこの試算より小さくなります。';
     box.classList.add('show');
     document.body.classList.add('has-sheet');
     // 窓口代行＋オプションで委託費がパック以上なら、パックの委託費を並べて見せる（シートの外。料金表からの計算）
     var packFee = D.fee(D.PLANS[0], a), hint = $('pack-hint');
     hint.hidden = !(p.id !== 'pack' && r.fee >= packFee);
     hint.textContent = 'まるごとパックなら、オプションがすべて入って委託費は月' + yen(packFee) + '（税別）です。';
+    // 回答から選んだプランのとき: 選び方と、外したオプションを書く（シートの外）
+    $('best-hint').hidden = !auto;
+    $('best-hint').textContent = '回答をもとに、差し引き（浮く時間の人件費 − 委託費）がいちばん大きい組み合わせを表示しています。' +
+      (function (x) { return x.length ? x.join('・') + 'は、足すと差し引きが小さくなるため、最初は入れていません。不要という意味ではありません。' : ''; })(out.filter(function (n) { return !(noQuote && n === '表記チェック'); })) +
+      (noQuote ? '表記チェックは、提携メディアが100を超えると別途お見積もりのため、最初の組み合わせには入れていません。' : '') +
+      '表記のリスクや掲載の増加は差し引きの金額に入っていないので、必要な作業は足して比べてください。';
     var code = D.planCode(p);
     var g = D.growth(profit).length ? '&g=' + Math.round(Number(profit)) : '';
     history.replaceState(null, '', '#r=' + D.encode(a) + (code ? '&p=' + code : '') + g);
@@ -472,6 +486,8 @@
     });
     $('diag-error').style.display = missing ? 'block' : 'none';
     if (missing) return;
+    var bp = D.bestPlan(D.calc(a), a);
+    planKind = bp.id; opts = bp.options || []; syncPlanUI();
     render(a, true);
     if (window.affTrack) affTrack('diagnosis_complete', { hours: D.calc(a).total, plan: D.planCode(curPlan()) || 'pack' });
   });

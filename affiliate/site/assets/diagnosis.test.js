@@ -171,3 +171,29 @@ test('growth: 粗利が空・0・負・数字でない・大きすぎるとき�
   for (const v of [undefined, null, '', 0, -1, 'abc', NaN, 100000001]) assert.deepStrictEqual(D.growth(v), [], String(v));
   assert.strictEqual(D.growth('12000')[0].month, 60000);
 });
+
+// ---- 最初に見せるプラン（2026-12-29 PM。まるごとパック固定だと、多くの回答で差し引きがマイナスになり、相談の前に離れるため） ----
+test('bestPlan: 面談ありの中くらいの運用では、窓口代行＋成果承認・月次レポートが差し引き最大', () => {
+  const a = { ...MID, industry: 'meet' }, c = D.calc(a), p = D.bestPlan(c, a), r = D.plan(c, a, p);
+  assert.deepStrictEqual(p.options, ['approval', 'report']);
+  assert.strictEqual(r.fee, 49000);
+  assert.strictEqual(r.netMonth, 51000);
+  assert.strictEqual(D.plan(c, a, pack).netMonth, 3000);   // これまで最初に出ていた数字
+});
+
+test('bestPlan: 差し引きは、見積もりにならない組み合わせのどれよりも小さくならない', () => {
+  const ids = D.OPTIONS.map(o => o.id);
+  for (const asp of [0, 1, 2, 3]) for (const media of [0, 2, 4]) for (const cv of [0, 3]) for (const industry of ['ec', 'meet'])
+    for (const approve of ['auto', 'manual', 'none']) for (const dev of ['regular', 'none']) for (const report of ['view', 'full']) {
+      const a = { ...MID, asp, media, cv, industry, approve, dev, report }, c = D.calc(a);
+      const best = D.plan(c, a, D.bestPlan(c, a));
+      assert.strictEqual(best.quote, false);   // 表記チェックが見積もりの規模では、仮の料金で比べない
+      const all = [pack]; for (let i = 0; i < 16; i++) all.push(D.customPlan(ids.filter((_, j) => i >> j & 1)));
+      all.map(p => D.plan(c, a, p)).filter(r => !r.quote).forEach(r => assert.ok(best.netMonth >= r.netMonth));
+    }
+});
+
+test('bestPlan: 工数が少なければ、マイナスのまま返す（数字をよく見せない）', () => {
+  const a = { asp: 0, media: 0, cv: 0, industry: 'ec', approve: 'none', check: 'none', dev: 'none', report: 'view', wage: 3000 }, c = D.calc(a);
+  assert.ok(D.plan(c, a, D.bestPlan(c, a)).netMonth < 0);
+});

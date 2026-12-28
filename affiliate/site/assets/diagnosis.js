@@ -122,6 +122,20 @@
     return r;
   }
 
+  // 最初に見せるプラン（2026-12-29 PM）: まるごとパックと、窓口代行＋オプションの全部の組み合わせのうち、差し引きが最大のもの。
+  // 同じ差し引きなら減る時間が多いほう。どれもマイナスなら、マイナスのまま返す。
+  // 表記チェックが見積もりの規模（100サイト超）では、仮の料金で比べないよう、表記チェックを含むプランを候補から外す
+  function bestPlan(c, ans) {
+    var best = customPlan([]), br = plan(c, ans, best), list = [PLANS[0]];
+    for (var i = 1; i < 1 << OPTIONS.length; i++) list.push(customPlan(OPTIONS.filter(function (o, j) { return i >> j & 1; }).map(function (o) { return o.id; })));
+    list.forEach(function (p) {
+      var r = plan(c, ans, p);
+      if (r.quote) return;
+      if (r.netMonth > br.netMonth || (r.netMonth === br.netMonth && r.hoursSaved > br.hoursSaved)) { best = p; br = r; }
+    });
+    return best;
+  }
+
   // 表記のリスク（ケース01の穴5）: 回答のまま返す。新しい数字は作らない
   var MEDIA_LABEL = ['〜20', '21〜50', '51〜100', '101〜300', '301以上'];
   function checkRisk(a) { return { level: a.check, media: MEDIA_LABEL[a.media] }; }
@@ -158,5 +172,5 @@
     return a;
   }
 
-  return { calc: calc, roi: roi, plan: plan, fee: fee, checkFee: checkFee, checkRisk: checkRisk, growth: growth, MEDIA_LABEL: MEDIA_LABEL, customPlan: customPlan, planCode: planCode, planFromCode: planFromCode, OPTIONS: OPTIONS, encode: encode, decode: decode, PLANS: PLANS, DEFAULT_WAGE: DEFAULT_WAGE, ASP_COUNT: ASP_COUNT };
+  return { calc: calc, roi: roi, plan: plan, bestPlan: bestPlan, fee: fee, checkFee: checkFee, checkRisk: checkRisk, growth: growth, MEDIA_LABEL: MEDIA_LABEL, customPlan: customPlan, planCode: planCode, planFromCode: planFromCode, OPTIONS: OPTIONS, encode: encode, decode: decode, PLANS: PLANS, DEFAULT_WAGE: DEFAULT_WAGE, ASP_COUNT: ASP_COUNT };
 });
