@@ -357,3 +357,19 @@ fieldset.plan-pick{border:0;padding:0;margin:0;flex:1 1 100%;min-width:0}
   body.has-sheet .sheet-hours{padding:4px 0 6px}
   body.has-sheet .sheet table.growth{font-size:10px}
 }
+
+
+/* 相談内容の自動入力（2026-12-29） */
+form.lead-form{scroll-margin-top:90px}
+.draft{margin:0 0 18px;padding:18px;border:1px solid var(--line);border-radius:14px;background:#f6f8ff}
+.draft[hidden],.draft [hidden],#draft-invite[hidden]{display:none}
+.draft-t{margin:0 0 12px;font-weight:700;font-size:15px}
+.draft-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.draft-undo{border:0;background:none;padding:8px 0;font:inherit;font-size:14px;color:var(--blue);text-decoration:underline;cursor:pointer}
+#draft-status{flex-basis:100%;font-size:13px}
+#draft-status:empty{display:none}
+.draft fieldset{border:0;margin:16px 0 0;padding:0;min-width:0}
+.draft legend{padding:0;margin:0 0 8px;font-weight:700;font-size:14px}
+.draft .opts span{font-size:14px;padding:7px 13px;border-radius:14px}
+.draft .opts span::before{content:"＋ "}
+.draft .opts input:checked+span::before{content:"✓ "}

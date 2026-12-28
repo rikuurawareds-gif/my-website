@@ -172,5 +172,59 @@
     return a;
   }
 
-  return { calc: calc, roi: roi, plan: plan, bestPlan: bestPlan, fee: fee, checkFee: checkFee, checkRisk: checkRisk, growth: growth, MEDIA_LABEL: MEDIA_LABEL, customPlan: customPlan, planCode: planCode, planFromCode: planFromCode, OPTIONS: OPTIONS, encode: encode, decode: decode, PLANS: PLANS, DEFAULT_WAGE: DEFAULT_WAGE, ASP_COUNT: ASP_COUNT };
+  // 相談フォームの自動入力（2026-12-29 オーナーの依頼）。診断の回答と試算のプランから、相談内容の下書きの項目を作る。
+  // on: 最初から文章に入れる項目。時給（人件費）は入れない
+  function leadDraft(a, p) {
+    var t = calc(a).tasks, has = function (id) { return p.id === 'pack' || p.options.indexOf(id) >= 0; };
+    function now(h, none) { return '（' + (h > 0 ? '診断の試算では月' + h + '時間' : none || 'いまはしていない') + '）'; }
+    function on(text) { return { text: text, on: true }; }
+    function off(text) { return { text: text, on: false }; }
+    return [
+      { title: 'いまの運用', items: [
+        on('利用中のASP: ' + ['1社', '2〜3社', '4〜6社', '7社以上'][a.asp]),
+        on('提携メディア: ' + MEDIA_LABEL[a.media]),
+        on('成果件数: 月' + ['50件まで', '51〜200件', '201〜500件', '501件以上'][a.cv]),
+        on('成果の判定: ' + (a.industry === 'meet' ? '面談・来店・審査の結果を確かめる' : '注文・申込データで判定できる')),
+        on('成果の承認: ' + { auto: 'ほぼ自動', manual: '手作業でデータと突き合わせている', none: 'ほとんど見ていない' }[a.approve]),
+        on('表記チェック: ' + { regular: '定期的にしている', sometimes: 'たまにしている', none: 'していない' }[a.check]),
+        on('新規メディアの開拓: ' + { regular: '継続的にしている', sometimes: 'たまにしている', none: 'していない' }[a.dev]),
+        on('レポート: ' + { view: '管理画面を見るだけ', sum: '手作業で集計している', full: '社内報告の資料も作っている' }[a.report]) ] },
+      { title: '任せたい作業', items: [
+        on('ASP・メディアとの連絡、お渡しする素材の登録・差し替え' + now(t['ASP担当とのやり取り'] + t['メディア対応・掲載確認'] + t['素材・キャンペーン'])),
+        { text: '成果の承認' + now(t['成果の承認'], 'いまはほとんど見ていない'), on: has('approval') },
+        { text: 'レポート・社内報告' + now(t['レポート・社内報告']), on: has('report') },
+        { text: '掲載記事の表記チェック' + now(t['表記チェック']), on: has('check') },
+        { text: '新規メディアの調査・開拓' + now(t['新規開拓・提携手続き']), on: has('dev') } ] },
+      { title: '相談したいこと', items: [
+        on('この内容での見積もりがほしい'), off('始めるまでの流れと期間を知りたい'), off('上長に説明する資料がほしい'),
+        off('ASP管理画面のログインやデータの扱いを確認したい'), off('AIをどこまで使うのかを知りたい'), off('いまの代理店からの切り替えを相談したい') ] }
+    ];
+  }
+  function draftText(groups) {
+    return groups.map(function (g) {
+      var L = g.items.filter(function (i) { return i.on; }).map(function (i) { return '・' + i.text; });
+      return L.length ? '■ ' + g.title + '\n' + L.join('\n') : '';
+    }).filter(Boolean).join('\n\n');
+  }
+  // 文章にその行がそのまま入っているか（手で書き直した行は「入っていない」になる）
+  function draftHas(text, item) { return text.split('\n').some(function (x) { return x.trim() === '・' + item; }); }
+  // 文章に1行足す・1行消す。ほかの行（手で書いた文）には触らない
+  function draftToggle(text, title, item, on) {
+    if (draftHas(text, item) === on) return text;
+    var L = text.split('\n'), head = '■ ' + title, h, i;
+    if (on) {
+      h = L.map(function (x) { return x.trim(); }).indexOf(head);
+      if (h < 0) return (text.trim() ? text.replace(/\s+$/, '') + '\n\n' : '') + head + '\n・' + item;
+      for (i = h + 1; i < L.length && L[i].trim().charAt(0) === '・';) i++;
+      L.splice(i, 0, '・' + item);
+      return L.join('\n');
+    }
+    for (i = 0; L[i].trim() !== '・' + item;) i++;
+    L.splice(i, 1);
+    // 見出しの下が空になったら、見出しと続く空行も消す
+    if (i > 0 && L[i - 1].trim() === head && (i >= L.length || !L[i].trim())) L.splice(i - 1, i < L.length ? 2 : 1);
+    return L.join('\n').replace(/\s+$/, '');
+  }
+
+  return { calc: calc, leadDraft: leadDraft, draftText: draftText, draftHas: draftHas, draftToggle: draftToggle, roi: roi, plan: plan, bestPlan: bestPlan, fee: fee, checkFee: checkFee, checkRisk: checkRisk, growth: growth, MEDIA_LABEL: MEDIA_LABEL, customPlan: customPlan, planCode: planCode, planFromCode: planFromCode, OPTIONS: OPTIONS, encode: encode, decode: decode, PLANS: PLANS, DEFAULT_WAGE: DEFAULT_WAGE, ASP_COUNT: ASP_COUNT };
 });

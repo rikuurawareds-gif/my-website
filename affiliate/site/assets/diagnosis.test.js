@@ -197,3 +197,46 @@ test('bestPlan: 工数が少なければ、マイナスのまま返す（数字�
   const a = { asp: 0, media: 0, cv: 0, industry: 'ec', approve: 'none', check: 'none', dev: 'none', report: 'view', wage: 3000 }, c = D.calc(a);
   assert.ok(D.plan(c, a, D.bestPlan(c, a)).netMonth < 0);
 });
+
+// ---- 相談フォームの自動入力（2026-12-29 オーナーの依頼）。文章が正で、選択肢は行の足し引きだけをする ----
+const MEET = { ...MID, industry: 'meet' };
+const draftOf = (a, opts) => D.leadDraft(a, D.customPlan(opts));
+
+test('leadDraft: 回答と、試算で選んだ作業だけが最初から入る', () => {
+  const g = draftOf(MEET, ['approval', 'report']), t = D.draftText(g);
+  assert.ok(t.includes('・利用中のASP: 2〜3社'));
+  assert.ok(t.includes('・提携メディア: 51〜100'));
+  assert.ok(t.includes('・成果の承認（診断の試算では月10時間）'));
+  assert.ok(t.includes('・レポート・社内報告（診断の試算では月7時間）'));
+  assert.ok(t.includes('・ASP・メディアとの連絡、お渡しする素材の登録・差し替え（診断の試算では月9.5時間）'));
+  assert.ok(!t.includes('・掲載記事の表記チェック（'));       // 試算に入れていない作業は、選択肢には出すが文章には入れない
+  assert.ok(g[1].items.some(i => i.text.startsWith('掲載記事の表記チェック（') && !i.on));
+  assert.ok(!t.includes('時給') && !t.includes('4,000'));     // 人件費は文章に入れない
+  assert.ok(t.length < 1500);                                  // 受け取り側の上限は2000文字
+});
+
+test('leadDraft: まるごとパックなら任せる作業がすべて入る。していない作業は時間を書かない', () => {
+  const g = D.leadDraft({ ...MEET, check: 'none', approve: 'none' }, pack);
+  assert.ok(g[1].items.every(i => i.on));
+  assert.ok(g[1].items.some(i => i.text === '掲載記事の表記チェック（いまはしていない）'));
+  assert.ok(g[1].items.some(i => i.text === '成果の承認（いまはほとんど見ていない）'));
+});
+
+test('draftToggle: 外すとその行だけ消え、戻すと同じ見出しに入る。手で書いた文は残る', () => {
+  const g = draftOf(MEET, ['approval', 'report']), it = g[1].items.find(i => i.text.startsWith('成果の承認（'));
+  const t = D.draftText(g).replace('・利用中のASP: 2〜3社', '・利用中のASP: 3社（自分で直した行）') + '\n急ぎです。';
+  const off = D.draftToggle(t, g[1].title, it.text, false);
+  assert.ok(!D.draftHas(off, it.text));
+  assert.ok(off.includes('自分で直した行') && off.includes('急ぎです。'));
+  const on = D.draftToggle(off, g[1].title, it.text, true), L = on.split('\n');
+  const at = L.indexOf('・' + it.text), head = L.lastIndexOf('■ ' + g[1].title, at);
+  assert.ok(head >= 0 && !L.slice(head + 1, at).some(x => x.startsWith('■')));
+  assert.strictEqual(D.draftToggle(on, g[1].title, it.text, true), on);   // 二重に入らない
+});
+
+test('draftToggle: 見出しの行が全部なくなれば見出しも消え、足すと見出しごと戻る', () => {
+  const t = 'あ\n\n■ 相談したいこと\n・見積もり\n\n■ ほか\n・い', off = D.draftToggle(t, '相談したいこと', '見積もり', false);
+  assert.strictEqual(off, 'あ\n\n■ ほか\n・い');
+  assert.strictEqual(D.draftToggle(off, '相談したいこと', '見積もり', true), 'あ\n\n■ ほか\n・い\n\n■ 相談したいこと\n・見積もり');
+  assert.strictEqual(D.draftToggle('', '相談したいこと', '見積もり', true), '■ 相談したいこと\n・見積もり');
+});

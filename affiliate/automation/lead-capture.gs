@@ -20,7 +20,7 @@ function doPost(e) {
   const d = JSON.parse(e.postData.contents || '{}');
   const a = (d.diagnosis && d.diagnosis.answers) || {};
   const label = {
-    asp: ['1社', '2〜3社', '4〜6社', '7社以上'], media: ['〜20', '21〜100', '101〜300', '301以上'],
+    asp: ['1社', '2〜3社', '4〜6社', '7社以上'], media: ['〜20', '21〜50', '51〜100', '101〜300', '301以上'], // 2026-11-30 の5区分（diagnosis.js の MEDIA_LABEL と同じ）
     cv: ['〜50件', '51〜200件', '201〜500件', '501件以上']
   };
   const clean = v => String(v == null ? '' : v).slice(0, 2000).replace(/^[=+\-@]/, "'$&"); // 数式の注入を防ぐ
