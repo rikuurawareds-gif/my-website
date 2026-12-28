@@ -199,11 +199,11 @@ form.lead-form{max-width:680px;margin:0 auto;background:#fff;border:1px solid va
 
 /* 窓口の前後の図 */
 .madoguchi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px;margin:0 0 40px}
-.madoguchi figure{margin:0;background:var(--bg-sub);border-radius:20px;padding:20px 20px 16px}
-.madoguchi figure.after{background:var(--navy);color:var(--text-inv)}
-.madoguchi svg{width:100%;height:auto;display:block}
-.madoguchi figcaption{font-size:14px;color:var(--text-sub);margin-top:10px}
-.madoguchi figure.after figcaption{color:var(--text-inv-sub)}
+.madoguchi figure{margin:0;background:#e9edf6;border-radius:20px;padding:20px 20px 16px}
+.madoguchi figure.after{background:#0d1428;color:var(--text-inv)}
+.madoguchi img{width:100%;height:auto;display:block}
+.madoguchi figcaption{font-size:16px;text-wrap:balance;font-weight:700;color:var(--text);margin-top:10px;text-align:center}
+.madoguchi figure.after figcaption{color:#fff}
 .madoguchi .lbl{font-weight:900;font-size:15px;margin:0 0 8px;display:block}
 .madoguchi .after .lbl{color:#fff}
 
@@ -315,8 +315,13 @@ fieldset.plan-pick{border:0;padding:0;margin:0;flex:1 1 100%;min-width:0}
 }
 
 /* アフィまかせとは（AI と人が事実を読み取りやすい段落。飾りより読みやすさ） */
-.facts-sec{padding:72px 0}
-.facts{max-width:900px}
+.facts-sec{padding:0 0 72px}
+.facts{max-width:960px;margin:0 auto}
+.facts summary{align-items:center;padding:16px 0}
+.facts summary h2{font-size:18px;margin:0;line-height:1.5}
+.facts summary span{margin-left:auto;font-size:13px;font-weight:400;color:var(--text-sub)}
+.facts[open] summary{margin-bottom:12px}
+@media (max-width:640px){.facts summary span{display:none}}
 .facts .def{font-size:17px;line-height:1.9;max-width:42em;margin:0 0 24px}
 .facts dl{margin:0;border-top:1px solid var(--line)}
 .facts dl>div{display:grid;grid-template-columns:11em 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
@@ -357,7 +362,27 @@ fieldset.plan-pick{border:0;padding:0;margin:0;flex:1 1 100%;min-width:0}
   body.has-sheet .sheet-hours{padding:4px 0 6px}
   body.has-sheet .sheet table.growth{font-size:10px}
 }
-
+/* 引き受けること・オプション（絵と短い見出し） */
+.svc{border:1px solid var(--line);border-radius:20px;padding:24px 28px 22px;background:#fff;margin:0 0 20px}
+.svc h3{margin:0 0 18px;display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.tag-base{font-size:13px;font-weight:900;color:#fff;background:#3366ff;border-radius:999px;padding:3px 14px}
+.opt .tag-base{background:#fff;color:#2b57db;box-shadow:inset 0 0 0 2px #3366ff}
+.svc ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.svc.opt ul{grid-template-columns:repeat(4,1fr)}
+.svc li{text-align:center}
+.svc li img{width:120px;height:90px;display:block;margin:0 auto 10px}
+.svc h4{margin:0;font-size:16px;line-height:1.5}
+.svc li p{margin:2px 0 0;font-size:13.5px;line-height:1.6;color:var(--text-sub)}
+.svc .note{margin:18px 0 0}
+.svc .more{margin:14px 0 0;text-align:right;font-size:15px}
+@media (max-width:860px){
+.svc{padding:20px 18px}
+.svc ul,.svc.opt ul{grid-template-columns:1fr;gap:0}
+.svc li{display:grid;grid-template-columns:84px 1fr;column-gap:16px;align-content:center;text-align:left;padding:12px 0;border-bottom:1px dashed var(--line)}
+.svc li:last-child{border:0}
+.svc li img{width:84px;height:63px;margin:0;grid-row:1/3}
+.svc h4{align-self:end}
+}
 
 /* 相談内容の自動入力（2026-12-29） */
 form.lead-form{scroll-margin-top:90px}
