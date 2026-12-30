@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>アフィリエイトのKPIの決め方：承認や成約が遅れて決まる成果を、いつ・どの数字で判断するか｜アフィまかせ</title><meta name="description" content="広告主向けに、アフィリエイトのKPIの決め方を説明します。早く分かる数字で仮に判断し、確定した数字で答え合わせをする方法、成果の発生月をそろえて比べる理由、判断する日の決め方、払える単価から必要な成約率を逆算する式を、仮の数字の例と日程の表つきで紹介します。"><link rel="canonical" href="https://afimakase.ixs-llc.com/column/kpi/">
+<meta property="og:type" content="article"><meta property="og:title" content="アフィリエイトのKPIの決め方：承認や成約が遅れて決まる成果を、いつ・どの数字で判断するか｜アフィまかせ"><meta property="og:description" content="広告主向けに、アフィリエイトのKPIの決め方を説明します。早く分かる数字で仮に判断し、確定した数字で答え合わせをする方法、成果の発生月をそろえて比べる理由、判断する日の決め方、払える単価から必要な成約率を逆算する式を、仮の数字の例と日程の表つきで紹介します。"><meta property="og:url" content="https://afimakase.ixs-llc.com/column/kpi/"><meta property="og:site_name" content="アフィまかせ"><meta property="og:image" content="https://afimakase.ixs-llc.com/assets/img/og-column.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070b18">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=20261229c">
+<style>
+.col-hero{background:var(--navy);color:var(--text-inv);padding:40px 0 44px;position:relative;overflow:hidden}
+.col-hero:before{content:"";position:absolute;inset:0;background:radial-gradient(50% 80% at 90% 0%,rgba(51,102,255,.35),transparent 70%)}
+.col-hero .w{position:relative;display:grid;grid-template-columns:1fr 150px;gap:24px;align-items:end}
+.col-hero .w>div{min-width:0}.col-hero .art{width:150px;background:#fff;border-radius:14px;padding:6px;margin-bottom:4px}
+@media (max-width:640px){.col-hero .w{grid-template-columns:1fr}.col-hero .art{display:none}}
+.w{max-width:800px;margin:0 auto;padding:0 20px}
+.crumb{font-size:13px;color:var(--text-inv-sub);margin:0 0 14px}.crumb a{color:var(--text-inv-sub);text-decoration:none}.crumb a:hover{color:#fff}
+.col-hero h1{font-weight:900;font-size:clamp(26px,4.4vw,38px);line-height:1.45;margin:6px 0 14px;color:#fff;text-wrap:balance}
+.meta{font-size:13px;color:var(--text-inv-sub);margin:0}
+article.w{padding-top:36px;padding-bottom:24px;font-size:17px;line-height:1.9}
+article.w>p,article.w>ul,article.w>ol{max-width:42em}
+article h2{font-size:clamp(22px,3vw,26px);line-height:1.5;margin:56px 0 14px;padding-left:16px;border-left:5px solid;border-image:var(--grad) 1}
+article h3{font-size:19px;margin:30px 0 8px}
+.lead{background:var(--bg-sub);border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:0 0 8px}
+.lead strong:first-child{display:inline-block;font-size:12px;letter-spacing:.14em;color:#fff;background:var(--grad);border-radius:999px;padding:2px 12px;margin-bottom:8px}
+.toc{border:1px solid var(--line);border-radius:16px;padding:16px 24px;margin:24px 0;font-size:15px;background:#fff}.toc ol{margin:6px 0;padding-left:20px}.toc a{color:var(--text);text-decoration:none}.toc a:hover{color:var(--blue)}
+.tbl{overflow-x:auto;margin:18px 0}table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}th{background:var(--bg-sub)}
+figure.dia{margin:28px 0;padding:clamp(14px,3vw,24px);background:#fff;border:1px solid var(--line);border-radius:16px}
+figure.dia img{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
+figure.dia figcaption{margin-top:12px;font-size:13px;line-height:1.7;color:var(--text-sub);text-align:center}
+blockquote{margin:18px 0;padding:14px 18px;background:#f7f9ff;border-left:4px solid var(--blue);border-radius:0 12px 12px 0;font-size:15px}
+.cta-box{margin:48px 0;padding:32px 24px;border-radius:20px;background:var(--navy);color:var(--text-inv);text-align:center;position:relative;overflow:hidden}
+.cta-box:before{content:"";position:absolute;inset:0;background:radial-gradient(60% 90% at 100% 0%,rgba(51,102,255,.35),transparent 70%)}
+.cta-box>*{position:relative}.cta-box p{margin:0 0 16px}.cta-box strong{color:#fff;font-size:18px}
+.cta-box .btn{margin:6px}
+.list{display:grid;gap:14px;padding:32px 0}
+.list a{display:block;padding:22px 24px;border:1px solid var(--line);border-radius:16px;color:var(--text);text-decoration:none;background:#fff;transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.list a:hover{transform:translateY(-2px);box-shadow:0 18px 36px -24px rgba(15,20,36,.3)}
+.list a strong{display:block;font-size:18px;line-height:1.5;margin-bottom:6px}.list a span{font-size:14px;color:var(--text-sub)}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "アフィリエイトのKPIの決め方：承認や成約が遅れて決まる成果を、いつ・どの数字で判断するか", "description": "広告主向けに、アフィリエイトのKPIの決め方を説明します。早く分かる数字で仮に判断し、確定した数字で答え合わせをする方法、成果の発生月をそろえて比べる理由、判断する日の決め方、払える単価から必要な成約率を逆算する式を、仮の数字の例と日程の表つきで紹介します。", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "inLanguage": "ja", "author": {"@type": "Organization", "name": "合同会社IXS", "alternateName": "IXS LLC", "url": "https://ixs-llc.com/", "description": "Webマーケティングのコンサルティング、アフィリエイト・広告の運用支援"}, "publisher": {"@type": "Organization", "name": "合同会社IXS", "alternateName": "IXS LLC", "url": "https://ixs-llc.com/", "description": "Webマーケティングのコンサルティング、アフィリエイト・広告の運用支援"}, "mainEntityOfPage": "https://afimakase.ixs-llc.com/column/kpi/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://afimakase.ixs-llc.com/"}, {"@type": "ListItem", "position": 2, "name": "コラム", "item": "https://afimakase.ixs-llc.com/column/"}, {"@type": "ListItem", "position": 3, "name": "アフィリエイトのKPIの決め方：承認や成約が遅れて決まる成果を、いつ・どの数字で判断するか", "item": "https://afimakase.ixs-llc.com/column/kpi/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "アフィリエイトのKPIには何を設定すればよいですか", "acceptedAnswer": {"@type": "Answer", "text": "最終の目標に近い「成約1件あたりの費用」を中心に置き、その途中の数字として、発生件数、承認率、承認から成約に進む割合を設定します。成約が遅れて決まる場合は、早く分かる数字を仮の判断に使い、確定した数字であとから確かめます。"}}, {"@type": "Question", "name": "アフィリエイトの承認率は、どう計算すればよいですか", "acceptedAnswer": {"@type": "Answer", "text": "「その月に発生した成果のうち承認した件数 ÷ その月の発生件数」で計算します。今月承認した件数を今月の発生件数で割ると、別の月の成果が混ざります。承認待ちが残っている月は、途中の数字であることを書き添えます。"}}, {"@type": "Question", "name": "成約が決まるまで数か月かかる場合、メディアの良し悪しはいつ判断できますか", "acceptedAnswer": {"@type": "Answer", "text": "過去の成約を発生からの日数で並べ、8割ほどが出そろう日を答え合わせの日にする方法があります。それまでは、30日時点などの途中の数字で仮に判断し、続けるか、試す範囲を広げるかといった、元に戻しやすいことだけを決めます。"}}, {"@type": "Question", "name": "件数が少ないメディアは、どう判断すればよいですか", "acceptedAnswer": {"@type": "Answer", "text": "1か月で区切らず、数か月分をまとめて見ます。例えば承認が5件のメディアでは、成約が1件増えるだけで割合が20ポイント動きます。割合だけで比べず、件数を並べて書き、少ないときは「参考」と分けて扱います。"}}, {"@type": "Question", "name": "成果の件数だけをKPIにしてはいけませんか", "acceptedAnswer": {"@type": "Answer", "text": "商品の購入のように、成果がそのまま売上になる場合は、件数と1件あたりの費用で足りることもあります。問い合わせや登録が成果の場合は、件数だけでは成約につながったかが分からないため、承認のあとに進む割合も加えます。"}}]}</script>
+<script src="/assets/config.js"></script>
+</head><body data-page-id="col-kpi">
+<header class="site-header"><div class="wrap"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>アフィまかせ</span><small>by IXS</small></a><nav class="nav" aria-label="メイン"><a class="hide-sm" href="/#service">サービス</a><a class="hide-sm" href="/#price">料金</a><a href="/column/">コラム</a><a class="btn sm" href="/#diagnosis">無料で診断</a></nav></div></header>
+<div class="col-hero"><div class="w"><div><div class="crumb"><a href="/">ホーム</a> › <a href="/column/">コラム</a></div>
+<h1>アフィリエイトのKPIの決め方：承認や成約が遅れて決まる成果を、いつ・どの数字で判断するか</h1>
+<p class="meta">公開: 2026-12-30　更新: 2026-12-30　運営: アフィまかせ（合同会社IXS）</p></div><img class="art" src="/assets/img/cat-jitsumu.svg" alt="" width="150" height="60"></div></div>
+<main><article class="w"><div class="lead"><strong>結論</strong>アフィリエイトのKPIは、<strong>「早く分かる数字」と「遅れて決まる数字」に分け、早い数字で仮に判断し、確定した数字で答え合わせをする</strong> 形で決めます。成果の承認や、その先の成約は、発生から数週間〜数か月あとに決まることがあるためです。比べるときは、<strong>成果が発生した月と、発生からの経過日数をそろえます</strong>。そろえないまま比べると、伸びている月ほど承認率が低く見えます。</div>
+<nav class="toc"><strong>目次</strong><ol><li><a href="#s1">アフィリエイトのKPIを3つの段に分ける</a></li><li><a href="#s2">成果報酬では「承認1件あたりの費用」だけを見ても質が分からない</a></li><li><a href="#s3">発生した月をそろえて比べる</a></li><li><a href="#s4">判断の時点をそろえる：発生から何日目で見るか</a></li><li><a href="#s5">仮の判断と答え合わせの日程</a></li><li><a href="#s6">仮の数字で決めてよいこと、確定を待つこと</a></li><li><a href="#s7">答え合わせで、見込みの割合を直す</a></li><li><a href="#s8">KPIを決める手順</a></li><li><a href="#s9">よくある質問</a></li><li><a href="#s10">まとめ</a></li></ol></nav>
+<p>KPIとは、目標に近づいているかを途中で確かめるための数字です。この記事では、最終の目標を「成約1件あたりの費用」や「利益」に置く広告主を想定しています。</p>
+<h2 id="s1">アフィリエイトのKPIを3つの段に分ける</h2>
+<p>数字を、分かる時期で3つの段に分けます。時期は商材とASPによって変わります。次の表は分け方の例です。</p>
+<div class="tbl"><table><thead><tr><th>段</th><th>分かる時期</th><th>数字の例</th><th>使い道</th></tr></thead><tbody><tr><td>早い数字</td><td>当日〜数日</td><td>クリック数、発生件数、発生率（発生 ÷ クリック）</td><td>異常に気づく。仮の判断</td></tr><tr><td>途中の数字</td><td>数日〜数週間</td><td>承認件数、承認率、商談や初回の利用に進んだ割合</td><td>仮の判断を確かめる</td></tr><tr><td>遅い数字</td><td>数週間〜数か月</td><td>成約件数、成約1件あたりの費用、継続率</td><td>答え合わせ。単価や予算を決める</td></tr></tbody></table></div>
+<p>商品の購入が成果で、返品の期限も短い場合は、早い数字と遅い数字の間がほとんど空きません。この場合は、段を2つに減らせます。問い合わせや会員登録、相談の予約が成果で、契約がその先にある場合は、3つに分ける意味が大きくなります。</p>
+<p>クリック数や掲載メディア数だけを目標にすると、数字が伸びても成約が増えないことに気づくのが遅れます。早い数字は、遅い数字とのつながりを確かめながら使います。</p>
+<h2 id="s2">成果報酬では「承認1件あたりの費用」だけを見ても質が分からない</h2>
+<p>成果報酬型では、承認した成果に決まった報酬を払います。報酬が1件10,000円、ASPの手数料が30%なら、特単を出していないメディアの承認1件あたりの費用は、どこも13,000円です（固定費を除く、仮の数字）。<strong>メディアごとの差が出るのは、承認のあとに成約する割合</strong> です。</p>
+<blockquote>成約1件あたりの費用 ＝（報酬 ＋ 手数料）÷ 承認から成約に進む割合</blockquote>
+<div class="tbl"><table><thead><tr><th>メディア</th><th>承認1件あたりの費用</th><th>承認 → 成約の割合</th><th>成約1件あたりの費用</th></tr></thead><tbody><tr><td>A</td><td>13,000円</td><td>40%</td><td>32,500円</td></tr><tr><td>B</td><td>13,000円</td><td>25%</td><td>52,000円</td></tr></tbody></table></div>
+<p>（計算を説明するための仮の数字です）</p>
+<p>承認1件あたりの費用だけを見ると、AとBは同じです。成約まで見ると、1.6倍の差があります。</p>
+<p>払える上限が決まっていれば、必要な割合も逆算できます。</p>
+<blockquote>必要な成約の割合 ＝（報酬 ＋ 手数料）÷ 成約1件に払える上限<br>例: 13,000円 ÷ 40,000円 ＝ 32.5%</blockquote>
+<p>この例では、承認から成約に進む割合が32.5%を下回るメディアは、いまの報酬では上限を超えます。この「必要な割合」をKPIにしておくと、メディアごとに報酬を見直す基準として使えます。</p>
+<div class="cta-box"><p><strong>任せた場合の費用対効果を、上長に見せられる1枚に</strong><br>9問・1分の無料の工数診断で、いまの工数と、委託費を差し引いた効果の目安（決裁用の試算）が出ます。</p>
+<a class="btn" href="/#diagnosis">工数を診断して試算を作る</a><a class="btn ghost" href="/#contact">無料の伸びしろ診断・表記チェック</a></div><h2 id="s3">発生した月をそろえて比べる</h2>
+<p>承認率を「今月承認した件数 ÷ 今月発生した件数」で出すと、発生と承認の月がずれて、実際と違う数字になります。</p>
+<p>例えば、発生の翌月に承認が終わり、本当の承認率がいつも80%の広告主を考えます（仮の数字）。</p>
+<div class="tbl"><table><thead><tr><th>月</th><th>発生件数</th><th>その月に承認した件数</th><th>同じ月どうしで割った承認率</th><th>発生月でそろえた承認率</th></tr></thead><tbody><tr><td>4月</td><td>100件</td><td>80件（3月の100件の分）</td><td>80%</td><td>80%</td></tr><tr><td>5月</td><td>200件</td><td>80件（4月の分）</td><td>40%</td><td>80%</td></tr><tr><td>6月</td><td>100件</td><td>160件（5月の分）</td><td>160%</td><td>80%</td></tr></tbody></table></div>
+<p>承認の質は変わっていないのに、同じ月どうしで割ると40%にも160%にも見えます。件数が伸びた5月に「承認率が落ちた」と判断すると、うまくいっているメディアを止めてしまいかねません。</p>
+<p>そこで、<strong>発生した月ごとに行を作り、承認と成約の結果をあとから同じ行に書き足す</strong> 表にします。成約の割合も同じ考え方で出します。</p>
+<h2 id="s4">判断の時点をそろえる：発生から何日目で見るか</h2>
+<p>発生月をそろえても、例えば12月末に見ると、4月の成果は8か月たっているのに、11月の成果は1か月しかたっていない、という違いが残ります。古い成果ほど成約が増えているため、そのまま比べると、新しく始めたメディアが不利になります。</p>
+<p>メディアどうしを比べるときは、「発生から30日たった時点」のように、経過日数もそろえます。</p>
+<h3>何日目で見るかの決め方</h3>
+<p>すでに結果が出そろった過去の成約を、発生からの日数で並べます。次は、過去の成約50件を数えた例です（仮の数字）。</p>
+<div class="tbl"><table><thead><tr><th>発生からの日数</th><th>それまでに成約した件数</th><th>全体に対する割合</th></tr></thead><tbody><tr><td>30日</td><td>20件</td><td>40%</td></tr><tr><td>60日</td><td>35件</td><td>70%</td></tr><tr><td>90日</td><td>42件</td><td>84%</td></tr><tr><td>180日</td><td>50件</td><td>全件</td></tr></tbody></table></div>
+<p>この例なら、次の2つの日を決められます。</p>
+<ul><li><strong>仮の判断の日は30日</strong>: この時点の成約は、最終の件数の約4割です。30日時点で8件なら、最終は20件ほど（8 ÷ 0.4）と見込めます</li><li><strong>答え合わせの日は90日</strong>: 最終の8割を超えています。180日まで待つと正確になりますが、判断が3か月遅れます</li></ul>
+<p>「8割を超えた日」は、早さと正確さの間を取るために置いた、この記事での線です。1件の費用が大きい商材なら9割にするなど、間違えたときの損失に合わせて変えます。過去の成約が少ないときや、メディアによって成約までの日数が違うときは、見込みがずれやすくなります。</p>
+<h2 id="s5">仮の判断と答え合わせの日程</h2>
+<p>上の例で、承認の期限を30日、答え合わせを90日とした場合の日程です。月の最後の日に発生した成果まで含めて、日数がたってから見ます。</p>
+<div class="tbl"><table><thead><tr><th>発生した月</th><th>早い数字を見る</th><th>承認の結果と30日時点の成約で仮に判断する</th><th>成約で答え合わせをする</th></tr></thead><tbody><tr><td>10月</td><td>11月の初め</td><td>12月の初め</td><td>2月の初め</td></tr><tr><td>11月</td><td>12月の初め</td><td>1月の初め</td><td>3月の初め</td></tr><tr><td>12月</td><td>1月の初め</td><td>2月の初め</td><td>4月の初め</td></tr></tbody></table></div>
+<p>例えば2月の初めには、12月発生分の仮の判断と、10月発生分の答え合わせを同じ日に行います。毎月の会議で「今月は何月分の何を見る日か」を決めておくと、途中の数字を確定した数字と取り違えにくくなります。</p>
+<p>承認の期限はASPごとに違います。例えばA8.netの<a href="https://support.a8.net/ec/terms.html" rel="noopener" target="_blank">広告主向けの規約</a>では、原則として成果の発生から30日以内に承認し、期間内に承認しなかった成果は自動で承認されます（2026年12月30日に確認。期間は条件つきで変更できます）。期限は、判断の日程の前提になるため、使っているASPごとに確かめます。</p>
+<h2 id="s6">仮の数字で決めてよいこと、確定を待つこと</h2>
+<p>早い数字は外れることがあります。そのため、<strong>あとで元に戻せることは早い数字で決め、戻しにくいことは確定した数字を待ちます</strong>。</p>
+<div class="tbl"><table><thead><tr><th>決めること</th><th>戻しやすさ</th><th>使う数字</th></tr></thead><tbody><tr><td>計測の不具合やリンク切れの確認</td><td>確認だけなので影響がない</td><td>早い数字（当日〜数日）</td></tr><tr><td>新しいメディアをもう1か月続ける</td><td>戻しやすい</td><td>早い数字と途中の数字</td></tr><tr><td>期限つきで特単（特別単価）を試す</td><td>期限で戻せる</td><td>途中の数字</td></tr><tr><td>報酬を下げる</td><td>掲載順位や関係に影響が残ることがある</td><td>答え合わせが済んだ数字</td></tr><tr><td>提携をやめる（成果の質が理由の場合）</td><td>再び掲載されるとは限らない</td><td>答え合わせが済んだ数字</td></tr><tr><td>年間の予算を決める</td><td>期の途中では変えにくい</td><td>答え合わせが済んだ数字</td></tr></tbody></table></div>
+<p>表記の違反や不正が疑われる場合は、成約の数字を待たずに対応します。特単の期限と条件の決め方は<a href="/column/tokutan/">特単とは</a>、報酬を下げる場合の計算は<a href="/column/hoshu-hikisage/">成果報酬を下げるときの手順</a>で説明しています。</p>
+<h2 id="s7">答え合わせで、見込みの割合を直す</h2>
+<p>仮の判断は、当てることよりも、<strong>外れ方を次に生かすこと</strong> が大切です。発生月ごとに、見込みと結果を並べて残します。</p>
+<div class="tbl"><table><thead><tr><th>発生した月</th><th>承認件数</th><th>見込みの成約の割合</th><th>見込みの成約</th><th>90日時点の成約</th><th>差</th></tr></thead><tbody><tr><td>8月</td><td>100件</td><td>35%</td><td>35件</td><td>33件</td><td>−2件</td></tr><tr><td>9月</td><td>120件</td><td>35%</td><td>42件</td><td>32件</td><td>−10件</td></tr><tr><td>10月</td><td>110件</td><td>35%</td><td>39件</td><td>29件</td><td>−10件</td></tr></tbody></table></div>
+<p>（仮の数字です。見込みの割合も、90日時点の割合で置いています）</p>
+<p>8月の差は小さく、9月と10月は続けて10件ほど下回っています。この場合は、次の順で確かめます。</p>
+<ol><li><strong>メディアの構成が変わったか</strong>: 成約の割合が低いメディアの比率が増えていないか</li><li><strong>成約までの日数が延びたか</strong>: 90日より後に成約がずれているだけではないか</li><li><strong>社内の対応が変わったか</strong>: 問い合わせへの返事や商談の時期が遅れていないか</li><li>どれでもなければ、見込みの割合を直す（9月と10月の実績なら、230件のうち61件で約27%）</li></ol>
+<p>見込みを直したら、「成約1件あたりの費用」も計算し直します。承認1件13,000円なら、35%では約37,100円、27%では約48,100円です。上限が40,000円の広告主なら、結論が変わります。90日時点の割合で計算しているため、そのあとに成約が増えれば、最終の費用はこれより下がります。上限に近いときは、最終の件数の見込みに直してから比べます。</p>
+<h2 id="s8">KPIを決める手順</h2>
+<ol><li><strong>最終の目標を1つ決める</strong>: 成約1件あたりの費用の上限や、利益の額</li><li><strong>成果から成約までの段を書き出す</strong>: クリック、発生、承認、商談、成約など。社内のどのデータで分かるかも書く</li><li><strong>成約までの日数を数える</strong>: 結果が出そろった過去の成約で、8割を超える日を調べる</li><li><strong>段ごとに見込みの割合を置く</strong>: 過去の実績がなければ仮の数字と明記し、答え合わせのあとに直す</li><li><strong>判断する日と、決めてよいことを表にする</strong>: 上の2つの表を自社の日数に置き換える</li></ol>
+<p>成約の結果をメディアごとに戻すには、成果のIDと社内の顧客のデータを結びつける必要があります。個人情報を扱う場合は、社内の決まりに沿って、必要な項目だけを使います。</p>
+<p>毎週見る数字は、発生件数、発生率、承認待ちの件数の3つほどに絞ると続けやすくなります。遅い数字は月に1回で足ります。報告にまとめる項目は<a href="/column/report/">月次レポートの作り方</a>、月末の見込みの出し方は<a href="/column/seikyu-yosan/">請求・予算・着地見込みの管理方法</a>で説明しています。</p>
+<h2 id="s9">よくある質問</h2>
+<h3>アフィリエイトのKPIには何を設定すればよいですか</h3>
+<p>最終の目標に近い「成約1件あたりの費用」を中心に置き、その途中の数字として、発生件数、承認率、承認から成約に進む割合を設定します。成約が遅れて決まる場合は、早く分かる数字を仮の判断に使い、確定した数字であとから確かめます。</p>
+<h3>アフィリエイトの承認率は、どう計算すればよいですか</h3>
+<p>「その月に発生した成果のうち承認した件数 ÷ その月の発生件数」で計算します。今月承認した件数を今月の発生件数で割ると、別の月の成果が混ざります。承認待ちが残っている月は、途中の数字であることを書き添えます。</p>
+<h3>成約が決まるまで数か月かかる場合、メディアの良し悪しはいつ判断できますか</h3>
+<p>過去の成約を発生からの日数で並べ、8割ほどが出そろう日を答え合わせの日にする方法があります。それまでは、30日時点などの途中の数字で仮に判断し、続けるか、試す範囲を広げるかといった、元に戻しやすいことだけを決めます。</p>
+<h3>件数が少ないメディアは、どう判断すればよいですか</h3>
+<p>1か月で区切らず、数か月分をまとめて見ます。例えば承認が5件のメディアでは、成約が1件増えるだけで割合が20ポイント動きます。割合だけで比べず、件数を並べて書き、少ないときは「参考」と分けて扱います。</p>
+<h3>成果の件数だけをKPIにしてはいけませんか</h3>
+<p>商品の購入のように、成果がそのまま売上になる場合は、件数と1件あたりの費用で足りることもあります。問い合わせや登録が成果の場合は、件数だけでは成約につながったかが分からないため、承認のあとに進む割合も加えます。</p>
+<h2 id="s10">まとめ</h2>
+<p>アフィリエイトのKPIは、数字を分かる時期で分け、早い数字で仮に判断し、確定した数字で答え合わせをする形にします。比べるときは、発生した月と経過日数をそろえます。戻しにくい判断は答え合わせのあとに行い、見込みと結果の差を残して、次の見込みを直していきます。</p><div class="cta-box"><p><strong>任せた場合の費用対効果を、上長に見せられる1枚に</strong><br>9問・1分の無料の工数診断で、いまの工数と、委託費を差し引いた効果の目安（決裁用の試算）が出ます。</p>
+<a class="btn" href="/#diagnosis">工数を診断して試算を作る</a><a class="btn ghost" href="/#contact">無料の伸びしろ診断・表記チェック</a></div></article></main><footer class="site-footer"><div class="wrap">
+<div class="top"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>アフィまかせ</span></a><nav aria-label="フッター"><a href="/#service">サービス</a><a href="/#price">料金</a><a href="/column/">コラム</a><a href="/#contact">お問い合わせ</a><a href="/privacy.html">プライバシーポリシー</a></nav></div>
+<p class="op">アフィまかせは、合同会社IXS（イクス）が運営するアフィリエイト運用支援サービスです。運営会社: <a href="https://ixs-llc.com/" rel="noopener">合同会社IXS</a><br>本サイトの記事は一般的な情報の提供を目的としたもので、個別の事案についての法的な助言ではありません。<br>アフィまかせは、連絡の下書きやデータの判定に AI を使っています。はじめはすべて担当者が確認してから送り、自動にするのは御社と合意した定型の連絡だけです。金額や契約に関わる連絡は、必ず人が確認します。</p>
+<p class="copy">© IXS LLC.</p>
+</div></footer>
+<script src="/assets/track.js"></script>
+</body></html>
