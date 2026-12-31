@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>アフィリエイトで既存顧客の成果をどう扱う？新規率が何%を下回ると赤字かの計算と、条件の決め方｜アフィまかせ</title><meta name="description" content="広告主向けに、アフィリエイトの成果に既存顧客の購入が混ざるときの考え方を説明します。新規1件あたりの費用、赤字になる新規率の計算、「全員対象」「新規だけ」「報酬を分ける」の比較、新規の定義の書き方、注文データでの確かめ方を、仮の数字の例でまとめました。"><link rel="canonical" href="https://afimakase.ixs-llc.com/column/shinki-ritsu/">
+<meta property="og:type" content="article"><meta property="og:title" content="アフィリエイトで既存顧客の成果をどう扱う？新規率が何%を下回ると赤字かの計算と、条件の決め方｜アフィまかせ"><meta property="og:description" content="広告主向けに、アフィリエイトの成果に既存顧客の購入が混ざるときの考え方を説明します。新規1件あたりの費用、赤字になる新規率の計算、「全員対象」「新規だけ」「報酬を分ける」の比較、新規の定義の書き方、注文データでの確かめ方を、仮の数字の例でまとめました。"><meta property="og:url" content="https://afimakase.ixs-llc.com/column/shinki-ritsu/"><meta property="og:site_name" content="アフィまかせ"><meta property="og:image" content="https://afimakase.ixs-llc.com/assets/img/og-column.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070b18">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=20261229c">
+<style>
+.col-hero{background:var(--navy);color:var(--text-inv);padding:40px 0 44px;position:relative;overflow:hidden}
+.col-hero:before{content:"";position:absolute;inset:0;background:radial-gradient(50% 80% at 90% 0%,rgba(51,102,255,.35),transparent 70%)}
+.col-hero .w{position:relative;display:grid;grid-template-columns:1fr 150px;gap:24px;align-items:end}
+.col-hero .w>div{min-width:0}.col-hero .art{width:150px;background:#fff;border-radius:14px;padding:6px;margin-bottom:4px}
+@media (max-width:640px){.col-hero .w{grid-template-columns:1fr}.col-hero .art{display:none}}
+.w{max-width:800px;margin:0 auto;padding:0 20px}
+.crumb{font-size:13px;color:var(--text-inv-sub);margin:0 0 14px}.crumb a{color:var(--text-inv-sub);text-decoration:none}.crumb a:hover{color:#fff}
+.col-hero h1{font-weight:900;font-size:clamp(26px,4.4vw,38px);line-height:1.45;margin:6px 0 14px;color:#fff;text-wrap:balance}
+.meta{font-size:13px;color:var(--text-inv-sub);margin:0}
+article.w{padding-top:36px;padding-bottom:24px;font-size:17px;line-height:1.9}
+article.w>p,article.w>ul,article.w>ol{max-width:42em}
+article h2{font-size:clamp(22px,3vw,26px);line-height:1.5;margin:56px 0 14px;padding-left:16px;border-left:5px solid;border-image:var(--grad) 1}
+article h3{font-size:19px;margin:30px 0 8px}
+.lead{background:var(--bg-sub);border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:0 0 8px}
+.lead strong:first-child{display:inline-block;font-size:12px;letter-spacing:.14em;color:#fff;background:var(--grad);border-radius:999px;padding:2px 12px;margin-bottom:8px}
+.toc{border:1px solid var(--line);border-radius:16px;padding:16px 24px;margin:24px 0;font-size:15px;background:#fff}.toc ol{margin:6px 0;padding-left:20px}.toc a{color:var(--text);text-decoration:none}.toc a:hover{color:var(--blue)}
+.tbl{overflow-x:auto;margin:18px 0}table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}th{background:var(--bg-sub)}
+figure.dia{margin:28px 0;padding:clamp(14px,3vw,24px);background:#fff;border:1px solid var(--line);border-radius:16px}
+figure.dia img{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
+figure.dia figcaption{margin-top:12px;font-size:13px;line-height:1.7;color:var(--text-sub);text-align:center}
+blockquote{margin:18px 0;padding:14px 18px;background:#f7f9ff;border-left:4px solid var(--blue);border-radius:0 12px 12px 0;font-size:15px}
+.cta-box{margin:48px 0;padding:32px 24px;border-radius:20px;background:var(--navy);color:var(--text-inv);text-align:center;position:relative;overflow:hidden}
+.cta-box:before{content:"";position:absolute;inset:0;background:radial-gradient(60% 90% at 100% 0%,rgba(51,102,255,.35),transparent 70%)}
+.cta-box>*{position:relative}.cta-box p{margin:0 0 16px}.cta-box strong{color:#fff;font-size:18px}
+.cta-box .btn{margin:6px}
+.list{display:grid;gap:14px;padding:32px 0}
+.list a{display:block;padding:22px 24px;border:1px solid var(--line);border-radius:16px;color:var(--text);text-decoration:none;background:#fff;transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.list a:hover{transform:translateY(-2px);box-shadow:0 18px 36px -24px rgba(15,20,36,.3)}
+.list a strong{display:block;font-size:18px;line-height:1.5;margin-bottom:6px}.list a span{font-size:14px;color:var(--text-sub)}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "アフィリエイトで既存顧客の成果をどう扱う？新規率が何%を下回ると赤字かの計算と、条件の決め方", "description": "広告主向けに、アフィリエイトの成果に既存顧客の購入が混ざるときの考え方を説明します。新規1件あたりの費用、赤字になる新規率の計算、「全員対象」「新規だけ」「報酬を分ける」の比較、新規の定義の書き方、注文データでの確かめ方を、仮の数字の例でまとめました。", "datePublished": "2026-12-31", "dateModified": "2026-12-31", "inLanguage": "ja", "author": {"@type": "Organization", "name": "合同会社IXS", "alternateName": "IXS LLC", "url": "https://ixs-llc.com/", "description": "Webマーケティングのコンサルティング、アフィリエイト・広告の運用支援"}, "publisher": {"@type": "Organization", "name": "合同会社IXS", "alternateName": "IXS LLC", "url": "https://ixs-llc.com/", "description": "Webマーケティングのコンサルティング、アフィリエイト・広告の運用支援"}, "mainEntityOfPage": "https://afimakase.ixs-llc.com/column/shinki-ritsu/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://afimakase.ixs-llc.com/"}, {"@type": "ListItem", "position": 2, "name": "コラム", "item": "https://afimakase.ixs-llc.com/column/"}, {"@type": "ListItem", "position": 3, "name": "アフィリエイトで既存顧客の成果をどう扱う？新規率が何%を下回ると赤字かの計算と、条件の決め方", "item": "https://afimakase.ixs-llc.com/column/shinki-ritsu/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "アフィリエイトで、既存顧客の購入は成果の対象外にできますか", "acceptedAnswer": {"@type": "Answer", "text": "プログラムの条件に前もって書き、メディアに公開していれば、対象外にする方法があります。条件に書いていない場合は、既存顧客だったことだけを理由に否認しません。途中から条件を変えるときは、ASPの手続きに沿って事前に告知し、変更のあとに発生した成果から適用します。"}}, {"@type": "Question", "name": "新規率は何%あればよいですか", "acceptedAnswer": {"@type": "Answer", "text": "すべての商材に共通する目安はなく、「1件の費用 ÷ 1件の粗利」で自社の分かれ目を計算します。1件の費用が10,400円、粗利が15,000円なら約70%です。既存顧客の一部は広告があったから買ったと考える場合は、分かれ目がこれより低くなります。"}}, {"@type": "Question", "name": "新規顧客かどうかは、どうやって判定しますか", "acceptedAnswer": {"@type": "Answer", "text": "成果のデータの注文番号から自社の注文を探し、メールアドレスや電話番号で、注文した日時より前の購入があるかを調べます。照らし合わせる項目は、条件に書いた定義とそろえます。メディアには個人情報を伝えず、否認の理由の分類だけを伝えます。"}}, {"@type": "Question", "name": "既存顧客にも報酬を払う意味はありますか", "acceptedAnswer": {"@type": "Answer", "text": "意味がある場合もあります。しばらく買っていない人が記事をきっかけに戻る商材では、既存顧客の成果にも価値があります。ただし、広告がなくても買っていた人の分まで同じ報酬を払うと、赤字になることがあります。新規より低い報酬に分ける方法と比べて決めます。"}}, {"@type": "Question", "name": "新規だけに限ると、メディアは減りますか", "acceptedAnswer": {"@type": "Answer", "text": "減ることがあります。メディアから見ると、同じ数の人を紹介しても承認される件数が減り、1クリックあたりの報酬が下がるためです。新規率が高い広告では、既存顧客を外して抑えられる費用と、新規の件数が減った場合の損を、変える前に計算して比べます。"}}]}</script>
+<script src="/assets/config.js"></script>
+</head><body data-page-id="col-shinki-ritsu">
+<header class="site-header"><div class="wrap"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>アフィまかせ</span><small>by IXS</small></a><nav class="nav" aria-label="メイン"><a class="hide-sm" href="/#service">サービス</a><a class="hide-sm" href="/#price">料金</a><a href="/column/">コラム</a><a class="btn sm" href="/#diagnosis">無料で診断</a></nav></div></header>
+<div class="col-hero"><div class="w"><div><div class="crumb"><a href="/">ホーム</a> › <a href="/column/">コラム</a></div>
+<h1>アフィリエイトで既存顧客の成果をどう扱う？新規率が何%を下回ると赤字かの計算と、条件の決め方</h1>
+<p class="meta">公開: 2026-12-31　更新: 2026-12-31　運営: アフィまかせ（合同会社IXS）</p></div><img class="art" src="/assets/img/cat-jitsumu.svg" alt="" width="150" height="60"></div></div>
+<main><article class="w"><div class="lead"><strong>結論</strong>既存顧客の成果に報酬を払うかどうかは、<strong>新規率（承認した成果のうち、新規のお客様の割合）が、「1件の費用 ÷ 1件の粗利」を下回るかどうか</strong> を目安に決められます。例えば、報酬と手数料の合計が1件10,400円、粗利が15,000円なら、分かれ目は約70%です（仮の数字）。これは「既存顧客は、広告がなくても全員が買っていた」と置いた、既存顧客の見方としては厳しい側の計算です。既存顧客の3割は広告があったから買ったと置くと、分かれ目は約57%に下がります。新規に限る場合は、<strong>「新規」の定義を条件に書いて公開し、注文した時点の購入の記録で判定します</strong>。</div>
+<nav class="toc"><strong>目次</strong><ol><li><a href="#s1">新規1件あたりの費用は、新規率で割って出す</a></li><li><a href="#s2">新規率が何%を下回ると赤字になるか</a></li><li><a href="#s3">3つの払い方を比べる</a></li><li><a href="#s4">「新規」の定義を決める</a></li><li><a href="#s5">新規かどうかを確かめる手順</a></li><li><a href="#s6">新規率を出すときの2つの注意</a></li><li><a href="#s7">途中から「新規だけ」に変えるとき</a></li><li><a href="#s8">よくある質問</a></li><li><a href="#s9">まとめ</a></li></ol></nav>
+<p>この記事では、分かれ目の計算、3つの払い方の比較、定義の書き方、確かめ方の順に説明します。</p>
+<h2 id="s1">新規1件あたりの費用は、新規率で割って出す</h2>
+<blockquote>新規率 ＝ 新規のお客様の成果の件数 ÷ 成果の件数<br>新規1件あたりの費用 ＝（報酬 ＋ 手数料）÷ 新規率</blockquote>
+<p>報酬8,000円、ASPの手数料が報酬の30%なら、1件の費用は10,400円です。新規率が変わると、新規のお客様を1人増やすのにかかる費用は次のように変わります（固定費は除く、仮の数字）。</p>
+<div class="tbl"><table><thead><tr><th>新規率</th><th>新規1件あたりの費用</th></tr></thead><tbody><tr><td>全員が新規</td><td>10,400円</td></tr><tr><td>80%</td><td>13,000円</td></tr><tr><td>50%</td><td>20,800円</td></tr><tr><td>20%</td><td>52,000円</td></tr></tbody></table></div>
+<p>管理画面に出る1件あたりの費用は、どの行も同じ10,400円です。新規を増やすことが広告の目的なら、この差は管理画面の成果の件数だけでは見えません。</p>
+<h2 id="s2">新規率が何%を下回ると赤字になるか</h2>
+<h3>既存顧客は全員、広告がなくても買っていたと置く場合</h3>
+<p>既存顧客の購入は広告がなくても起きていたと考えると、広告で増えた利益は新規の分だけです。</p>
+<blockquote>分かれ目の新規率 ＝（報酬 ＋ 手数料）÷ 1件の粗利<br>例: 10,400円 ÷ 15,000円 ＝ 69.3% → 70%を目安にする</blockquote>
+<p>目安は、赤字の側に入らないように切り上げています。1件の費用が10,400円のとき、粗利ごとの分かれ目は次のとおりです。</p>
+<div class="tbl"><table><thead><tr><th>1件の粗利</th><th>分かれ目の新規率</th></tr></thead><tbody><tr><td>12,000円</td><td>87%</td></tr><tr><td>15,000円</td><td>70%</td></tr><tr><td>20,000円</td><td>52%</td></tr><tr><td>30,000円</td><td>35%</td></tr></tbody></table></div>
+<p>粗利が大きい商材ほど、既存顧客が混ざっても赤字になりにくくなります。</p>
+<h3>既存顧客の一部は、広告があったから買ったと置く場合</h3>
+<p>実際には、しばらく買っていなかった人が、記事を読んで戻ってくることもあります。既存顧客のうち「広告があったから買った人」の割合を入れると、式は次のようになります。</p>
+<blockquote>分かれ目の新規率 ＝（1件の費用 ÷ 粗利 − 広告があったから買った既存顧客の割合）÷（1 − 広告があったから買った既存顧客の割合）</blockquote>
+<div class="tbl"><table><thead><tr><th>既存顧客のうち、広告があったから買った割合</th><th>分かれ目の新規率（粗利15,000円）</th></tr></thead><tbody><tr><td>0%</td><td>70%</td></tr><tr><td>10%</td><td>66%</td></tr><tr><td>30%</td><td>57%</td></tr><tr><td>50%</td><td>39%</td></tr></tbody></table></div>
+<p><strong>同じ広告でも、前提の置き方だけで分かれ目が70%から39%まで動きます。</strong> この割合は注文データからは直接分かりません。1つの数字に決めつけず、「0%と30%の両方で計算し、どちらでも赤字なら条件を見直す」のように、幅で判断する方法があります。</p>
+<h3>この計算に入っていないもの</h3>
+<ul><li><strong>新規のお客様も、広告がなくても買っていたかもしれないこと</strong>: 社名や商品名で検索して、購入の直前に記事を見た人などです。この分を考えると、分かれ目の新規率は上がります</li><li><strong>2回目以降の購入の利益</strong>: 新規のお客様がその後も買い続ける商材では、1回分の粗利だけで計算すると、広告の価値を低く見ることになります</li><li><strong>ASPの月額費用と社内の時間</strong>: 件数にかかわらずかかる費用は別に計算します</li></ul>
+<div class="cta-box"><p><strong>任せた場合の費用対効果を、上長に見せられる1枚に</strong><br>9問・1分の無料の工数診断で、いまの工数と、委託費を差し引いた効果の目安（決裁用の試算）が出ます。</p>
+<a class="btn" href="/#diagnosis">工数を診断して試算を作る</a><a class="btn ghost" href="/#contact">無料の伸びしろ診断・表記チェック</a></div><h2 id="s3">3つの払い方を比べる</h2>
+<p>既存顧客の成果の扱いには、大きく3つの方法があります。</p>
+<div class="tbl"><table><thead><tr><th>払い方</th><th>向いている場面</th><th>気をつけること</th></tr></thead><tbody><tr><td>全員を対象にする</td><td>新規率が分かれ目より高い。既存顧客の買い直しも増やしたい</td><td>新規率が下がっていないかを定期的に見る</td></tr><tr><td>新規だけを対象にする</td><td>新規率が分かれ目より低い。注文データで新規かどうかを判定できる</td><td>否認が増え、メディアの収益が下がる。判定の作業が増える</td></tr><tr><td>新規と既存で報酬を分ける</td><td>既存顧客の買い直しにも、少し払う価値がある</td><td>ASPで報酬を分けて設定できるか、担当者に確かめる</td></tr></tbody></table></div>
+<h3>100件の成果で計算する</h3>
+<p>100件のうち新規が50件、既存が50件で、既存のうち3割（15件）は広告があったから買ったと置きます。報酬を分ける場合は、新規8,000円、既存2,000円とします。粗利15,000円、手数料30%の仮の数字です。</p>
+<div class="tbl"><table><thead><tr><th>払い方</th><th>広告で増えた粗利</th><th>報酬と手数料</th><th>差し引き</th></tr></thead><tbody><tr><td>全員に8,000円</td><td>97.5万円（65件分）</td><td>104万円</td><td>−6.5万円</td></tr><tr><td>新規だけに8,000円</td><td>75万円（50件分）</td><td>52万円</td><td>＋23万円</td></tr><tr><td>新規8,000円、既存2,000円</td><td>97.5万円（65件分）</td><td>65万円</td><td>＋32.5万円</td></tr></tbody></table></div>
+<p>新規だけの行は、既存顧客への紹介がなくなり、広告があったから買った15件もなくなる、と置いています。この前提では、報酬を分ける形がいちばん多く残ります。</p>
+<p>ただし、この表は <strong>払い方を変えても、新規の件数が減らない</strong> と置いた計算です。実際には、次の影響があります。</p>
+<h3>新規に限ると、メディアの収益が下がる</h3>
+<p>上の例では、100件に対するメディアの報酬の合計は、全員対象の80万円から、新規だけにすると40万円に半減します。クリック数が同じなら、<a href="/column/epc/">EPC（1クリックあたりの報酬）</a>も半分です。掲載の順位が下がったり、掲載をやめるメディアが出たりすると、新規の件数も減ります。</p>
+<p>新規率が80%の場合も計算してみます（既存の3割は広告があったから買ったと置く）。</p>
+<ul><li>全員を対象にすると、差し引きは ＋25万円</li><li>新規だけにすると、80件がそのまま残れば ＋36.8万円</li><li>新規だけにして、<strong>新規が54件以下に減ると、全員を対象にしたほうが多く残る</strong>（1件に残る利益4,600円 × 54件 ＝ 24.84万円）</li></ul>
+<p>新規率が高い広告では、既存顧客を外して得られる額が小さく、メディアが離れたときの損のほうが大きくなることがあります。条件を変える前に、この件数を計算しておきます。</p>
+<h3>既存顧客に出せる報酬の上限</h3>
+<p>報酬を分ける場合、既存顧客の報酬の上限は次の式で出せます。</p>
+<blockquote>既存顧客の報酬の上限 ＝ 粗利 × 広告があったから買った割合 ÷（1 ＋ 手数料の率）<br>例: 15,000円 × 30% ÷ 1.3 ＝ 約3,460円</blockquote>
+<p>割合を10%と置くと、上限は約1,150円です。割合が分からないうちは、低めの報酬から始めると、赤字になりにくくなります。</p>
+<h2 id="s4">「新規」の定義を決める</h2>
+<p>「新規の方に限る」とだけ書くと、判定する人によって結果が変わります。迷いやすい場合を先に並べ、対象にするかどうかを決めます。</p>
+<div class="tbl"><table><thead><tr><th>迷いやすい場合</th><th>決めること</th></tr></thead><tbody><tr><td>別の商品を買ったことがある</td><td>「その商品が初めて」か、「会社での購入が初めて」か</td></tr><tr><td>無料の会員登録や資料請求だけをしている</td><td>会員登録も既存に含めるか、購入だけで見るか</td></tr><tr><td>数年前に1回だけ買った</td><td>期間を区切るか（例: 過去2年以内に購入した人を既存とする）</td></tr><tr><td>店舗や電話で買ったことがある</td><td>ネットの注文だけで見るか、店舗の記録も使うか</td></tr><tr><td>解約した人がもう一度申し込んだ</td><td>新規に含めるか、再開として分けるか</td></tr><tr><td>家族が同じ住所で買った</td><td>人ごとに見るか、世帯ごとに見るか</td></tr><tr><td>同じ人が、短い期間に2回注文した</td><td>1回目だけを対象にするか</td></tr></tbody></table></div>
+<p>期間や範囲は例です。<strong>自社のデータで判定できる定義にする</strong> ことが大切です。店舗の購入の記録と照らし合わせられないのに「店舗も含めて初めての方」と書くと、確かめられない条件になります。</p>
+<h3>条件の書き方の例</h3>
+<blockquote>対象: 当店のネット注文が初めての方の購入<br>対象外: 過去に当店のネット注文で購入したことがある方。購入の履歴は、注文時のメールアドレスと電話番号で確認します<br>会員登録だけの方、店舗だけで購入した方は対象に含みます</blockquote>
+<p>「既存顧客は対象外」という一文に、<strong>何の履歴を、何で照らし合わせるか</strong> を足すと、メディアが読者に合う案件かどうかを判断しやすくなります。</p>
+<p>A8.netの<a href="https://support.a8.net/ec/terms.html" rel="noopener" target="_blank">広告主向けの規約</a>は、成果条件を具体的に明示するなど、発生した成果が正当かどうかを確認できる内容にするよう求めています。業界団体の日本アフィリエイト・サービス協会の<a href="https://j-ask.org/guideline" rel="noopener" target="_blank">ガイドライン</a>も、広告主が開示すべき提携条件の例に、成果の基準や「複数回購入時の成果対象の可否」を挙げています（どちらも2026年12月31日に確認）。</p>
+<h2 id="s5">新規かどうかを確かめる手順</h2>
+<ol><li><strong>成果と注文を結びつける</strong>: ASPの成果のデータにある注文番号で、自社の注文を探す</li><li><strong>注文した人の、過去の購入を調べる</strong>: 定義で決めた項目（メールアドレス、電話番号など）で照らし合わせる</li><li><strong>注文した日時より前の購入があるかを見る</strong>: 前の購入があれば既存、なければ新規とする</li><li><strong>新規・既存・判定できない、の3つに分ける</strong>: 判定できない成果の扱いも、先に決めておく。条件に書いていないのに、判定できないことだけを理由に否認することは避ける</li><li><strong>理由と、確かめた日を記録する</strong>: メディアには個人情報を渡さず、「既存顧客」のような理由の分類で伝える</li></ol>
+<p>3は間違えやすい点です。承認の作業は注文の数週間後になることがあり、<strong>作業する日の顧客リストで照らし合わせると、今回の注文で初めて登録された人まで「既存」になります。</strong> 見るのは、注文した日時より前の記録だけにします。</p>
+<p>個人情報を使う作業なので、社内の決まりに沿って、使う項目と見られる人を必要な範囲に絞ります。購入の履歴との照合が、自社のプライバシーポリシーに書いた利用目的の範囲に入るかも確かめます。外部に任せる場合は、委託先の管理も必要です。</p>
+<p>期限を過ぎると自動で承認になるASPがあるため、照合は期限の前に終えます。承認の期限と、否認してよいかの分け方は<a href="/column/seika-shonin/">成果承認のやり方</a>で説明しています。</p>
+<h2 id="s6">新規率を出すときの2つの注意</h2>
+<h3>否認したあとの件数で割らない</h3>
+<p>既存顧客を否認している場合、承認した成果だけで計算すると、全員が新規という結果になります。メディアごとの実態を見るには、キャンセルや重複を除き、<strong>既存顧客を理由に否認する前の件数</strong> で割ります。</p>
+<div class="tbl"><table><thead><tr><th>分け方</th><th>件数</th></tr></thead><tbody><tr><td>発生した成果</td><td>120件</td></tr><tr><td>キャンセル・重複</td><td>20件</td></tr><tr><td>残った成果</td><td>100件</td></tr><tr><td>うち新規</td><td>60件</td></tr><tr><td>うち既存（否認）</td><td>40件</td></tr></tbody></table></div>
+<p>この例の新規率は、60 ÷ 100 ＝ 60% です。承認した60件だけで割ると全員が新規に見え、既存顧客が多いことに気づけません。</p>
+<h3>件数の少ないメディアは、割合だけで決めない</h3>
+<div class="tbl"><table><thead><tr><th>メディア</th><th>成果</th><th>新規</th><th>新規率</th><th>新規1件あたりの費用</th></tr></thead><tbody><tr><td>A</td><td>100件</td><td>80件</td><td>80%</td><td>13,000円</td></tr><tr><td>B</td><td>60件</td><td>24件</td><td>40%</td><td>26,000円</td></tr><tr><td>C</td><td>10件</td><td>3件</td><td>30%</td><td>約34,700円</td></tr></tbody></table></div>
+<p>（全員に報酬8,000円、手数料30%を払っている場合の仮の数字です）</p>
+<p>割合はCがいちばん低く見えますが、10件しかないため、そのうち2件が新規に入れ替わるだけで50%になります。Bは件数があり、分かれ目の70%も57%も下回っているので、先に見直す候補になります。数か月分をまとめて見る方法は<a href="/column/kpi/">アフィリエイトのKPIの決め方</a>で説明しています。</p>
+<p>新規率が低いメディアを見つけたら、報酬を変える前に、記事の内容を見ます。会員向けのクーポンやセールの案内が中心なら、すでに自社を知っている人が多く読んでいる可能性があります。初めての人向けの説明を足せないか、ASPの担当者を通じて相談する方法もあります。</p>
+<h2 id="s7">途中から「新規だけ」に変えるとき</h2>
+<p>すでに全員を対象にしている広告を、途中で新規だけに変える場合は、次の順で進めます。</p>
+<ol><li>直近の数か月の注文データで、メディアごとの新規率を出す</li><li>分かれ目の新規率と、新規が何件まで減ってもよいかを計算する</li><li>新規の定義と判定の方法を決め、ASPの担当者に、手続きと、どの成果から新しい条件になるかを確かめる</li><li>メディアに、変わる内容、開始日、判定の方法を告知する</li><li>開始後は、新規の件数とメディアの掲載を見て、続けるか戻すかを決める</li></ol>
+<p>日本アフィリエイト協議会の<a href="https://www.japan-affiliate.org/guideline/" rel="noopener" target="_blank">ガイドライン</a>は、広告主に対し、成果の発生基準と承認基準を明確に定め、変更するときは事前に告知して十分な期間を用意することを求めています（協議会の会員が関わる広告が対象。2026年12月31日に確認）。日数は書かれていないため、使っているASPの定めを確かめて決めます。</p>
+<p><strong>変更の前に発生した成果に、新しい条件をさかのぼって当てはめることはしません。</strong> 条件に「新規だけ」と書いていないのに、既存顧客だったことを理由に否認することも避けます。告知の項目や日程の組み方は<a href="/column/hoshu-hikisage/">成果報酬を下げるときの手順</a>と同じ考え方で進められます。</p>
+<h2 id="s8">よくある質問</h2>
+<h3>アフィリエイトで、既存顧客の購入は成果の対象外にできますか</h3>
+<p>プログラムの条件に前もって書き、メディアに公開していれば、対象外にする方法があります。条件に書いていない場合は、既存顧客だったことだけを理由に否認しません。途中から条件を変えるときは、ASPの手続きに沿って事前に告知し、変更のあとに発生した成果から適用します。</p>
+<h3>新規率は何%あればよいですか</h3>
+<p>すべての商材に共通する目安はなく、「1件の費用 ÷ 1件の粗利」で自社の分かれ目を計算します。1件の費用が10,400円、粗利が15,000円なら約70%です。既存顧客の一部は広告があったから買ったと考える場合は、分かれ目がこれより低くなります。</p>
+<h3>新規顧客かどうかは、どうやって判定しますか</h3>
+<p>成果のデータの注文番号から自社の注文を探し、メールアドレスや電話番号で、注文した日時より前の購入があるかを調べます。照らし合わせる項目は、条件に書いた定義とそろえます。メディアには個人情報を伝えず、否認の理由の分類だけを伝えます。</p>
+<h3>既存顧客にも報酬を払う意味はありますか</h3>
+<p>意味がある場合もあります。しばらく買っていない人が記事をきっかけに戻る商材では、既存顧客の成果にも価値があります。ただし、広告がなくても買っていた人の分まで同じ報酬を払うと、赤字になることがあります。新規より低い報酬に分ける方法と比べて決めます。</p>
+<h3>新規だけに限ると、メディアは減りますか</h3>
+<p>減ることがあります。メディアから見ると、同じ数の人を紹介しても承認される件数が減り、1クリックあたりの報酬が下がるためです。新規率が高い広告では、既存顧客を外して抑えられる費用と、新規の件数が減った場合の損を、変える前に計算して比べます。</p>
+<h2 id="s9">まとめ</h2>
+<p>既存顧客の成果は、「1件の費用 ÷ 1件の粗利」で分かれ目の新規率を出し、既存顧客のうちどれくらいが広告で買ったかを幅で置いて判断します。払い方は、全員対象、新規だけ、報酬を分ける、の3つを、新規の件数が減る場合も含めて比べます。新規に限るなら、判定できる定義を条件に書き、注文した時点の記録で確かめ、変更は事前に告知してから、あとに発生した成果に適用します。</p>
+<p>この記事は一般的な情報で、個別の契約や法律についての判断ではありません。金額と割合は計算の仕方を示すための仮の数字です。実際の扱いは、使っているASPの最新の規約と、プログラムの条件で確かめてください。</p><div class="cta-box"><p><strong>任せた場合の費用対効果を、上長に見せられる1枚に</strong><br>9問・1分の無料の工数診断で、いまの工数と、委託費を差し引いた効果の目安（決裁用の試算）が出ます。</p>
+<a class="btn" href="/#diagnosis">工数を診断して試算を作る</a><a class="btn ghost" href="/#contact">無料の伸びしろ診断・表記チェック</a></div></article></main><footer class="site-footer"><div class="wrap">
+<div class="top"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>アフィまかせ</span></a><nav aria-label="フッター"><a href="/#service">サービス</a><a href="/#price">料金</a><a href="/column/">コラム</a><a href="/#contact">お問い合わせ</a><a href="/privacy.html">プライバシーポリシー</a></nav></div>
+<p class="op">アフィまかせは、合同会社IXS（イクス）が運営するアフィリエイト運用支援サービスです。運営会社: <a href="https://ixs-llc.com/" rel="noopener">合同会社IXS</a><br>本サイトの記事は一般的な情報の提供を目的としたもので、個別の事案についての法的な助言ではありません。<br>アフィまかせは、連絡の下書きやデータの判定に AI を使っています。はじめはすべて担当者が確認してから送り、自動にするのは御社と合意した定型の連絡だけです。金額や契約に関わる連絡は、必ず人が確認します。</p>
+<p class="copy">© IXS LLC.</p>
+</div></footer>
+<script src="/assets/track.js"></script>
+</body></html>
