@@ -1,0 +1,127 @@
+/* 見本の共通の見た目。
+   レイアウトの考え方: 左に濃紺の「運用台帳」の背表紙（メニュー）、右に白い紙。上から「要対応 → 数字 → 明細」の順に読む。
+   色はサイト（afimakase）の濃紺と青→水色。判定の4色は色覚の違いでも見分けられることを確認済み（強化・育成・改善・停止）。 */
+:root {
+  --ink: #0f1424;          /* 本文 */
+  --ink-2: #4f586d;        /* 補足 */
+  --ink-3: #79829a;        /* さらに弱い補足 */
+  --paper: #fbfcff;        /* 紙 */
+  --sheet: #ffffff;        /* カード */
+  --rule: #e4e7ef;         /* 線 */
+  --wash: #f1f4fb;         /* 帯 */
+  --spine: #070b18;        /* メニューの背 */
+  --spine-ink: #e8ecf7;
+  --spine-ink-2: #9aa4bf;
+  --accent: #3366ff;
+  --accent-2: #22d3ee;
+  --accent-ink: #1f47d6;
+  --warn: #b54708;  --warn-bg: #fff4e8;
+  --ok: #12805c;    --ok-bg: #e8f6f0;
+  --bad: #b42318;   --bad-bg: #fdecea;
+  --vision: #6b4fd8; --vision-bg: #f3f0ff;
+  --v1: #2f5bea; --v2: #0e9384; --v3: #c2740c; --v4: #8b5a9c;  /* 強化・育成・改善・停止 */
+  --bar: #3366ff; --bar-crm: #8fa6f0;
+  --f-head: "Zen Kaku Gothic New", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --f-body: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+  --f-num: "Inter", "Noto Sans JP", system-ui, sans-serif;
+  --r: 10px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --ink: #e8ecf7; --ink-2: #aab3cb; --ink-3: #8790a8; --paper: #0b1020; --sheet: #121a2e; --rule: #243050; --wash: #17213a;
+  --spine: #05070f; --accent: #6f8ff5; --accent-ink: #9db2ff; --warn: #f0a35c; --warn-bg: #3a2512; --ok: #4cc79a; --ok-bg: #0f2e24;
+  --bad: #f28b82; --bad-bg: #3a1614; --vision: #b4a2ff; --vision-bg: #221a44;
+  --v1: #5b7cf0; --v2: #1fa594; --v3: #c27a22; --v4: #a874c4; --bar: #5b7cf0; --bar-crm: #3b4e8f; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --ink: #e8ecf7; --ink-2: #aab3cb; --ink-3: #8790a8; --paper: #0b1020; --sheet: #121a2e; --rule: #243050; --wash: #17213a;
+  --spine: #05070f; --accent: #6f8ff5; --accent-ink: #9db2ff; --warn: #f0a35c; --warn-bg: #3a2512; --ok: #4cc79a; --ok-bg: #0f2e24;
+  --bad: #f28b82; --bad-bg: #3a1614; --vision: #b4a2ff; --vision-bg: #221a44;
+  --v1: #5b7cf0; --v2: #1fa594; --v3: #c27a22; --v4: #a874c4; --bar: #5b7cf0; --bar-crm: #3b4e8f; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font-family: var(--f-body); font-size: 14px; line-height: 1.7; }
+h1, h2, h3 { font-family: var(--f-head); text-wrap: balance; line-height: 1.35; margin: 0; }
+h1 { font-size: 22px; } h2 { font-size: 17px; } h3 { font-size: 15px; }
+p { margin: 0; }
+a { color: var(--accent-ink); }
+.n, .num, .kpi .v, .tbl td.n { font-family: var(--f-num); font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 区分の札 */
+.badge { display: inline-block; font-size: 11px; line-height: 1; padding: 5px 8px; border-radius: 999px; letter-spacing: .02em; white-space: nowrap; border: 1px solid var(--rule); color: var(--ink-2); background: var(--sheet); vertical-align: middle; }
+.badge.b-std { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 40%, transparent); background: var(--ok-bg); }
+.badge.b-shonin, .badge.b-hyoki, .badge.b-report, .badge.b-kaitaku { color: var(--accent-ink); border-color: color-mix(in srgb, var(--accent) 35%, transparent); }
+.badge.b-vision { color: var(--vision); border: 1px dashed var(--vision); background: var(--vision-bg); }
+
+/* パネル */
+.panel { background: var(--sheet); border: 1px solid var(--rule); border-radius: var(--r); padding: 18px 20px; display: grid; gap: 14px; min-width: 0; }
+.panel.vision { border: 1.5px dashed color-mix(in srgb, var(--vision) 60%, transparent); }
+.panel-h { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.panel-h h2 { margin-right: auto; }
+.lead { color: var(--ink-2); max-width: 68ch; }
+.note { font-size: 12px; color: var(--ink-3); }
+.legal { font-size: 12px; color: var(--warn); background: var(--warn-bg); border-radius: 8px; padding: 8px 12px; }
+
+/* 数字のカード */
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.kpi { background: var(--sheet); border: 1px solid var(--rule); border-radius: var(--r); padding: 14px 16px; display: grid; gap: 4px; align-content: start; min-width: 0; }
+.kpi.vision { border-style: dashed; border-color: color-mix(in srgb, var(--vision) 60%, transparent); }
+.kpi .k { font-size: 12px; color: var(--ink-2); display: flex; justify-content: space-between; gap: 6px; align-items: center; flex-wrap: wrap; }
+.kpi .v { font-size: 26px; font-weight: 600; letter-spacing: -.01em; line-height: 1.2; }
+.kpi .v small { font-size: 13px; font-weight: 500; color: var(--ink-2); margin-left: 2px; }
+.kpi .s { font-size: 12px; color: var(--ink-2); }
+.prog { height: 6px; background: var(--wash); border-radius: 99px; overflow: hidden; }
+.prog > i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+.prog.warn > i { background: var(--warn); }
+
+/* 状態の印 */
+.pill { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+.pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.pill.ok { color: var(--ok); background: var(--ok-bg); }
+.pill.warn { color: var(--warn); background: var(--warn-bg); }
+.pill.bad { color: var(--bad); background: var(--bad-bg); }
+.pill.mute { color: var(--ink-2); background: var(--wash); }
+.chip { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 6px; color: #fff; white-space: nowrap; }
+.chip.g1 { background: var(--v1); } .chip.g2 { background: var(--v2); } .chip.g3 { background: var(--v3); } .chip.g4 { background: var(--v4); }
+
+/* 表 */
+.tbl-wrap { overflow-x: auto; min-width: 0; }
+.tbl { border-collapse: collapse; width: 100%; font-size: 13px; }
+.tbl th { text-align: left; font-weight: 600; color: var(--ink-2); font-size: 12px; padding: 8px 10px; border-bottom: 1px solid var(--rule); white-space: nowrap; background: var(--wash); }
+.tbl td { padding: 9px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.tbl .n { text-align: right; white-space: nowrap; }
+.tbl tr:last-child td { border-bottom: 0; }
+.tbl td.vision, .tbl th.vision { background: color-mix(in srgb, var(--vision-bg) 70%, transparent); }
+
+/* グラフ */
+.chart { width: 100%; height: auto; max-width: 100%; display: block; overflow: visible; }
+.chart text { fill: var(--ink-2); font-size: 12px; font-family: var(--f-body); }
+.chart .val { fill: var(--ink); font-family: var(--f-num); font-weight: 600; }
+.chart .sub, .chart tspan.sub { fill: var(--ink-3); font-weight: 400; }
+.chart .bar { fill: var(--bar); }
+.chart .bar.crm { fill: var(--bar-crm); }
+.chart .bar.muted { fill: var(--bar-crm); }
+.chart .axis { stroke: var(--rule); stroke-width: 1; }
+.chart .grid { stroke: var(--rule); stroke-dasharray: 2 4; }
+.chart .mid { stroke: var(--ink-3); stroke-dasharray: 3 4; }
+.chart .q { fill: var(--wash); }
+.chart .qlbl { fill: var(--ink-3); font-size: 12px; font-weight: 600; }
+.chart .dot { stroke: var(--sheet); stroke-width: 2; fill: var(--ink-3); }
+.chart .dot.g1 { fill: var(--v1); } .chart .dot.g2 { fill: var(--v2); } .chart .dot.g3 { fill: var(--v3); } .chart .dot.g4 { fill: var(--v4); }
+.chart .dlbl { fill: var(--ink); font-size: 11px; }
+.chart .track { fill: var(--wash); }
+.chart .fill { fill: var(--accent); }
+.chart .mark line { stroke: var(--ink-2); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.chart .mark text { font-size: 11px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--ink-2); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+
+/* ボタン */
+.btn { font: inherit; font-size: 13px; border-radius: 8px; padding: 8px 14px; border: 1px solid var(--rule); background: var(--sheet); color: var(--ink); cursor: pointer; min-height: 38px; }
+.btn:hover { border-color: var(--accent); color: var(--accent-ink); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.primary:hover { filter: brightness(1.08); color: #fff; }
+.btn[disabled] { opacity: .45; cursor: default; }
+
+.sample-flag { font-size: 12px; color: var(--ink-2); background: var(--wash); border: 1px dashed var(--rule); border-radius: 8px; padding: 6px 10px; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

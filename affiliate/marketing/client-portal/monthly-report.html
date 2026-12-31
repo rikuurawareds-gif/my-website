@@ -1,0 +1,94 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>アフィまかせ 月次レポート（見本）</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">
+<link rel="stylesheet" href="assets/portal.css">
+<style>
+  /* レポートの配置: A4 縦の紙を縦に並べる。各ページの最初に「このページの結論」を太い帯で置き、そのあと根拠の数字。印刷すると1ページ＝1枚 */
+  .deck { max-width: 860px; margin: 0 auto; padding-block: 24px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 22px; }
+  .format { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-size: 12px; color: var(--ink-2); }
+  .format b { color: var(--ink); }
+  .sheet { background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; padding: 28px 32px 22px; display: flex; flex-direction: column; gap: 16px; min-height: min(1120px, 141vw); box-shadow: 0 1px 0 var(--rule); min-width: 0; }
+  .sheet-h { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; font-size: 11px; color: var(--ink-3); border-bottom: 1px solid var(--rule); padding-bottom: 8px; flex-wrap: wrap; }
+  .sheet h2 { font-size: 21px; }
+  .conclusion { font-family: var(--f-head); font-size: 16px; font-weight: 700; line-height: 1.6; background: var(--wash); border-left: 4px solid var(--accent); padding: 10px 14px; border-radius: 0 6px 6px 0; }
+  .sheet.cover { background: linear-gradient(160deg, #070b18 0%, #141d38 70%, #1a2b6b 100%); color: #e8ecf7; border: 0; }
+  .sheet.cover .sheet-h { color: #9aa4bf; border-color: rgba(255,255,255,.12); }
+  .sheet.cover h2 { font-size: 30px; color: #fff; margin-top: 40px; }
+  .sheet.cover .conclusion { background: rgba(255,255,255,.07); color: #fff; border-left-color: #22d3ee; }
+  .sheet.cover .blist li { color: #dfe5f5; }
+  .sheet.cover .badge { background: transparent; color: #9db2ff; border-color: rgba(157,178,255,.5); }
+  .blist { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
+  .blist.ask li { list-style: none; margin-left: -1.2em; background: var(--warn-bg); border-radius: 6px; padding: 8px 12px; }
+  .blist.ask li::before { content: "ご相談 "; font-size: 11px; font-weight: 700; color: var(--warn); margin-right: 4px; }
+  .kgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  .kgrid > div { border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; display: grid; gap: 2px; }
+  .kgrid .k { font-size: 12px; color: var(--ink-2); display: flex; justify-content: space-between; gap: 6px; }
+  .kgrid .mk { font-size: 15px; }
+  .kgrid .mk.up { color: var(--ok); } .kgrid .mk.down { color: var(--bad); } .kgrid .mk.flat { color: var(--ink-3); }
+  .kgrid .v { font-size: 20px; font-weight: 600; font-family: var(--f-num); font-variant-numeric: tabular-nums; }
+  .kgrid .d { font-size: 12px; color: var(--ink-2); font-family: var(--f-num); }
+  .factors { display: grid; gap: 6px; font-size: 13px; }
+  .frow { display: grid; grid-template-columns: minmax(0, 15em) 1fr 4.5em; gap: 10px; align-items: center; }
+  .frow .track { position: relative; height: 14px; overflow: hidden; }
+  .frow .track::before { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; border-left: 1px solid var(--ink-3); }
+  .frow .track i { position: absolute; top: 0; bottom: 0; border-radius: 3px; }
+  .frow .track i.neg { background: var(--v3); right: 50%; }
+  .frow .track i.pos { background: var(--v2); left: 50%; }
+  .frow b { text-align: right; font-family: var(--f-num); }
+  .frow.total { border-top: 1px solid var(--rule); padding-top: 6px; font-weight: 700; }
+  .sheet-f { margin-top: auto; font-size: 10.5px; color: var(--ink-3); display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .sheet.cover .sheet-f { color: #9aa4bf; }
+  .block-badge { margin-bottom: -6px; }
+  .sheet .tbl td { white-space: nowrap; }
+  .sheet .tbl td:last-child { white-space: normal; min-width: 14em; }
+  @media (max-width: 600px) { .sheet { padding: 20px 16px; min-height: 0; } .frow { grid-template-columns: minmax(0, 1fr) 4em; } .frow .track { grid-column: 1 / -1; grid-row: 2; } }
+  @media print {
+    @page { size: A4 portrait; margin: 0; }
+    :root { --ink: #0f1424; --ink-2: #4f586d; --ink-3: #79829a; --sheet: #fff; --paper: #fff; --rule: #e4e7ef; --wash: #f1f4fb; color-scheme: light; }
+    .deck { padding: 0; gap: 0; max-width: none; }
+    .format { display: none; }
+    .sheet { border: 0; border-radius: 0; box-shadow: none; height: 297mm; min-height: 0; padding: 16mm 16mm 10mm; break-after: page; overflow: hidden; }
+    .sheet.cover { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .sheet:last-of-type { break-after: auto; }
+    .deck > .note { display: none; }
+    html, body { margin: 0 !important; padding: 0 !important; }
+  }
+</style>
+
+<main class="deck" id="deck"></main>
+
+<script src="sample-data.js"></script>
+<script src="assets/ui.js"></script>
+<script src="report/report-model.js"></script>
+<script>
+(function () {
+  const { esc, badge, table } = UI;
+  const rep = ReportModel.buildReport(SampleData.build('jinzai'));
+  const mk = m => `<span class="mk ${m === '◎' ? 'up' : m === '▲' ? 'down' : 'flat'}" aria-label="${m === '◎' ? '改善' : m === '▲' ? '悪化' : '横ばい'}">${m}</span>`;
+  const BLOCK = {
+    kpis: b => `<div class="kgrid">${b.items.map(i => `<div><span class="k">${esc(i.label)}${mk(i.mark)}</span><span class="v">${esc(i.value)}</span><span class="d">${esc(i.delta)}</span></div>`).join('')}</div>`,
+    table: b => table(b.cols.map((c, i) => ({ key: 'c' + i, label: c, num: i > 0 && /件|円|%|率|あたり|（/.test(c) && !/理由/.test(c) })), b.rows.map(r => Object.fromEntries(r.map((v, i) => ['c' + i, v])))),
+    bars: b => `<div><p class="note">${esc(b.title || '')}</p>${UI.barSvg(b.series, { unit: b.unit, aria: b.title, height: 170 })}</div>`,
+    bullets: b => `<ul class="blist">${b.items.map(s => `<li>${esc(s)}</li>`).join('')}</ul>`,
+    ask: b => `<ul class="blist ask">${b.items.map(s => `<li>${esc(s)}</li>`).join('')}</ul>`,
+    factors: b => {
+      const max = Math.max(...b.items.map(i => Math.abs(i.value)), Math.abs(b.actual - b.target), 1);
+      const row = (l, v, cls) => `<div class="frow ${cls || ''}"><span>${esc(l)}</span><span class="track">${v ? `<i class="${v < 0 ? 'neg' : 'pos'}" style="width:${(Math.abs(v) / max * 50).toFixed(1)}%"></i>` : ''}</span><b>${v > 0 ? '+' : ''}${v}件</b></div>`;
+      return `<div class="factors"><div class="frow"><span>目標</span><span></span><b>${b.target}件</b></div>${b.items.map(i => row(i.label, i.value)).join('')}${row('目標との差（実績 ' + b.actual + '件）', b.actual - b.target, 'total')}</div>`;
+    },
+  };
+  const pages = rep.pages.map((p, i) => `<section class="sheet ${p.id === 'cover' ? 'cover' : ''}" id="p-${p.id}">
+      <div class="sheet-h"><span>アフィまかせ 月次レポート ／ ${esc(rep.client)} 御中 ／ 2026年11月分</span><span>${i + 1} / ${rep.pages.length}</span></div>
+      <div class="panel-h"><h2>${esc(p.heading)}</h2>${badge(p.badge)}</div>
+      <p class="conclusion">${esc(p.conclusion)}</p>
+      ${p.blocks.map(b => (b.badge ? `<div class="block-badge">${badge(b.badge)}</div>` : '') + BLOCK[b.type](b)).join('')}
+      <div class="sheet-f"><span>${esc(rep.notes[0])}</span><span>運営: 合同会社IXS（アフィまかせ）</span></div>
+    </section>`).join('');
+  document.getElementById('deck').innerHTML = `<p class="format"><b>お届けの形式</b> HTML（この画面）／ PowerPoint（同じ中身から作成）からお選びいただけます。回数の上限はご契約のプランによります。</p>
+    ${pages}<p class="note">${rep.notes.map(esc).join('<br>')}</p>`;
+})();
+</script>

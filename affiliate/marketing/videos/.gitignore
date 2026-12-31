@@ -1,0 +1,9 @@
+out/
+**/.hyperframes/
+**/snaps/
+**/.check.json
+**/node_modules/
+hf/
+**/assets/bgm/
+**/assets/sfx/
+**/audio_meta.json
