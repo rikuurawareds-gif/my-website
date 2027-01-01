@@ -58,7 +58,7 @@
 | 10 | 28 | ✅ ringi（2026-12-31 公開） | 決裁シート（LP）につながる |
 | 11 | 86 | ✅ hoshu-hikisage（2026-12-30 公開） | tokutan（上げる）と対になる |
 | 12 | 88 | ✅ shinki-ritsu（2026-12-31 公開） | 成果の質の論点。seika-shitsu と重ならないよう、既存顧客の扱いに絞る |
-| 13 | 87 | seika-chiten | 計測・承認に影響する変更の手順 |
+| 13 | 87 | ✅ seika-chiten（2027-01-01 公開） | 計測・承認に影響する変更の手順 |
 | 14 | 34 | seika-shitsu | 承認・否認の次に聞かれる |
 | 15 | 77 | daiko-shippai | 申込に近い。daiko-keiyaku・dairiten-norikae とつなぐ |
 | 16 | 36 | itp | 質問24。上位は埋まっている（6/8）。Cookie の有効期間（#37）を1節に含める |
@@ -76,7 +76,7 @@
 | 28 | 45 | kiyaku-template | 始め方 |
 | 29 | 69 | teikei-shinsa | 始め方・実務 |
 | 30 | 73 | ijo-kenchi | 実務 |
-| 31 | 74 | shisaku-hantei | 実務 |
+| 31 | 74 | ✅ shisaku-hantei（2027-01-01 公開） | 実務 |
 | 32 | 50 | dairiten-teian | 代理店 |
 | 33 | 51 | dairiten-hyoki | 代理店 |
 | 34 | 54 | btob-saas | 業種 |
