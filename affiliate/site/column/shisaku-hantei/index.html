@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>アフィリエイト施策の効果の判定方法：単価アップのあと、何件増えたら「増えた」と言えるか｜アフィまかせ</title><meta name="description" content="アフィリエイトの単価アップなどの施策を、いつ・何件で判定するかを広告主向けに説明します。件数の増減が偶然の揺れより大きいかを見る簡単な式、月の件数ごとの目安の表、元が取れる件数との組み合わせ方、比べるメディアの置き方を、仮の数字の例で紹介します。"><link rel="canonical" href="https://afimakase.ixs-llc.com/column/shisaku-hantei/">
+<meta property="og:type" content="article"><meta property="og:title" content="アフィリエイト施策の効果の判定方法：単価アップのあと、何件増えたら「増えた」と言えるか｜アフィまかせ"><meta property="og:description" content="アフィリエイトの単価アップなどの施策を、いつ・何件で判定するかを広告主向けに説明します。件数の増減が偶然の揺れより大きいかを見る簡単な式、月の件数ごとの目安の表、元が取れる件数との組み合わせ方、比べるメディアの置き方を、仮の数字の例で紹介します。"><meta property="og:url" content="https://afimakase.ixs-llc.com/column/shisaku-hantei/"><meta property="og:site_name" content="アフィまかせ"><meta property="og:image" content="https://afimakase.ixs-llc.com/assets/img/og-column.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070b18">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=20261229c">
+<style>
+.col-hero{background:var(--navy);color:var(--text-inv);padding:40px 0 44px;position:relative;overflow:hidden}
+.col-hero:before{content:"";position:absolute;inset:0;background:radial-gradient(50% 80% at 90% 0%,rgba(51,102,255,.35),transparent 70%)}
+.col-hero .w{position:relative;display:grid;grid-template-columns:1fr 150px;gap:24px;align-items:end}
+.col-hero .w>div{min-width:0}.col-hero .art{width:150px;background:#fff;border-radius:14px;padding:6px;margin-bottom:4px}
+@media (max-width:640px){.col-hero .w{grid-template-columns:1fr}.col-hero .art{display:none}}
+.w{max-width:800px;margin:0 auto;padding:0 20px}
+.crumb{font-size:13px;color:var(--text-inv-sub);margin:0 0 14px}.crumb a{color:var(--text-inv-sub);text-decoration:none}.crumb a:hover{color:#fff}
+.col-hero h1{font-weight:900;font-size:clamp(26px,4.4vw,38px);line-height:1.45;margin:6px 0 14px;color:#fff;text-wrap:balance}
+.meta{font-size:13px;color:var(--text-inv-sub);margin:0}
+article.w{padding-top:36px;padding-bottom:24px;font-size:17px;line-height:1.9}
+article.w>p,article.w>ul,article.w>ol{max-width:42em}
+article h2{font-size:clamp(22px,3vw,26px);line-height:1.5;margin:56px 0 14px;padding-left:16px;border-left:5px solid;border-image:var(--grad) 1}
+article h3{font-size:19px;margin:30px 0 8px}
+.lead{background:var(--bg-sub);border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:0 0 8px}
+.lead strong:first-child{display:inline-block;font-size:12px;letter-spacing:.14em;color:#fff;background:var(--grad);border-radius:999px;padding:2px 12px;margin-bottom:8px}
+.toc{border:1px solid var(--line);border-radius:16px;padding:16px 24px;margin:24px 0;font-size:15px;background:#fff}.toc ol{margin:6px 0;padding-left:20px}.toc a{color:var(--text);text-decoration:none}.toc a:hover{color:var(--blue)}
+.tbl{overflow-x:auto;margin:18px 0}table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}th{background:var(--bg-sub)}
+figure.dia{margin:28px 0;padding:clamp(14px,3vw,24px);background:#fff;border:1px solid var(--line);border-radius:16px}
+figure.dia img{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
+figure.dia figcaption{margin-top:12px;font-size:13px;line-height:1.7;color:var(--text-sub);text-align:center}
+blockquote{margin:18px 0;padding:14px 18px;background:#f7f9ff;border-left:4px solid var(--blue);border-radius:0 12px 12px 0;font-size:15px}
+.cta-box{margin:48px 0;padding:32px 24px;border-radius:20px;background:var(--navy);color:var(--text-inv);text-align:center;position:relative;overflow:hidden}
+.cta-box:before{content:"";position:absolute;inset:0;background:radial-gradient(60% 90% at 100% 0%,rgba(51,102,255,.35),transparent 70%)}
+.cta-box>*{position:relative}.cta-box p{margin:0 0 16px}.cta-box strong{color:#fff;font-size:18px}
+.cta-box .btn{margin:6px}
+.list{display:grid;gap:14px;padding:32px 0}
+.list a{display:block;padding:22px 24px;border:1px solid var(--line);border-radius:16px;color:var(--text);text-decoration:none;background:#fff;transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.list a:hover{transform:translateY(-2px);box-shadow:0 18px 36px -24px rgba(15,20,36,.3)}
+.list a strong{display:block;font-size:18px;line-height:1.5;margin-bottom:6px}.list a span{font-size:14px;color:var(--text-sub)}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "アフィリエイト施策の効果の判定方法：単価アップのあと、何件増えたら「増えた」と言えるか", "description": "アフィリエイトの単価アップなどの施策を、いつ・何件で判定するかを広告主向けに説明します。件数の増減が偶然の揺れより大きいかを見る簡単な式、月の件数ごとの目安の表、元が取れる件数との組み合わせ方、比べるメディアの置き方を、仮の数字の例で紹介します。", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "inLanguage": "ja", "author": {"@type": "Organization", "name": "合同会社IXS", "alternateName": "IXS LLC", "url": "https://ixs-llc.com/", "description": "Webマーケティングのコンサルティング、アフィリエイト・広告の運用支援"}, "publisher": {"@type": "Organization", "name": "合同会社IXS", "alternateName": "IXS LLC", "url": "https://ixs-llc.com/", "description": "Webマーケティングのコンサルティング、アフィリエイト・広告の運用支援"}, "mainEntityOfPage": "https://afimakase.ixs-llc.com/column/shisaku-hantei/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://afimakase.ixs-llc.com/"}, {"@type": "ListItem", "position": 2, "name": "コラム", "item": "https://afimakase.ixs-llc.com/column/"}, {"@type": "ListItem", "position": 3, "name": "アフィリエイト施策の効果の判定方法：単価アップのあと、何件増えたら「増えた」と言えるか", "item": "https://afimakase.ixs-llc.com/column/shisaku-hantei/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "アフィリエイトの単価を上げた効果は、いつ判定すればよいですか", "acceptedAnswer": {"@type": "Answer", "text": "前後で同じ長さの期間を取り、後の期間の成果の承認が終わった日に判定します。期間の長さは件数で変わります。3割の増加を見分ける目安は、月30件なら前後4か月ずつ、月100件なら2か月ずつです（この記事の式による計算）。"}}, {"@type": "Question", "name": "何件あれば、効果があったと判断できますか", "acceptedAnswer": {"@type": "Answer", "text": "見分けたい増え方で変わります。前の期間の件数で、2割の増加なら約220件、3割なら約103件、5割なら約40件が目安です。施策の前後で、差が「2 × √（前の件数 ＋ 後の件数）」以上あるかを確かめます。超えても施策が原因とは限らないので、変えていないメディアとも比べます。"}}, {"@type": "Question", "name": "成果が月に数件のメディアでは、どう判定しますか", "acceptedAnswer": {"@type": "Answer", "text": "件数の増減だけで判定するのは難しいため、費用の上限と期限で区切ります。「2か月、追加の費用は3万円まで」（仮の数字）のように決めて試し、元が取れる件数に届かなければ戻します。同じ施策を似たメディアにも行い、合計で見る方法もあります。"}}, {"@type": "Question", "name": "前月比と前年同月比は、どちらで見ればよいですか", "acceptedAnswer": {"@type": "Answer", "text": "季節の影響が大きい商材では、前年の同じ時期の増え方を見込みに使い、直前の期間との比較と並べます。前年と提携メディアの数や報酬が大きく変わっている場合は、前年の数字が見込みとして使いにくくなるため、変えていないメディアとの比較を優先します。"}}, {"@type": "Question", "name": "統計の専門的な検定は必要ですか", "acceptedAnswer": {"@type": "Answer", "text": "金額の大きい判断や、判断を誤ったときの損失が大きい場合は、専門の知識のある人に確かめてもらう価値があります。日々の単価や素材の見直しでは、この記事のような簡単な目安と、元が取れる件数、比べるメディアの3つをそろえるだけでも、偶然の増減に振り回されにくくなります。"}}]}</script>
+<script src="/assets/config.js"></script>
+</head><body data-page-id="col-shisaku-hantei">
+<header class="site-header"><div class="wrap"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>アフィまかせ</span><small>by IXS</small></a><nav class="nav" aria-label="メイン"><a class="hide-sm" href="/#service">サービス</a><a class="hide-sm" href="/#price">料金</a><a href="/column/">コラム</a><a class="btn sm" href="/#diagnosis">無料で診断</a></nav></div></header>
+<div class="col-hero"><div class="w"><div><div class="crumb"><a href="/">ホーム</a> › <a href="/column/">コラム</a></div>
+<h1>アフィリエイト施策の効果の判定方法：単価アップのあと、何件増えたら「増えた」と言えるか</h1>
+<p class="meta">公開: 2027-01-01　更新: 2027-01-01　運営: アフィまかせ（合同会社IXS）</p></div><img class="art" src="/assets/img/cat-jitsumu.svg" alt="" width="150" height="60"></div></div>
+<main><article class="w"><div class="lead"><strong>結論</strong>アフィリエイトの施策の効果は、<strong>前後で同じ長さの期間の件数を比べ、差が「2 × √（前の件数 ＋ 後の件数）」以上あるかで、偶然の揺れより大きいかを見分けます</strong>。例えば、月30件のメディアの単価を上げて39件になっても、差の9件は目安の約17件に届かず、1か月だけでは偶然と区別しにくい増え方です（仮の数字）。目安を超えたら、次に <strong>元が取れる件数に届いたか</strong> と、<strong>変えていないメディアも同じように増えていないか</strong> を確かめます。</div>
+<nav class="toc"><strong>目次</strong><ol><li><a href="#s1">何件増えたら「増えた」と言えるか</a></li><li><a href="#s2">何か月待てば判定できるか</a></li><li><a href="#s3">「増えた」と「元が取れた」は別に見る</a></li><li><a href="#s4">変えていないメディアと比べる</a></li><li><a href="#s5">施策を始める前に決めておくこと</a></li><li><a href="#s6">結果を「増えた・変わらない・分からない」に分けて報告する</a></li><li><a href="#s7">判定でつまずきやすいところ</a></li><li><a href="#s8">よくある質問</a></li><li><a href="#s9">まとめ</a></li></ol></nav>
+<p>この式は、成果が1件ずつ別々に発生すると置いた、簡単な目安です。正確な検定の代わりではありませんが、「増えた気がする」で単価を上げ続けたり、「減った気がする」で戻したりするのを防ぐのに使えます。</p>
+<h2 id="s1">何件増えたら「増えた」と言えるか</h2>
+<p>何も変えなくても、件数は毎月揺れます。その揺れの幅を、次の式で見積もります。</p>
+<blockquote>偶然の揺れの目安 ＝ 2 × √（前の期間の件数 ＋ 後の期間の件数）</blockquote>
+<p>月30件が39件になった場合は、2 × √（30 ＋ 39）＝ 約16.6件です。実際の差は9件なので、目安に届きません。</p>
+<p>前の期間の件数ごとに、後の期間が何件なら目安を超えるかを計算しました。</p>
+<div class="tbl"><table><thead><tr><th>前の期間</th><th>「増えた」と見る件数</th><th>「減った」と見る件数</th><th>どちらとも言えない範囲</th></tr></thead><tbody><tr><td>10件</td><td>22件以上</td><td>2件以下</td><td>3〜21件</td></tr><tr><td>20件</td><td>35件以上</td><td>9件以下</td><td>10〜34件</td></tr><tr><td>30件</td><td>48件以上</td><td>16件以下</td><td>17〜47件</td></tr><tr><td>50件</td><td>73件以上</td><td>31件以下</td><td>32〜72件</td></tr><tr><td>100件</td><td>131件以上</td><td>73件以下</td><td>74〜130件</td></tr><tr><td>300件</td><td>352件以上</td><td>252件以下</td><td>253〜351件</td></tr></tbody></table></div>
+<p>（式から計算した値です。実際の広告主のデータではありません）</p>
+<p>月10件のメディアは、2倍の20件になっても「どちらとも言えない」に入ります。月300件なら、2割弱の増加で目安を超えます。<strong>件数が少ないほど、大きく変わらないと見分けられません。</strong></p>
+<h3>この目安の限界</h3>
+<ul><li><strong>20回に1回ほどは、偶然だけで目安を超える</strong>: 前提どおりに成果が発生する場合の計算です。目安を超えても、偶然の可能性は残ります</li><li><strong>件数がごく少ないと粗い</strong>: 月に数件のメディアには向きません</li><li><strong>まとめて発生する成果では、揺れはもっと大きい</strong>: メルマガの配信日や、SNSの投稿の直後に集中する場合などです</li><li><strong>季節やキャンペーンの影響は入っていない</strong>: 目安を超えても、施策が原因だとは限りません</li></ul>
+<h2 id="s2">何か月待てば判定できるか</h2>
+<p>1か月で足りなければ、期間を延ばして件数を貯めます。前後を同じ長さにして、何か月分あれば目安に届くかを計算しました。</p>
+<div class="tbl"><table><thead><tr><th>月の件数（施策の前）</th><th>2割増えたとき</th><th>3割増えたとき</th><th>5割増えたとき</th><th>2倍になったとき</th></tr></thead><tbody><tr><td>10件</td><td>22か月</td><td>11か月</td><td>4か月</td><td>2か月</td></tr><tr><td>30件</td><td>8か月</td><td>4か月</td><td>2か月</td><td>1か月</td></tr><tr><td>100件</td><td>3か月</td><td>2か月</td><td>1か月</td><td>1か月</td></tr><tr><td>300件</td><td>1か月</td><td>1か月</td><td>1か月</td><td>1か月</td></tr></tbody></table></div>
+<p>（実際の結果がちょうどその増え方だった場合の、前後それぞれの月数です。件数が揺れれば、この月数でも届かないことがあります）</p>
+<p>月10件のメディアで2割の増加を見分けるには、前後22か月ずつ必要です。待っている間に、競合も季節も変わります。<strong>この場合は、そのメディアだけで小さな効果を判定することをあきらめ、別の方法に切り替えます。</strong></p>
+<ul><li>同じ条件の施策を、似たメディアにも同時に行い、件数を合計して見る</li><li>成果の件数ではなく、掲載の位置やクリックの数のように、数が多く早く動くものを先に見る</li><li>増えたかどうかではなく、費用の上限を決めて試し、上限に達したら戻す</li></ul>
+<p>クリックで見る場合も、同じ人が何度も押すことがあるため、上の式では揺れを小さく見積もりやすくなります。クリックが増えても成果が増えるとは限らないので、仮の判断に使います。</p>
+<div class="cta-box"><p><strong>任せた場合の費用対効果を、上長に見せられる1枚に</strong><br>9問・1分の無料の工数診断で、いまの工数と、委託費を差し引いた効果の目安（決裁用の試算）が出ます。</p>
+<a class="btn" href="/#diagnosis">工数を診断して試算を作る</a><a class="btn ghost" href="/#contact">無料の伸びしろ診断・表記チェック</a></div><h2 id="s3">「増えた」と「元が取れた」は別に見る</h2>
+<p>単価を上げた施策では、件数が増えても利益が減ることがあります。そこで、線を2本引きます。</p>
+<ul><li><strong>偶然の揺れを超える件数</strong>: この記事の式</li><li><strong>元が取れる件数</strong>: 「上げる前の1件あたりの利益 ÷ 上げたあとの1件あたりの利益」を前の件数にかけたもの。計算は<a href="/column/tokutan/">特単とは</a>で説明しています</li></ul>
+<p>1件の粗利20,000円、ASPの手数料30%で、報酬を8,000円から10,000円に上げた例です（仮の数字）。1件あたりの利益は9,600円から7,000円になるため、元が取れるのは約1.37倍です。月30件のメディアなら42件以上になります。</p>
+<div class="tbl"><table><thead><tr><th>後の1か月の件数</th><th>元が取れたか</th><th>偶然の揺れを超えたか</th><th>動き</th></tr></thead><tbody><tr><td>48件以上</td><td>取れている</td><td>超えた</td><td>比べるメディアを確かめ、続けることを検討する</td></tr><tr><td>42〜47件</td><td>取れている</td><td>超えていない</td><td>期間を延ばす。ほかのメディアには広げない</td></tr><tr><td>17〜41件</td><td>取れていない</td><td>超えていない</td><td>先に決めた期限まで見て、届かなければ戻す</td></tr><tr><td>16件以下</td><td>取れていない</td><td>減った</td><td>掲載が外れていないか、計測が動いているかを先に調べる</td></tr></tbody></table></div>
+<p>判断に迷うのは、42〜47件のときです。利益は増えているように見えますが、たまたま多い月だったのかもしれません。もう1か月延ばして前後2か月ずつで比べると、元が取れる件数は83件以上、揺れを超える件数は84件以上と、ほぼ同じになります（前の2か月が60件の場合）。<strong>この例では、2か月分あれば、1つの線でほぼ両方を見られます。</strong></p>
+<p>反対に、月30件のメディアで、元を取るのに2倍の60件が必要な例では、元が取れる件数のほうが、揺れを超える48件より高い線になります。どちらが高いかは件数で変わるので、両方を計算し、高いほうの線を続ける条件にします。</p>
+<h2 id="s4">変えていないメディアと比べる</h2>
+<p>件数が目安を超えても、同じ時期にすべてのメディアが増えていれば、施策の効果とは言えません。施策をしていないメディアの増え方を、「何もしなくても、こうなっていた」の見込みに使います。</p>
+<p>単価を上げたメディアと、上げていないメディアの件数が、次のように動いたとします（仮の数字）。</p>
+<div class="tbl"><table><thead><tr><th></th><th>前の2か月</th><th>後の2か月</th><th>増え方</th></tr></thead><tbody><tr><td>単価を上げたメディア</td><td>60件</td><td>90件</td><td>1.5倍</td></tr><tr><td>上げていないメディアの合計</td><td>200件</td><td>260件</td><td>1.3倍</td></tr></tbody></table></div>
+<p>単価を上げたメディアだけを見ると、差は30件で、目安の約24件を超えています。ところが、上げていないメディアも1.3倍に増えています。同じように伸びていれば、60件 × 1.3 ＝ 78件になっていたはずです。</p>
+<p>施策で増えた分の見込みは、90 − 78 ＝ 12件です。90件と78件の揺れの目安は約26件なので、<strong>効果があったとは、まだ言えません</strong>。見込みの78件にも揺れがあるため、実際に必要な差は26件よりさらに大きくなります。</p>
+<p>比べるメディアを選ぶときは、次の3つを確かめます。</p>
+<ul><li><strong>前から似た動きをしていたか</strong>: 施策の前の数か月で、増減の向きがそろっているか</li><li><strong>施策の影響を受けていないか</strong>: 単価を上げたメディアに順位を奪われると、比べる側の件数が減り、効果が大きく見えます</li><li><strong>同じ時期に別の変更をしていないか</strong>: 報酬、素材、掲載の位置など</li></ul>
+<p>ほかのメディアから件数が移っただけのこともあるので、全メディアの合計も並べて見ます。</p>
+<h2 id="s5">施策を始める前に決めておくこと</h2>
+<p>結果を見てから基準を決めると、都合のよい期間や数字を選びやすくなります。始める前に、次の項目を書いておきます。</p>
+<div class="tbl"><table><thead><tr><th>決めること</th><th>例（仮の数字）</th></tr></thead><tbody><tr><td>変えること</td><td>メディア1つの報酬を、8,000円から10,000円にする</td></tr><tr><td>見る数字</td><td>承認された成果の件数。早めの確認は発生件数</td></tr><tr><td>比べる期間</td><td>前の8週間と、後の8週間</td></tr><tr><td>比べる相手</td><td>単価を変えないメディアの合計</td></tr><tr><td>続ける条件</td><td>元が取れる件数と、揺れの目安の両方を超える</td></tr><tr><td>戻す条件</td><td>期限までに、元が取れる件数に届かない</td></tr><tr><td>途中で止める条件</td><td>費用が上限に達した、表記の違反が見つかった</td></tr><tr><td>判定する日</td><td>後の期間の成果の承認が終わる日</td></tr></tbody></table></div>
+<h3>期間は「か月」より「週」でそろえる</h3>
+<p>月で比べると、日数の違いが混ざります。1日1件のペースが続いていても、31日の月は31件、28日の2月は28件で、約10%少なく見えます。前後とも4週間や8週間にすると、日数と曜日の数がそろいます。</p>
+<p>単価を上げた直後は、メディアが記事を直している途中のことがあります。掲載が変わった日を記録し、その日から後の期間を数え始めると、効果が薄まりません。始める日をどう決めるかも、先に書いておきます。</p>
+<h3>承認が終わった件数で比べる</h3>
+<p>後の期間の成果は、まだ承認が終わっていないことがあります。承認が済んだ前の期間と比べると、後の期間が少なく見えます。発生件数どうし、または承認が終わった件数どうしで比べます。発生した月と経過日数のそろえ方は<a href="/column/kpi/">アフィリエイトのKPIの決め方</a>で説明しています。</p>
+<h3>1つのメディアで、同時に2つ変えない</h3>
+<p>単価を上げるのと同じ週に申込ページも変えると、件数が増えても、どちらの効果か分かりません。時期をずらせないときは、「2つ合わせた効果」として判定し、単価だけの効果とは書かないようにします。</p>
+<h2 id="s6">結果を「増えた・変わらない・分からない」に分けて報告する</h2>
+<p>目安に届かなかった結果は、「効果がなかった」ではなく「分からない」のことが多くあります。この2つを分けて書きます。</p>
+<div class="tbl"><table><thead><tr><th>結果</th><th>書き方</th><th>次の動き</th></tr></thead><tbody><tr><td>増えた</td><td>差が目安を超え、比べるメディアの増え方も上回った</td><td>続ける。似たメディアに広げて、もう一度確かめる</td></tr><tr><td>変わらない</td><td>件数が十分にあり、差があっても、意味のある大きさより小さい</td><td>元に戻す。別の施策に費用を回す</td></tr><tr><td>分からない</td><td>件数が少なく、増えたとも変わらないとも言えない</td><td>期間を延ばすか、費用の上限で区切って終える</td></tr></tbody></table></div>
+<p>「変わらない」と言うには、件数が要ります。月30件が32件になっただけでは、本当に変わらないのか、3割増える効果が偶然に隠れたのかを区別できません。月300件が305件なら、3割の増加があれば目安を超えていたはずなので、3割ほどの大きな効果は考えにくい、と言えます。</p>
+<p>結果が「分からない」でも、続けるかどうかは決められます。単価アップのように、続けるだけで費用がかかる施策なら、<strong>分からないまま期限が来たら元に戻す</strong> と先に決めておく方法があります。費用がかからない素材の差し替えなら、減っていなければ残す、と決めることもできます。</p>
+<p>報告の項目の全体は<a href="/column/report/">月次レポートの作り方</a>にまとめています。</p>
+<h2 id="s7">判定でつまずきやすいところ</h2>
+<ul><li><strong>たくさんのメディアを見て、増えたものだけを取り上げる</strong>: 何も変えていない20のメディアを調べると、そのうち1つほどは、増えた側か減った側のどちらかに、偶然に目安を超えます。見るメディアは、始める前に決めます</li><li><strong>件数が落ちた直後に施策を始める</strong>: たまたま少なかった月の次は、何もしなくても戻ることがあります。前の期間は、落ちた月だけでなく、数か月を含めます</li><li><strong>毎週見て、目安を超えた時点で終える</strong>: 何度も見るほど、偶然に超える機会が増えます。途中の確認は異常を見つけるために使い、判定は決めた日に行います</li><li><strong>割合だけで報告する</strong>: 「50%増」だけでは、10件が15件なのか、200件が300件なのかが分かりません。件数を並べます</li></ul>
+<h2 id="s8">よくある質問</h2>
+<h3>アフィリエイトの単価を上げた効果は、いつ判定すればよいですか</h3>
+<p>前後で同じ長さの期間を取り、後の期間の成果の承認が終わった日に判定します。期間の長さは件数で変わります。3割の増加を見分ける目安は、月30件なら前後4か月ずつ、月100件なら2か月ずつです（この記事の式による計算）。</p>
+<h3>何件あれば、効果があったと判断できますか</h3>
+<p>見分けたい増え方で変わります。前の期間の件数で、2割の増加なら約220件、3割なら約103件、5割なら約40件が目安です。施策の前後で、差が「2 × √（前の件数 ＋ 後の件数）」以上あるかを確かめます。超えても施策が原因とは限らないので、変えていないメディアとも比べます。</p>
+<h3>成果が月に数件のメディアでは、どう判定しますか</h3>
+<p>件数の増減だけで判定するのは難しいため、費用の上限と期限で区切ります。「2か月、追加の費用は3万円まで」（仮の数字）のように決めて試し、元が取れる件数に届かなければ戻します。同じ施策を似たメディアにも行い、合計で見る方法もあります。</p>
+<h3>前月比と前年同月比は、どちらで見ればよいですか</h3>
+<p>季節の影響が大きい商材では、前年の同じ時期の増え方を見込みに使い、直前の期間との比較と並べます。前年と提携メディアの数や報酬が大きく変わっている場合は、前年の数字が見込みとして使いにくくなるため、変えていないメディアとの比較を優先します。</p>
+<h3>統計の専門的な検定は必要ですか</h3>
+<p>金額の大きい判断や、判断を誤ったときの損失が大きい場合は、専門の知識のある人に確かめてもらう価値があります。日々の単価や素材の見直しでは、この記事のような簡単な目安と、元が取れる件数、比べるメディアの3つをそろえるだけでも、偶然の増減に振り回されにくくなります。</p>
+<h2 id="s9">まとめ</h2>
+<p>施策の効果は、偶然の揺れを超えたか、元が取れる件数に届いたか、変えていないメディアより伸びたかの3つで判定します。件数が少ないメディアでは、小さな効果を見分けられないことを前提に、費用の上限と期限で区切ります。見る数字、期間、続ける条件、戻す条件は、始める前に書いておきます。</p><div class="cta-box"><p><strong>任せた場合の費用対効果を、上長に見せられる1枚に</strong><br>9問・1分の無料の工数診断で、いまの工数と、委託費を差し引いた効果の目安（決裁用の試算）が出ます。</p>
+<a class="btn" href="/#diagnosis">工数を診断して試算を作る</a><a class="btn ghost" href="/#contact">無料の伸びしろ診断・表記チェック</a></div></article></main><footer class="site-footer"><div class="wrap">
+<div class="top"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>アフィまかせ</span></a><nav aria-label="フッター"><a href="/#service">サービス</a><a href="/#price">料金</a><a href="/column/">コラム</a><a href="/#contact">お問い合わせ</a><a href="/privacy.html">プライバシーポリシー</a></nav></div>
+<p class="op">アフィまかせは、合同会社IXS（イクス）が運営するアフィリエイト運用支援サービスです。運営会社: <a href="https://ixs-llc.com/" rel="noopener">合同会社IXS</a><br>本サイトの記事は一般的な情報の提供を目的としたもので、個別の事案についての法的な助言ではありません。<br>アフィまかせは、連絡の下書きやデータの判定に AI を使っています。はじめはすべて担当者が確認してから送り、自動にするのは御社と合意した定型の連絡だけです。金額や契約に関わる連絡は、必ず人が確認します。</p>
+<p class="copy">© IXS LLC.</p>
+</div></footer>
+<script src="/assets/track.js"></script>
+</body></html>
