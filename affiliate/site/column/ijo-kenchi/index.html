@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>アフィリエイトの成果が急に減った・増えたときの確認手順：何日0件なら調べるか、1日何件を超えたら調べるか｜アフィまかせ</title><meta name="description" content="アフィリエイトの成果が急に減った、0件になった、急に増えたときに、広告主が何をどの順番で確かめるかを説明します。月の件数ごとに「調べ始める線」を計算した表、クリックと成約率で原因の場所を絞る方法、自社の注文との照合、急増したときに承認の前に見ることをまとめました。"><link rel="canonical" href="https://afimakase.ixs-llc.com/column/ijo-kenchi/">
+<meta property="og:type" content="article"><meta property="og:title" content="アフィリエイトの成果が急に減った・増えたときの確認手順：何日0件なら調べるか、1日何件を超えたら調べるか｜アフィまかせ"><meta property="og:description" content="アフィリエイトの成果が急に減った、0件になった、急に増えたときに、広告主が何をどの順番で確かめるかを説明します。月の件数ごとに「調べ始める線」を計算した表、クリックと成約率で原因の場所を絞る方法、自社の注文との照合、急増したときに承認の前に見ることをまとめました。"><meta property="og:url" content="https://afimakase.ixs-llc.com/column/ijo-kenchi/"><meta property="og:site_name" content="アフィまかせ"><meta property="og:image" content="https://afimakase.ixs-llc.com/assets/img/og-column.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070b18">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=20261229c">
+<style>
+.col-hero{background:var(--navy);color:var(--text-inv);padding:40px 0 44px;position:relative;overflow:hidden}
+.col-hero:before{content:"";position:absolute;inset:0;background:radial-gradient(50% 80% at 90% 0%,rgba(51,102,255,.35),transparent 70%)}
+.col-hero .w{position:relative;display:grid;grid-template-columns:1fr 150px;gap:24px;align-items:end}
+.col-hero .w>div{min-width:0}.col-hero .art{width:150px;background:#fff;border-radius:14px;padding:6px;margin-bottom:4px}
+@media (max-width:640px){.col-hero .w{grid-template-columns:1fr}.col-hero .art{display:none}}
+.w{max-width:800px;margin:0 auto;padding:0 20px}
+.crumb{font-size:13px;color:var(--text-inv-sub);margin:0 0 14px}.crumb a{color:var(--text-inv-sub);text-decoration:none}.crumb a:hover{color:#fff}
+.col-hero h1{font-weight:900;font-size:clamp(26px,4.4vw,38px);line-height:1.45;margin:6px 0 14px;color:#fff;text-wrap:balance}
+.meta{font-size:13px;color:var(--text-inv-sub);margin:0}
+article.w{padding-top:36px;padding-bottom:24px;font-size:17px;line-height:1.9}
+article.w>p,article.w>ul,article.w>ol{max-width:42em}
+article h2{font-size:clamp(22px,3vw,26px);line-height:1.5;margin:56px 0 14px;padding-left:16px;border-left:5px solid;border-image:var(--grad) 1}
+article h3{font-size:19px;margin:30px 0 8px}
+.lead{background:var(--bg-sub);border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:0 0 8px}
+.lead strong:first-child{display:inline-block;font-size:12px;letter-spacing:.14em;color:#fff;background:var(--grad);border-radius:999px;padding:2px 12px;margin-bottom:8px}
+.toc{border:1px solid var(--line);border-radius:16px;padding:16px 24px;margin:24px 0;font-size:15px;background:#fff}.toc ol{margin:6px 0;padding-left:20px}.toc a{color:var(--text);text-decoration:none}.toc a:hover{color:var(--blue)}
+.tbl{overflow-x:auto;margin:18px 0}table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}th{background:var(--bg-sub)}
+figure.dia{margin:28px 0;padding:clamp(14px,3vw,24px);background:#fff;border:1px solid var(--line);border-radius:16px}
+figure.dia img{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
+figure.dia figcaption{margin-top:12px;font-size:13px;line-height:1.7;color:var(--text-sub);text-align:center}
+blockquote{margin:18px 0;padding:14px 18px;background:#f7f9ff;border-left:4px solid var(--blue);border-radius:0 12px 12px 0;font-size:15px}
+.cta-box{margin:48px 0;padding:32px 24px;border-radius:20px;background:var(--navy);color:var(--text-inv);text-align:center;position:relative;overflow:hidden}
+.cta-box:before{content:"";position:absolute;inset:0;background:radial-gradient(60% 90% at 100% 0%,rgba(51,102,255,.35),transparent 70%)}
+.cta-box>*{position:relative}.cta-box p{margin:0 0 16px}.cta-box strong{color:#fff;font-size:18px}
+.cta-box .btn{margin:6px}
+.list{display:grid;gap:14px;padding:32px 0}
+.list a{display:block;padding:22px 24px;border:1px solid var(--line);border-radius:16px;color:var(--text);text-decoration:none;background:#fff;transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.list a:hover{transform:translateY(-2px);box-shadow:0 18px 36px -24px rgba(15,20,36,.3)}
+.list a strong{display:block;font-size:18px;line-height:1.5;margin-bottom:6px}.list a span{font-size:14px;color:var(--text-sub)}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "アフィリエイトの成果が急に減った・増えたときの確認手順：何日0件なら調べるか、1日何件を超えたら調べるか", "description": "アフィリエイトの成果が急に減った、0件になった、急に増えたときに、広告主が何をどの順番で確かめるかを説明します。月の件数ごとに「調べ始める線」を計算した表、クリックと成約率で原因の場所を絞る方法、自社の注文との照合、急増したときに承認の前に見ることをまとめました。", "datePublished": "2027-01-02", "dateModified": "2027-01-02", "inLanguage": "ja", "author": {"@type": "Organization", "name": "合同会社IXS", "alternateName": "IXS LLC", "url": "https://ixs-llc.com/", "description": "Webマーケティングのコンサルティング、アフィリエイト・広告の運用支援"}, "publisher": {"@type": "Organization", "name": "合同会社IXS", "alternateName": "IXS LLC", "url": "https://ixs-llc.com/", "description": "Webマーケティングのコンサルティング、アフィリエイト・広告の運用支援"}, "mainEntityOfPage": "https://afimakase.ixs-llc.com/column/ijo-kenchi/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://afimakase.ixs-llc.com/"}, {"@type": "ListItem", "position": 2, "name": "コラム", "item": "https://afimakase.ixs-llc.com/column/"}, {"@type": "ListItem", "position": 3, "name": "アフィリエイトの成果が急に減った・増えたときの確認手順：何日0件なら調べるか、1日何件を超えたら調べるか", "item": "https://afimakase.ixs-llc.com/column/ijo-kenchi/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "アフィリエイトの成果が急に0件になりました。まず何を確認すればよいですか", "acceptedAnswer": {"@type": "Answer", "text": "管理画面の期間と条件、ASPの障害のお知らせ、自社の申込ページが最後まで進めるか、直近に変えたページやタグの順に確かめ、テストの申込で成果が出るかを見ます。すべてのASPで同時に0件なら自社側、1つのASPだけならそのASPのタグや障害、1つのメディアだけなら掲載やリンクから調べます。"}}, {"@type": "Question", "name": "成果が何日0件なら、異常と考えればよいですか", "acceptedAnswer": {"@type": "Answer", "text": "「4.6 ÷ 1日の平均件数」の日数が、調べ始める目安です。月30件なら5日、月60件なら3日、月150件なら1日です（成果が同じペースでばらばらに発生すると置いた計算）。この日数を超えても異常とは限らず、超える前でも、ページやタグを変えた直後ならすぐに確かめます。"}}, {"@type": "Question", "name": "クリックはあるのに成果が出ないときは、何を疑えばよいですか", "acceptedAnswer": {"@type": "Answer", "text": "普段は成果が出ていたメディアなら、計測のタグ、申込ページやフォームの不具合、在庫切れ、価格や条件の変更など、自社側を先に疑います。テストの申込で成果が記録されるかを確かめ、次に記事の内容とリンク先のページが合っているかを見ます。"}}, {"@type": "Question", "name": "成果が急に増えたら、不正を疑うべきですか", "acceptedAnswer": {"@type": "Answer", "text": "急に増えただけでは、不正とは言えません。記事の順位が上がった、SNSで紹介されたなどの理由でも増えます。クリックも一緒に増えたか、注文番号が重なっていないか、承認基準に当てはまらない申込がないかを確かめます。疑いがあれば、承認の期限を待たずに、すぐASPに報告して扱いを相談します。"}}, {"@type": "Question", "name": "月に数件しか成果がないメディアは、どう見ればよいですか", "acceptedAnswer": {"@type": "Answer", "text": "1つずつでは線に触れるまでに時間がかかるため、クリックの数と、似たメディアの合計で見ます。月6件のメディアでは、0件が23日続くまで線に触れない計算です。成果を待つより、クリックが普段どおりか、リンクが切れていないかを月に1回見るほうが、早く気づけます。"}}]}</script>
+<script src="/assets/config.js"></script>
+</head><body data-page-id="col-ijo-kenchi">
+<header class="site-header"><div class="wrap"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>アフィまかせ</span><small>by IXS</small></a><nav class="nav" aria-label="メイン"><a class="hide-sm" href="/#service">サービス</a><a class="hide-sm" href="/#price">料金</a><a href="/column/">コラム</a><a class="btn sm" href="/#diagnosis">無料で診断</a></nav></div></header>
+<div class="col-hero"><div class="w"><div><div class="crumb"><a href="/">ホーム</a> › <a href="/column/">コラム</a></div>
+<h1>アフィリエイトの成果が急に減った・増えたときの確認手順：何日0件なら調べるか、1日何件を超えたら調べるか</h1>
+<p class="meta">公開: 2027-01-02　更新: 2027-01-02　運営: アフィまかせ（合同会社IXS）</p></div><img class="art" src="/assets/img/cat-jitsumu.svg" alt="" width="150" height="60"></div></div>
+<main><article class="w"><div class="lead"><strong>結論</strong>アフィリエイトの成果が急に減ったときは、<strong>「4.6 ÷ 1日の平均件数」の日数だけ0件が続いたら調べ始め、クリックも減ったのか、クリックは同じで成果だけ減ったのかで、原因の場所を分けます</strong>。例えば、月30件（1日平均1件）のメディアなら、0件が5日続いたところが線です。1日だけの0件は、何も起きていなくても約37%の日に起きる計算なので、それだけでは異常と言えません。急に増えたときも、同じ考え方で「1日5件以上」のような線を引き、承認の前に注文の中身を確かめます。</div>
+<nav class="toc"><strong>目次</strong><ol><li><a href="#s1">何日0件なら、1日何件なら調べるか</a></li><li><a href="#s2">見る順番は、全体 → ASP別 → 件数の多いメディア</a></li><li><a href="#s3">クリックと成約率に分けて、原因の場所を絞る</a></li><li><a href="#s4">成果が0件・急に減ったときの確認手順</a></li><li><a href="#s5">成果が急に増えたときに、承認の前に見ること</a></li><li><a href="#s6">メディアへの聞き方</a></li><li><a href="#s7">急変に気づくための、普段の準備</a></li><li><a href="#s8">よくある質問</a></li><li><a href="#s9">まとめ</a></li></ol></nav>
+<p>この記事は、施策をしていないのに数字が動いた、予定外の急変を扱います。単価アップなど、自分で行った施策の結果を見分ける方法は<a href="/column/shisaku-hantei/">アフィリエイト施策の効果の判定方法</a>で説明しています。</p>
+<h2 id="s1">何日0件なら、1日何件なら調べるか</h2>
+<p>普段の件数から、偶然ではめったに起きない線を計算しました。線は「普段どおりなら、起きる確率が1%未満」のところに置いています。</p>
+<div class="tbl"><table><thead><tr><th>普段の月の件数（1日の平均）</th><th>0件が何日続いたら調べるか</th><th>1日に何件以上なら調べるか</th></tr></thead><tbody><tr><td>15件（0.5件）</td><td>10日</td><td>4件</td></tr><tr><td>30件（1件）</td><td>5日</td><td>5件</td></tr><tr><td>60件（2件）</td><td>3日</td><td>7件</td></tr><tr><td>90件（3件）</td><td>2日</td><td>9件</td></tr><tr><td>150件（5件）</td><td>1日</td><td>12件</td></tr><tr><td>300件（10件）</td><td>1日（2件以下の日も調べる）</td><td>19件</td></tr></tbody></table></div>
+<p>（成果が1件ずつ別々に、同じペースで発生すると置いた計算です。実際の広告主のデータではありません）</p>
+<p>表にない件数では、0件の日数を次の式で出せます。端数は切り上げます。</p>
+<blockquote>調べ始める日数 ＝ 4.6 ÷ 1日の平均件数</blockquote>
+<p>月45件なら1日平均1.5件なので、4.6 ÷ 1.5 ＝ 約3.1で、4日です。「1日の平均件数」には、キャンペーンや連休を除いた、普段の数週間の平均を使います。</p>
+<h3>1週間の合計で見る線</h3>
+<p>毎日見る時間がないときや、曜日で件数が変わる商材では、7日間の合計で見ます。曜日の並びがそろうため、土日だけ少ない商材でも比べやすくなります。</p>
+<div class="tbl"><table><thead><tr><th>普段の月の件数（7日の平均）</th><th>7日の合計が何件以下なら調べるか</th><th>7日の合計が何件以上なら調べるか</th></tr></thead><tbody><tr><td>30件（7件）</td><td>1件</td><td>15件</td></tr><tr><td>60件（14件）</td><td>5件</td><td>24件</td></tr><tr><td>90件（21件）</td><td>10件</td><td>33件</td></tr><tr><td>150件（35件）</td><td>21件</td><td>50件</td></tr><tr><td>300件（70件）</td><td>50件</td><td>91件</td></tr></tbody></table></div>
+<p>（計算の前提は上の表と同じです）</p>
+<p>月300件のメディアでは、1週間で3割近く減ると線に触れます。月30件のメディアでは、普段の7件が2件に減っても、まだ線の内側です。<strong>件数の少ないメディアほど、大きく変わらないと異常と見分けられません。</strong></p>
+<h3>線に触れても、異常とは限らない</h3>
+<p>1%の線でも、毎日見ていれば何度かは触れます。上の1日の表の線を1か月（30日）当てはめると、何も起きていないメディアでも、<strong>月に1度は線に触れる割合が約13〜31%</strong> になりました（同じ前提でのシミュレーション）。月30件のメディアを30か所、毎日見た場合は、1日平均で約0.3件が線に触れます。</p>
+<p>そこで、線は「異常と決める線」ではなく「確認を始める線」として使います。確認の最初の段階は、後で説明するように短時間で終わるものだけにします。</p>
+<p>線がそのまま使えない場合もあります。</p>
+<ul><li><strong>曜日や季節の波が大きい商材</strong>: 前の週の同じ曜日や、前年の同じ時期と比べます</li><li><strong>成果がまとまって発生するメディア</strong>: メルマガの配信日やSNSの投稿の直後に集中する場合、1日の件数は線を超えやすく、0件の日も長く続きます。配信日どうしで比べます</li><li><strong>少しずつ減っている場合</strong>: 毎週1割ずつ減るような変化は、この線では見つけにくくなります。月次のレポートで見ます</li></ul>
+<h2 id="s2">見る順番は、全体 → ASP別 → 件数の多いメディア</h2>
+<p>最初から全部のメディアを1つずつ見ると、時間がかかるうえ、偶然の増減も多く拾います。合計から順に見ると、件数が多い分だけ早く異常に気づけます。</p>
+<div class="tbl"><table><thead><tr><th>減り方</th><th>最初に疑うところ</th></tr></thead><tbody><tr><td>すべてのASPで同時に減った</td><td>自社側。申込ページの不具合、計測のタグが外れた、在庫切れ、価格や条件の変更、季節</td></tr><tr><td>1つのASPだけ、すべてのメディアで減った</td><td>そのASPの計測のタグ、ASPの障害や集計の遅れ、プログラムの設定や掲載の状態</td></tr><tr><td>1つのメディアだけ減った</td><td>そのメディアの掲載の位置、記事の変更、リンク切れ、検索順位の低下</td></tr><tr><td>スマートフォンだけ、特定のブラウザだけ減った</td><td>その環境での申込ページの表示、計測の方式との相性</td></tr></tbody></table></div>
+<p>同じ月300件でも、30件のメディアが10か所ある場合、メディアごとに見ると0件が5日続くまで線に触れません。合計で見れば、1日2件以下の日に気づけます。反対に、10か所のうち1か所だけが止まった場合、合計は1割しか減らないので、合計だけでは埋もれます。全体のあとに、件数の多いメディアも見ます。</p>
+<div class="cta-box"><p><strong>任せた場合の費用対効果を、上長に見せられる1枚に</strong><br>9問・1分の無料の工数診断で、いまの工数と、委託費を差し引いた効果の目安（決裁用の試算）が出ます。</p>
+<a class="btn" href="/#diagnosis">工数を診断して試算を作る</a><a class="btn ghost" href="/#contact">無料の伸びしろ診断・表記チェック</a></div><h2 id="s3">クリックと成約率に分けて、原因の場所を絞る</h2>
+<p>成果の件数は「クリック数 × 成約率（CVR）」で決まります。どちらが動いたかを見ると、メディア側と自社側のどちらから調べるかを決めやすくなります。</p>
+<p>普段は7日間に700クリック、成約率1%で7件の成果があるメディアが、1件に減った例です（仮の数字）。</p>
+<div class="tbl"><table><thead><tr><th></th><th>クリック</th><th>成約率</th><th>成果</th><th>調べる場所</th></tr></thead><tbody><tr><td>普段の7日間</td><td>700回</td><td>1.0%</td><td>7件</td><td>ー</td></tr><tr><td>場合A: クリックが減った</td><td>100回</td><td>1.0%</td><td>1件</td><td>メディア側。掲載の位置、リンク切れ、検索順位、記事の変更</td></tr><tr><td>場合B: 成約率が減った</td><td>700回</td><td>約0.14%</td><td>1件</td><td>自社側。計測のタグ、申込ページ、フォーム、在庫、価格や条件</td></tr></tbody></table></div>
+<p>成果の件数はどちらも1件ですが、場合Aはメディア側から、場合Bは自社側から調べるほうが、原因に早くたどり着きやすくなります。<strong>メディアに連絡する前に、クリックが減っているかを見ます。</strong></p>
+<p>場合Bで1つのメディアだけが減っているときは、リンク先のページが古いものに変わっていないか、記事で紹介している価格や特典が終わっていないかも確かめます。</p>
+<p>クリックの数え方はASPによって違い、反映が遅れることもあります。当日の数字だけで決めず、前日までの分で比べます。</p>
+<h2 id="s4">成果が0件・急に減ったときの確認手順</h2>
+<h3>その日のうちに見ること</h3>
+<p>短時間で確かめられ、放っておくと失う成果が大きいものから見ます。</p>
+<ol><li><strong>管理画面の表示期間と条件</strong>: 期間の指定、絞り込み、発生と承認のどちらを見ているか。まだ承認していないだけの成果を「減った」と見ていないか</li><li><strong>ASPのお知らせ</strong>: 障害、メンテナンス、集計の遅れが出ていないか</li><li><strong>自社の申込ページ</strong>: スマートフォンとパソコンで開き、申込の最後まで進めるか</li><li><strong>自社で直近に変えたもの</strong>: ページの改修、フォームの入れ替え、タグの管理ツールの変更、決済方法の追加。変えた日と、減り始めた日を並べる</li><li><strong>テストの成果</strong>: ASPが案内する方法でテストの申込を行い、成果が管理画面に出るか。終わったら申込を取り消し、テストの成果の扱いもASPの案内に従う</li></ol>
+<p>計測のタグの管理は、広告主の側の仕事です。例えばA8.netの<a href="https://support.a8.net/ec/terms.html" rel="noopener" target="_blank">広告主向けの規約</a>は、広告主が自らの責任で計測の設定を行い、設定の誤りなどで集計の漏れが起きないように管理すると定めています（2027年1月2日に確認）。</p>
+<h3>自社の注文と突き合わせる</h3>
+<p>計測が止まったのか、本当に申込が減ったのかは、自社の注文や申込の件数と並べると分かることがあります。ただし、<strong>注文の全体の件数だけでは見分けられないことがあります</strong>。</p>
+<p>例えば、自社の注文が週200件、そのうちASP経由が35件の広告主で、ASPの成果が12件に減ったとします（仮の数字）。</p>
+<ul><li>計測だけが止まった場合: 自社の注文は200件前後のまま</li><li>申込が本当に減った場合: 自社の注文は23件減って177件前後</li></ul>
+<p>差は23件です。ところが、週200件の注文は、何もなくても前の週と比べて40件ほど上下することがあります（<a href="/column/shisaku-hantei/">2 × √（前 ＋ 後）の目安</a>）。177件という数字だけでは、どちらとも言えません。</p>
+<p>そこで、次のように範囲を狭めて比べます。</p>
+<ul><li>自社のアクセス解析で、ASPのリンクから来た人の申込だけを数える</li><li>ASPの成果の一覧と、自社の注文を注文番号で突き合わせ、ASP経由と分かるのに成果に出ていない注文を探す</li><li>申込の途中までの数（カートに入れた、フォームを開いた）が減っているかを見る</li></ul>
+<p>アクセス解析とASPでは数え方が違うため、件数は普段から一致しません。同じ数になるかではなく、<strong>普段の差から大きく離れたか</strong> を見ます。</p>
+<h3>3日以内・1週間以内にすること</h3>
+<div class="tbl"><table><thead><tr><th>時期</th><th>すること</th></tr></thead><tbody><tr><td>その日</td><td>上の5つの確認。計測や申込ページの不具合が見つかったら、直してASPに連絡する</td></tr><tr><td>3日以内</td><td>クリックと成約率に分けて場所を絞る。件数の多いメディアの記事を開き、掲載の位置とリンクを見る。必要ならASPを通してメディアに聞く</td></tr><tr><td>1週間以内</td><td>原因、始まった日、影響した件数の見込み、直した日を記録する。月の着地見込みを出し直す</td></tr></tbody></table></div>
+<p>月の途中で件数が変わったときの着地見込みの出し方は<a href="/column/seikyu-yosan/">請求と予算の管理</a>で説明しています。</p>
+<h3>計測が止まっていた期間の成果</h3>
+<p>計測が止まっていた間にも、メディアはお客様を送っています。成果として記録されないと、メディアには報酬が支払われません。</p>
+<p>止まっていた期間と、自社の記録で確かめられる申込の件数をそろえ、<strong>あとから成果として扱えるかをASPに相談します</strong>。扱いはASPによって違うため、メディアに先に約束しないようにします。一般社団法人日本アフィリエイト協議会の<a href="https://www.japan-affiliate.org/guideline/" rel="noopener" target="_blank">ガイドライン</a>は、会員の広告主に向けて、システムに障害が起きた場合は速やかに提携先に報告することを挙げています（2027年1月2日に確認）。</p>
+<h2 id="s5">成果が急に増えたときに、承認の前に見ること</h2>
+<p>急な増加は、よい知らせのことも、二重の計測や条件に合わない申込のこともあります。<strong>増えたことだけを理由に、不正と決めつけたり、承認を止めたりしないようにします。</strong> まず、増え方の形を見ます。</p>
+<div class="tbl"><table><thead><tr><th>増え方</th><th>考えられること</th><th>確かめること</th></tr></thead><tbody><tr><td>クリックも成果も増え、成約率は普段どおり</td><td>記事の順位が上がった、SNSやメルマガで紹介された、テレビなどで話題になった</td><td>記事や投稿を開き、表記と訴求を確かめる</td></tr><tr><td>クリックは普段どおりで、成果だけ増えた</td><td>計測のタグが2回動いている、値下げや特典で申込が増えた</td><td>注文番号の重なり。自社の注文も同じだけ増えたか</td></tr><tr><td>クリックだけ増え、成果は増えない</td><td>誤って押しやすい位置への掲載、対象外の読者、機械的なアクセス</td><td>掲載の位置、クリックの時間帯。クリックに報酬を払う条件なら早めにASPへ</td></tr><tr><td>短い時間に、似た内容の申込が並んだ</td><td>キャンペーンの案内が届いた直後、同じ人の重複、いたずら</td><td>申込の時刻と内容。承認基準のどれに当たるか</td></tr></tbody></table></div>
+<h3>二重の計測は、注文番号で確かめる</h3>
+<p>1日平均3件のメディアで、ある日に12件の成果が出たとします（仮の数字）。線の9件を超えています。注文番号を並べて、重なりを除くと6件だった場合、残りの6件は同じ注文が2回数えられたものです。6件だけなら線の内側なので、実際の申込は急増していなかったことになります。この場合は、完了ページの再読み込みでタグがもう一度動いていないかを調べます。</p>
+<p>ASPを併用している場合は、別々のASPで同じ注文が数えられることもあります。扱いは<a href="/column/asp-heiyo/">ASPの併用と重複成果の扱い</a>で説明しています。</p>
+<h3>承認の期限を見ながら調べる</h3>
+<p>調べている間も、承認の期限は進みます。A8.netのように、期限を過ぎると自動で承認になり、承認したあとは取り消せないと<a href="https://support.a8.net/ec/terms.html" rel="noopener" target="_blank">規約</a>で定めているASPもあります（2027年1月2日に確認）。<strong>急増した日の成果は、期限の日を先に書き出してから調べます。</strong> 否認できるのは、事前に決めた承認基準に当てはまる場合です。<strong>不正が疑われる成果は、気づいた時点ですぐにASPに報告します。</strong> ほかの迷う成果も、期限に余裕を持って相談します（<a href="/column/seika-shonin/">成果承認のやり方</a>）。</p>
+<h3>増えたメディアは、記事の表記も見る</h3>
+<p>件数が急に増えた記事は、それだけ多くの人の目に触れています。前に触れた日本アフィリエイト協議会のガイドラインも、売り上げが急増したメディアを、表示を定期的に確かめる対象に挙げています。掲載の位置、価格や特典の記載、PRの表記が変わっていないかを見ます。見る項目は<a href="/column/hyoki-check/">表記チェックのやり方</a>にまとめています。</p>
+<p>問題がなければ、増えた理由をASPを通して聞いておくと、ほかのメディアにも生かせます。</p>
+<h2 id="s6">メディアへの聞き方</h2>
+<p>メディアに連絡するのは、クリックが減っている（または急に増えている）ことと、自社側に原因が見当たらないことを確かめたあとにします。聞くときは、次の3つを入れると答えやすくなります。</p>
+<ul><li><strong>いつから、どの数字が、どれくらい変わったか</strong>: 「成果が減っています」だけでなく、クリックの変化と日付を書く</li><li><strong>自社で確かめたこと</strong>: 計測と申込ページに問題がなかったことを伝える</li><li><strong>聞きたいことは1つか2つ</strong>: 掲載の位置を変えたか、リンクを変えたか</li></ul>
+<p>検索順位の低下のように、メディアにも止められない原因のこともあります。責める書き方を避け、必要な素材や情報がないかも聞きます。連絡の回数を減らす考え方は<a href="/column/asp-media-renraku/">ASP・メディアとのやり取りの工数を減らす方法</a>で説明しています。</p>
+<h2 id="s7">急変に気づくための、普段の準備</h2>
+<p>急変が起きてから普段の数字を集めると、時間がかかります。先に次の4つを1枚の表にしておきます。</p>
+<div class="tbl"><table><thead><tr><th>用意するもの</th><th>使い方</th></tr></thead><tbody><tr><td>全体、ASP別、件数の多いメディアの、普段の1日と7日の平均</td><td>調べ始める線を出す。月に1回計算し直す</td></tr><tr><td>普段のクリック数と成約率</td><td>クリックと成約率のどちらが動いたかを見る</td></tr><tr><td>ASPの成果と自社の記録の、普段の差</td><td>計測の漏れに気づく</td></tr><tr><td>変更の記録（ページ、タグ、価格、報酬、キャンペーン）</td><td>急変の日と並べる</td></tr></tbody></table></div>
+<p>自社のサイトを改修する日は、担当の部署から前もって知らせてもらい、<strong>公開した当日にテストの成果を1件通す</strong> と決めておくと、0件の日数を数える前に計測の漏れを見つけやすくなります。</p>
+<p>連休の前後も注意が必要です。月150件のメディアなら0件は1日で線に触れますが、5連休の間に誰も見ていなければ、気づくのは6日目です。1日5件のペースなら、25件ほどの成果が記録されないままになる計算です（仮の数字）。</p>
+<h2 id="s8">よくある質問</h2>
+<h3>アフィリエイトの成果が急に0件になりました。まず何を確認すればよいですか</h3>
+<p>管理画面の期間と条件、ASPの障害のお知らせ、自社の申込ページが最後まで進めるか、直近に変えたページやタグの順に確かめ、テストの申込で成果が出るかを見ます。すべてのASPで同時に0件なら自社側、1つのASPだけならそのASPのタグや障害、1つのメディアだけなら掲載やリンクから調べます。</p>
+<h3>成果が何日0件なら、異常と考えればよいですか</h3>
+<p>「4.6 ÷ 1日の平均件数」の日数が、調べ始める目安です。月30件なら5日、月60件なら3日、月150件なら1日です（成果が同じペースでばらばらに発生すると置いた計算）。この日数を超えても異常とは限らず、超える前でも、ページやタグを変えた直後ならすぐに確かめます。</p>
+<h3>クリックはあるのに成果が出ないときは、何を疑えばよいですか</h3>
+<p>普段は成果が出ていたメディアなら、計測のタグ、申込ページやフォームの不具合、在庫切れ、価格や条件の変更など、自社側を先に疑います。テストの申込で成果が記録されるかを確かめ、次に記事の内容とリンク先のページが合っているかを見ます。</p>
+<h3>成果が急に増えたら、不正を疑うべきですか</h3>
+<p>急に増えただけでは、不正とは言えません。記事の順位が上がった、SNSで紹介されたなどの理由でも増えます。クリックも一緒に増えたか、注文番号が重なっていないか、承認基準に当てはまらない申込がないかを確かめます。疑いがあれば、承認の期限を待たずに、すぐASPに報告して扱いを相談します。</p>
+<h3>月に数件しか成果がないメディアは、どう見ればよいですか</h3>
+<p>1つずつでは線に触れるまでに時間がかかるため、クリックの数と、似たメディアの合計で見ます。月6件のメディアでは、0件が23日続くまで線に触れない計算です。成果を待つより、クリックが普段どおりか、リンクが切れていないかを月に1回見るほうが、早く気づけます。</p>
+<h2 id="s9">まとめ</h2>
+<p>成果の急変は、普段の件数から「調べ始める線」を先に決め、全体、ASP別、件数の多いメディアの順に見ます。線に触れたら、クリックと成約率のどちらが動いたかで、メディア側か自社側かを分けます。減ったときは計測と申込ページから、増えたときは注文番号の重なりと承認の期限から確かめます。線は異常を決めるものではなく、確認を始める合図として使います。</p>
+<blockquote>本記事は一般的な情報の提供を目的としたもので、個別の事案についての法的な判断ではありません。成果の承認・否認の扱いは、使っているASPの規約と担当者に確かめてください。</blockquote><div class="cta-box"><p><strong>任せた場合の費用対効果を、上長に見せられる1枚に</strong><br>9問・1分の無料の工数診断で、いまの工数と、委託費を差し引いた効果の目安（決裁用の試算）が出ます。</p>
+<a class="btn" href="/#diagnosis">工数を診断して試算を作る</a><a class="btn ghost" href="/#contact">無料の伸びしろ診断・表記チェック</a></div></article></main><footer class="site-footer"><div class="wrap">
+<div class="top"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>アフィまかせ</span></a><nav aria-label="フッター"><a href="/#service">サービス</a><a href="/#price">料金</a><a href="/column/">コラム</a><a href="/#contact">お問い合わせ</a><a href="/privacy.html">プライバシーポリシー</a></nav></div>
+<p class="op">アフィまかせは、合同会社IXS（イクス）が運営するアフィリエイト運用支援サービスです。運営会社: <a href="https://ixs-llc.com/" rel="noopener">合同会社IXS</a><br>本サイトの記事は一般的な情報の提供を目的としたもので、個別の事案についての法的な助言ではありません。<br>アフィまかせは、連絡の下書きやデータの判定に AI を使っています。はじめはすべて担当者が確認してから送り、自動にするのは御社と合意した定型の連絡だけです。金額や契約に関わる連絡は、必ず人が確認します。</p>
+<p class="copy">© IXS LLC.</p>
+</div></footer>
+<script src="/assets/track.js"></script>
+</body></html>
